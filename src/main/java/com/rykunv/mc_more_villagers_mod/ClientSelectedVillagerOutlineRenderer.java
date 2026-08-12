@@ -14,7 +14,6 @@ import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RenderLevelStageEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -29,7 +28,7 @@ public final class ClientSelectedVillagerOutlineRenderer {
 
     @SubscribeEvent
     public static void render(RenderLevelStageEvent event) {
-        if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_LEVEL) {
+        if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_PARTICLES) {
             return;
         }
 
@@ -79,21 +78,12 @@ public final class ClientSelectedVillagerOutlineRenderer {
         RenderSystem.lineWidth(2.0F);
         try {
             buffer.begin(VertexFormat.Mode.LINES, DefaultVertexFormat.POSITION_COLOR_NORMAL);
-            for (BlockPos bedPart : outline.bedParts()) {
-                BlockState state = minecraft.level.getBlockState(bedPart);
-                if (state.getBlock() instanceof BedBlock) {
-                    LevelRenderer.renderVoxelShape(
-                            event.getPoseStack(),
-                            buffer,
-                            state.getShape(minecraft.level, bedPart, CollisionContext.empty()),
-                            bedPart.getX() - cameraPosition.x,
-                            bedPart.getY() - cameraPosition.y,
-                            bedPart.getZ() - cameraPosition.z,
-                            1.0F, 1.0F, 1.0F, 1.0F,
-                            true
-                    );
-                }
-            }
+            LevelRenderer.renderLineBox(
+                    event.getPoseStack(),
+                    buffer,
+                    outline.bounds().move(-cameraPosition.x, -cameraPosition.y, -cameraPosition.z),
+                    1.0F, 1.0F, 1.0F, 1.0F
+            );
             BufferUploader.drawWithShader(buffer.end());
         } finally {
             RenderSystem.lineWidth(1.0F);
