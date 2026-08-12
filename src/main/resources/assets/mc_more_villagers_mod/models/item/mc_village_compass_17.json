@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "mc_more_villagers_mod:item/mc_village_compass_17"
+  }
+}
