@@ -17,6 +17,12 @@ class ClientSelectedVillagerHudTest {
     }
 
     @Test
+    void formatsOneLineTargetTextForEachAssignmentMode() {
+        assertEquals("Кровать · 37 м. от вас", ClientSelectedVillagerHud.compactTargetText(VillagerAssignmentMode.BED, 37));
+        assertEquals("Работа · 37 м. от вас", ClientSelectedVillagerHud.compactTargetText(VillagerAssignmentMode.PROFESSION, 37));
+    }
+
+    @Test
     void exposesOnlyTheSelectedVillagersBedInTheCurrentDimensionForDirection() {
         BlockPos home = new BlockPos(12, 64, -8);
 

@@ -42,11 +42,10 @@ public final class ClientSelectedVillagerHud {
         }
         GuiGraphics graphics = event.getGuiGraphics();
         BedHudState hudState = state.orElseThrow();
-        graphics.fill(8, 8, 236, 55, 0xA0101010);
-        graphics.drawString(Minecraft.getInstance().font, Component.literal(headerText()), 12, 12, 0xFFFFFF, true);
-        graphics.drawString(Minecraft.getInstance().font, Component.literal("Режим: " + ClientVillagerAssignmentModeEvents.mode().displayName()), 12, 21, 0x55FFFF, false);
-        graphics.renderItem(new ItemStack(Items.RED_BED), 12, 32);
-        graphics.drawString(Minecraft.getInstance().font, Component.literal(bedText(hudState)), 34, 35, 0xE0E0E0, false);
+        VillagerAssignmentMode mode = ClientVillagerAssignmentModeEvents.mode();
+        graphics.fill(8, 8, 196, 38, 0xA0101010);
+        graphics.renderItem(new ItemStack(mode == VillagerAssignmentMode.BED ? Items.RED_BED : Items.LECTERN), 11, 15);
+        graphics.drawString(Minecraft.getInstance().font, Component.literal(targetText(mode, hudState)), 33, 19, 0xE0E0E0, false);
         renderDirectionArrow(graphics, hudState);
     }
 
@@ -58,16 +57,21 @@ public final class ClientSelectedVillagerHud {
         return distance + " м. от вас";
     }
 
-    private static String bedText(BedHudState hudState) {
+    static String compactTargetText(VillagerAssignmentMode mode, int distance) {
+        return (mode == VillagerAssignmentMode.BED ? "Кровать" : "Работа") + " · " + distanceText(distance);
+    }
+
+    private static String targetText(VillagerAssignmentMode mode, BedHudState hudState) {
+        String targetName = mode == VillagerAssignmentMode.BED ? "Кровать" : "Работа";
         if (hudState.home().isEmpty()) {
-            return "Кровать: не назначена";
+            return targetName + ": не назначена";
         }
         if (!hudState.homeInCurrentDimension()) {
-            return "Кровать: другое измерение";
+            return targetName + ": другое измерение";
         }
         net.minecraft.core.BlockPos home = hudState.home().orElseThrow();
         int distance = (int) Math.round(Minecraft.getInstance().player.position().distanceTo(Vec3.atCenterOf(home)));
-        return distanceText(distance);
+        return compactTargetText(mode, distance);
     }
 
     private static void renderDirectionArrow(GuiGraphics graphics, BedHudState hudState) {
@@ -84,7 +88,7 @@ public final class ClientSelectedVillagerHud {
         );
         graphics.pose().pushPose();
         try {
-            graphics.pose().translate(220.0F, 39.0F, 0.0F);
+            graphics.pose().translate(180.0F, 23.0F, 0.0F);
             graphics.pose().mulPose(Axis.ZP.rotationDegrees(rotation));
             drawArrow(graphics);
         } finally {

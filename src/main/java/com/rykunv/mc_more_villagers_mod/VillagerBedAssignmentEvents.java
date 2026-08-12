@@ -175,7 +175,14 @@ public final class VillagerBedAssignmentEvents {
     public static void setAssignmentMode(ServerPlayer player, VillagerAssignmentMode mode) {
         ASSIGNMENT_MODES.setMode(player.getUUID(), mode);
         PROFESSION_PROPOSALS.remove(player.getUUID());
-        cancelSelection(player);
+        SelectedVillager selected = SELECTED_VILLAGERS.get(player.getUUID());
+        if (selected == null) {
+            return;
+        }
+        Entity entity = player.serverLevel().getEntity(selected.selection().villagerId());
+        if (entity instanceof Villager villager) {
+            showSelectedVillagerHud(player, villager);
+        }
     }
 
     @SubscribeEvent
