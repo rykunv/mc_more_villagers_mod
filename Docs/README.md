@@ -7,3 +7,4 @@
 - [План деревенского компаса](mc_village_compass_plan.md)
 - [Справочник по ИИ жителей в Minecraft 1.20.1](mc_villager_ai_reference.md)
 - [Размер и границы ванильной деревни в Minecraft 1.20.1](mc_village_size_reference.md)
+- [План назначения кровати жителю](mc_villager_bed_assignment_plan.md)

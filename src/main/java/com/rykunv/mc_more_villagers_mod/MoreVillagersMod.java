@@ -23,6 +23,7 @@ public class MoreVillagersMod {
 
     public MoreVillagersMod(FMLJavaModLoadingContext context) {
         IEventBus modEventBus = context.getModEventBus();
+        MoreVillagersNetwork.register();
         ITEMS.register(modEventBus);
         modEventBus.addListener(this::addCreativeTabItem);
         modEventBus.addListener(this::registerCompassProperty);
@@ -35,7 +36,7 @@ public class MoreVillagersMod {
     }
 
     private void registerCompassProperty(FMLClientSetupEvent event) {
-        event.enqueueWork(() -> ItemProperties.register(VILLAGE_COMPASS.get(), new ResourceLocation("angle"),
+        event.enqueueWork(() -> ItemProperties.register(VILLAGE_COMPASS.get(), ResourceLocation.withDefaultNamespace("angle"),
                 new CompassItemPropertyFunction((level, stack, entity) -> VillageCompassTarget.readLodestoneTarget(stack.getTag()))));
     }
 }
