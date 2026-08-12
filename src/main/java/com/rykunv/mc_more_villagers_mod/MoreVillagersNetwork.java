@@ -41,6 +41,13 @@ public final class MoreVillagersNetwork {
                 .decoder(SelectedVillagerHudPacket::decode)
                 .consumerMainThread(SelectedVillagerHudPacket::handle)
                 .add();
+        CHANNEL.messageBuilder(SetVillagerAssignmentModePacket.class, nextPacketId++, NetworkDirection.PLAY_TO_SERVER)
+                .encoder(SetVillagerAssignmentModePacket::encode)
+                .decoder(SetVillagerAssignmentModePacket::decode)
+                .consumerMainThread(SetVillagerAssignmentModePacket::handle)
+                .add();
+        CHANNEL.messageBuilder(ProfessionProposalPacket.class, nextPacketId++, NetworkDirection.PLAY_TO_CLIENT).encoder(ProfessionProposalPacket::encode).decoder(ProfessionProposalPacket::decode).consumerMainThread(ProfessionProposalPacket::handle).add();
+        CHANNEL.messageBuilder(ResolveProfessionProposalPacket.class, nextPacketId++, NetworkDirection.PLAY_TO_SERVER).encoder(ResolveProfessionProposalPacket::encode).decoder(ResolveProfessionProposalPacket::decode).consumerMainThread(ResolveProfessionProposalPacket::handle).add();
     }
 
     public record CancelVillagerBedSelectionPacket() {
@@ -62,12 +69,47 @@ public final class MoreVillagersNetwork {
         }
     }
 
+    public record SetVillagerAssignmentModePacket(VillagerAssignmentMode mode) {
+        public static void encode(SetVillagerAssignmentModePacket packet, FriendlyByteBuf buffer) {
+            buffer.writeEnum(packet.mode);
+        }
+
+        public static SetVillagerAssignmentModePacket decode(FriendlyByteBuf buffer) {
+            return new SetVillagerAssignmentModePacket(buffer.readEnum(VillagerAssignmentMode.class));
+        }
+
+        public static void handle(SetVillagerAssignmentModePacket packet, Supplier<NetworkEvent.Context> contextSupplier) {
+            NetworkEvent.Context context = contextSupplier.get();
+            context.enqueueWork(() -> {
+                if (context.getSender() != null) {
+                    VillagerBedAssignmentEvents.setAssignmentMode(context.getSender(), packet.mode);
+                }
+            });
+            context.setPacketHandled(true);
+        }
+    }
+
     public static void sendFeedback(net.minecraft.server.level.ServerPlayer player, BedAssignmentFeedback feedback) {
         CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new BedAssignmentFeedbackPacket(feedback));
     }
 
     public static void sendSelectedVillagerHud(net.minecraft.server.level.ServerPlayer player, boolean selected, boolean homeInCurrentDimension, java.util.Optional<net.minecraft.core.BlockPos> home) {
         CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new SelectedVillagerHudPacket(selected, homeInCurrentDimension, home));
+    }
+    public static void sendProfessionProposal(net.minecraft.server.level.ServerPlayer player, ProfessionChangeProposal proposal, net.minecraft.world.entity.npc.VillagerProfession oldProfession, int oldLevel) {
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new ProfessionProposalPacket(proposal.profession().name(), oldProfession.name(), oldLevel, proposal.currentOwnerId().isPresent()));
+    }
+
+    public record ProfessionProposalPacket(String newProfession, String oldProfession, int oldLevel, boolean workplaceOccupied) {
+        public static void encode(ProfessionProposalPacket p, FriendlyByteBuf b) { b.writeUtf(p.newProfession); b.writeUtf(p.oldProfession); b.writeVarInt(p.oldLevel); b.writeBoolean(p.workplaceOccupied); }
+        public static ProfessionProposalPacket decode(FriendlyByteBuf b) { return new ProfessionProposalPacket(b.readUtf(), b.readUtf(), b.readVarInt(), b.readBoolean()); }
+        public static void handle(ProfessionProposalPacket p, Supplier<NetworkEvent.Context> c) { NetworkEvent.Context x=c.get(); x.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientProfessionConfirmationScreen.open(p))); x.setPacketHandled(true); }
+    }
+
+    public record ResolveProfessionProposalPacket(boolean confirmed) {
+        public static void encode(ResolveProfessionProposalPacket p, FriendlyByteBuf b) { b.writeBoolean(p.confirmed); }
+        public static ResolveProfessionProposalPacket decode(FriendlyByteBuf b) { return new ResolveProfessionProposalPacket(b.readBoolean()); }
+        public static void handle(ResolveProfessionProposalPacket p, Supplier<NetworkEvent.Context> c) { NetworkEvent.Context x=c.get(); x.enqueueWork(() -> { if (x.getSender()!=null) VillagerBedAssignmentEvents.resolveProfessionProposal(x.getSender(), p.confirmed); }); x.setPacketHandled(true); }
     }
 
     public record BedAssignmentFeedbackPacket(BedAssignmentFeedback feedback) {

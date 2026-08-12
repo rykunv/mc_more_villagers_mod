@@ -44,7 +44,8 @@ public final class ClientSelectedVillagerHud {
         BedHudState hudState = state.orElseThrow();
         graphics.fill(8, 8, 236, 55, 0xA0101010);
         graphics.drawString(Minecraft.getInstance().font, Component.literal(headerText()), 12, 12, 0xFFFFFF, true);
-        graphics.renderItem(new ItemStack(Items.RED_BED), 12, 30);
+        graphics.drawString(Minecraft.getInstance().font, Component.literal("Режим: " + ClientVillagerAssignmentModeEvents.mode().displayName()), 12, 21, 0x55FFFF, false);
+        graphics.renderItem(new ItemStack(Items.RED_BED), 12, 32);
         graphics.drawString(Minecraft.getInstance().font, Component.literal(bedText(hudState)), 34, 35, 0xE0E0E0, false);
         renderDirectionArrow(graphics, hudState);
     }
