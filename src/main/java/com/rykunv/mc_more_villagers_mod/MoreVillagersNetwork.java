@@ -6,6 +6,9 @@ import net.minecraftforge.network.NetworkDirection;
 import net.minecraftforge.network.NetworkEvent;
 import net.minecraftforge.network.NetworkRegistry;
 import net.minecraftforge.network.simple.SimpleChannel;
+import net.minecraftforge.network.PacketDistributor;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.fml.DistExecutor;
 
 import java.util.function.Supplier;
 
@@ -28,6 +31,11 @@ public final class MoreVillagersNetwork {
                 .decoder(CancelVillagerBedSelectionPacket::decode)
                 .consumerMainThread(CancelVillagerBedSelectionPacket::handle)
                 .add();
+        CHANNEL.messageBuilder(BedAssignmentFeedbackPacket.class, nextPacketId++, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(BedAssignmentFeedbackPacket::encode)
+                .decoder(BedAssignmentFeedbackPacket::decode)
+                .consumerMainThread(BedAssignmentFeedbackPacket::handle)
+                .add();
     }
 
     public record CancelVillagerBedSelectionPacket() {
@@ -45,6 +53,27 @@ public final class MoreVillagersNetwork {
                     VillagerBedAssignmentEvents.cancelSelection(context.getSender());
                 }
             });
+            context.setPacketHandled(true);
+        }
+    }
+
+    public static void sendFeedback(net.minecraft.server.level.ServerPlayer player, BedAssignmentFeedback feedback) {
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new BedAssignmentFeedbackPacket(feedback));
+    }
+
+    public record BedAssignmentFeedbackPacket(BedAssignmentFeedback feedback) {
+        public static void encode(BedAssignmentFeedbackPacket packet, FriendlyByteBuf buffer) {
+            buffer.writeUtf(packet.feedback.hotbarMessage());
+            buffer.writeUtf(packet.feedback.detailedMessage());
+        }
+
+        public static BedAssignmentFeedbackPacket decode(FriendlyByteBuf buffer) {
+            return new BedAssignmentFeedbackPacket(new BedAssignmentFeedback(buffer.readUtf(), buffer.readUtf()));
+        }
+
+        public static void handle(BedAssignmentFeedbackPacket packet, Supplier<NetworkEvent.Context> contextSupplier) {
+            NetworkEvent.Context context = contextSupplier.get();
+            context.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientDiagnostics.show(packet.feedback)));
             context.setPacketHandled(true);
         }
     }
