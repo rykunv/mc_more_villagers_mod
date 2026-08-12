@@ -2,11 +2,13 @@ package com.rykunv.mc_more_villagers_mod;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
+import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.ai.village.poi.PoiManager;
+import net.minecraft.world.entity.ai.village.poi.PoiType;
 import net.minecraft.world.entity.ai.village.poi.PoiTypes;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.level.Level;
@@ -49,7 +51,7 @@ public final class VillagerHomeAssignment {
 
         Optional<BlockPos> claimedBed = poiManager.take(
                 poiType -> poiType.is(PoiTypes.HOME),
-                (candidatePos, poiType) -> candidatePos.equals(bedPos),
+                (poiType, poiPos) -> isSelectedBedPoi(poiType, poiPos, bedPos),
                 bedPos,
                 1
         );
@@ -60,6 +62,10 @@ public final class VillagerHomeAssignment {
         currentHome.ifPresent(home -> currentHomeLevel.orElseThrow().getPoiManager().release(home.pos()));
         villager.getBrain().setMemory(MemoryModuleType.HOME, GlobalPos.of(level.dimension(), bedPos));
         return true;
+    }
+
+    static boolean isSelectedBedPoi(Holder<PoiType> poiType, BlockPos poiPos, BlockPos selectedBed) {
+        return poiPos.equals(selectedBed);
     }
 
     record HomeReference(ResourceLocation dimension, BlockPos bedPos) {

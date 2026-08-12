@@ -25,4 +25,12 @@ class VillagerHomeAssignmentTest {
 
         assertFalse(VillagerHomeAssignment.isCurrentHomeReference(home, ResourceLocation.fromNamespaceAndPath("minecraft", "overworld"), bed));
     }
+
+    @Test
+    void acceptsOnlyThePoiAtTheSelectedBedPosition() {
+        BlockPos selectedBed = new BlockPos(12, 64, -8);
+
+        assertTrue(VillagerHomeAssignment.isSelectedBedPoi(null, selectedBed, selectedBed));
+        assertFalse(VillagerHomeAssignment.isSelectedBedPoi(null, selectedBed.offset(1, 0, 0), selectedBed));
+    }
 }
