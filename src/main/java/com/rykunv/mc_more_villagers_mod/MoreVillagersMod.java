@@ -1,0 +1,41 @@
+package com.rykunv.mc_more_villagers_mod;
+
+import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.Item;
+import net.minecraft.client.renderer.item.CompassItemPropertyFunction;
+import net.minecraft.client.renderer.item.ItemProperties;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.CompassItem;
+import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
+
+@Mod(MoreVillagersMod.MOD_ID)
+public class MoreVillagersMod {
+    public static final String MOD_ID = "mc_more_villagers_mod";
+    public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, MOD_ID);
+    public static final RegistryObject<Item> VILLAGE_COMPASS = ITEMS.register("mc_village_compass", () -> new VillageCompassItem(new Item.Properties().stacksTo(1)));
+
+    public MoreVillagersMod(FMLJavaModLoadingContext context) {
+        IEventBus modEventBus = context.getModEventBus();
+        ITEMS.register(modEventBus);
+        modEventBus.addListener(this::addCreativeTabItem);
+        modEventBus.addListener(this::registerCompassProperty);
+    }
+
+    private void addCreativeTabItem(BuildCreativeModeTabContentsEvent event) {
+        if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
+            event.accept(VILLAGE_COMPASS);
+        }
+    }
+
+    private void registerCompassProperty(FMLClientSetupEvent event) {
+        event.enqueueWork(() -> ItemProperties.register(VILLAGE_COMPASS.get(), new ResourceLocation("angle"),
+                new CompassItemPropertyFunction((level, stack, entity) -> VillageCompassTarget.readLodestoneTarget(stack.getTag()))));
+    }
+}

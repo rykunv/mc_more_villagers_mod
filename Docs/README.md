@@ -1,3 +1,9 @@
-# Documentation
+# Документация
 
-Project documentation for `mc_more_villagers_mod` will live in this folder.
+Здесь находится документация проекта `mc_more_villagers_mod`.
+
+## Справочники
+
+- [План деревенского компаса](mc_village_compass_plan.md)
+- [Справочник по ИИ жителей в Minecraft 1.20.1](mc_villager_ai_reference.md)
+- [Размер и границы ванильной деревни в Minecraft 1.20.1](mc_village_size_reference.md)
