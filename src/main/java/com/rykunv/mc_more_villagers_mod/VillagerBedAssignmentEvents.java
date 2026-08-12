@@ -294,6 +294,12 @@ public final class VillagerBedAssignmentEvents {
     }
 
     private static void showSelectedVillagerHud(ServerPlayer player, Villager villager) {
+        if (ASSIGNMENT_MODES.modeFor(player.getUUID()) == VillagerAssignmentMode.PROFESSION) {
+            Optional<net.minecraft.core.GlobalPos> job = villager.getBrain().getMemory(MemoryModuleType.JOB_SITE);
+            boolean jobInCurrentDimension = job.map(current -> current.dimension().equals(player.serverLevel().dimension())).orElse(true);
+            MoreVillagersNetwork.sendSelectedVillagerHud(player, true, jobInCurrentDimension, job.map(net.minecraft.core.GlobalPos::pos));
+            return;
+        }
         Optional<net.minecraft.core.GlobalPos> home = villager.getBrain().getMemory(MemoryModuleType.HOME);
         boolean homeInCurrentDimension = home.map(currentHome -> currentHome.dimension().equals(player.serverLevel().dimension())).orElse(true);
         MoreVillagersNetwork.sendSelectedVillagerHud(player, true, homeInCurrentDimension, home.map(net.minecraft.core.GlobalPos::pos));

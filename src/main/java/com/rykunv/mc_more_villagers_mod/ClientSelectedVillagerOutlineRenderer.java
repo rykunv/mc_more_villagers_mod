@@ -10,6 +10,7 @@ import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.AABB;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RenderLevelStageEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -38,6 +39,17 @@ public final class ClientSelectedVillagerOutlineRenderer {
         }
 
         BlockState savedHomeState = minecraft.level.getBlockState(selectedBed.orElseThrow());
+        if (ClientVillagerAssignmentModeEvents.mode() == VillagerAssignmentMode.PROFESSION) {
+            if (savedHomeState.isAir()) return;
+            Vec3 camera = event.getCamera().getPosition();
+            MultiBufferSource.BufferSource buffers = minecraft.renderBuffers().bufferSource();
+            VertexConsumer lines = buffers.getBuffer(RenderType.lines());
+            LevelRenderer.renderLineBox(event.getPoseStack(), lines,
+                    new AABB(selectedBed.orElseThrow()).inflate(0.002D).move(-camera.x, -camera.y, -camera.z),
+                    0.33F, 1.0F, 1.0F, 1.0F);
+            buffers.endBatch(RenderType.lines());
+            return;
+        }
         if (!(savedHomeState.getBlock() instanceof BedBlock)) {
             return;
         }
