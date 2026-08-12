@@ -95,4 +95,12 @@ public final class VillagerProfessionAssignment {
             restored.ifPresent(pos -> villager.getBrain().setMemory(MemoryModuleType.JOB_SITE, job));
         });
     }
+
+    public static boolean restoreJob(ServerLevel level, Villager villager, GlobalPos job) {
+        if (!job.dimension().equals(level.dimension())) return false;
+        Optional<BlockPos> restored = level.getPoiManager().take(poiType -> true,
+                (poiType, position) -> position.equals(job.pos()), job.pos(), 1);
+        restored.ifPresent(pos -> villager.getBrain().setMemory(MemoryModuleType.JOB_SITE, job));
+        return restored.isPresent();
+    }
 }

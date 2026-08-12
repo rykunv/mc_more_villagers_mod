@@ -154,9 +154,11 @@ public final class VillagerBedAssignmentEvents {
         if (!confirmed || proposal == null || !proposal.isActive(player.serverLevel().getGameTime())) return;
         Entity target = player.serverLevel().getEntity(proposal.villagerId());
         if (!(target instanceof Villager villager) || !canChangeHome(villager)) return;
-        proposal.currentOwnerId().map(player.serverLevel()::getEntity).filter(Villager.class::isInstance).map(Villager.class::cast)
-                .ifPresent(owner -> owner.releasePoi(MemoryModuleType.JOB_SITE));
-        VillagerProfessionAssignment.assign(player.serverLevel(), villager, proposal.workplace(), proposal.profession());
+        Optional<Villager> owner = proposal.currentOwnerId().map(player.serverLevel()::getEntity).filter(Villager.class::isInstance).map(Villager.class::cast);
+        Optional<net.minecraft.core.GlobalPos> ownerJob = owner.flatMap(v -> v.getBrain().getMemory(MemoryModuleType.JOB_SITE));
+        owner.ifPresent(v -> v.releasePoi(MemoryModuleType.JOB_SITE));
+        boolean assigned = VillagerProfessionAssignment.assign(player.serverLevel(), villager, proposal.workplace(), proposal.profession());
+        if (!assigned && owner.isPresent() && ownerJob.isPresent()) VillagerProfessionAssignment.restoreJob(player.serverLevel(), owner.orElseThrow(), ownerJob.orElseThrow());
         clearSelection(player.server, player.getUUID());
         clearSelectedVillagerHud(player);
     }
