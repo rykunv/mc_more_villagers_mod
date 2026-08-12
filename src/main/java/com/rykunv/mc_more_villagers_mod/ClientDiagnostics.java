@@ -26,11 +26,11 @@ public final class ClientDiagnostics {
         if (minecraft.player == null) {
             return;
         }
-        minecraft.player.displayClientMessage(Component.literal(feedback.hotbarMessage()), true);
+        minecraft.player.displayClientMessage(Component.literal(feedback.hotbarMessage()).withStyle(feedback.isError() ? net.minecraft.ChatFormatting.RED : net.minecraft.ChatFormatting.WHITE), true);
         if (!MoreVillagersConfig.DETAILED_DIAGNOSTICS.get()) {
             return;
         }
-        minecraft.player.displayClientMessage(Component.literal("[More Villagers] " + feedback.detailedMessage()), false);
+        minecraft.player.displayClientMessage(Component.literal("[More Villagers] " + feedback.detailedMessage()).withStyle(feedback.isError() ? net.minecraft.ChatFormatting.RED : net.minecraft.ChatFormatting.WHITE), false);
         writeToFile(feedback.detailedMessage());
     }
 

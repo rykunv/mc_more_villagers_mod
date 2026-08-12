@@ -10,7 +10,7 @@ class BedAssignmentFeedbackTest {
     void describesAnAssignedBedForTheHotbarAndDiagnosticLog() {
         BedAssignmentFeedback feedback = BedAssignmentFeedback.assigned(new BlockPos(12, 64, -8));
 
-        assertEquals("Кровать назначена.", feedback.hotbarMessage());
+        assertEquals("Кровать назначена", feedback.hotbarMessage());
         assertEquals("Кровать назначена: x=12, y=64, z=-8.", feedback.detailedMessage());
     }
 
@@ -18,7 +18,8 @@ class BedAssignmentFeedbackTest {
     void describesARejectedOccupiedBed() {
         BedAssignmentFeedback feedback = BedAssignmentFeedback.bedUnavailable(new BlockPos(12, 64, -8));
 
-        assertEquals("Не удалось назначить кровать.", feedback.hotbarMessage());
-        assertEquals("Кровать недоступна или уже закреплена: x=12, y=64, z=-8.", feedback.detailedMessage());
+        assertEquals("Эта кровать сейчас занята", feedback.hotbarMessage());
+        assertEquals("Кровать занята, но её владельца не удалось безопасно найти: x=12, y=64, z=-8.", feedback.detailedMessage());
+        assertEquals(true, feedback.isError());
     }
 }

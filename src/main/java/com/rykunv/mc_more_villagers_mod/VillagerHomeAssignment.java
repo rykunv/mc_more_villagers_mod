@@ -68,6 +68,45 @@ public final class VillagerHomeAssignment {
         return poiPos.equals(selectedBed);
     }
 
+    static boolean ownsBed(HomeReference home, ResourceLocation dimension, BlockPos bedPos) {
+        return home.dimension().equals(dimension) && home.bedPos().equals(bedPos);
+    }
+
+    public static boolean ownsBed(Optional<GlobalPos> home, ResourceKey<Level> dimension, BlockPos bedPos) {
+        return home.map(currentHome -> new HomeReference(currentHome.dimension().location(), currentHome.pos()))
+                .map(reference -> ownsBed(reference, dimension.location(), bedPos))
+                .orElse(false);
+    }
+
+    public static void releaseHome(ServerLevel level, Villager villager) {
+        Optional<GlobalPos> home = villager.getBrain().getMemory(MemoryModuleType.HOME);
+        home.ifPresent(currentHome -> {
+            ServerLevel homeLevel = level.getServer().getLevel(currentHome.dimension());
+            if (homeLevel != null) {
+                homeLevel.getPoiManager().release(currentHome.pos());
+            }
+        });
+        villager.getBrain().eraseMemory(MemoryModuleType.HOME);
+    }
+
+    public static boolean restoreHome(ServerLevel level, Villager villager, GlobalPos home) {
+        ServerLevel homeLevel = level.getServer().getLevel(home.dimension());
+        if (homeLevel == null) {
+            return false;
+        }
+        Optional<BlockPos> reclaimedBed = homeLevel.getPoiManager().take(
+                poiType -> poiType.is(PoiTypes.HOME),
+                (poiType, poiPos) -> isSelectedBedPoi(poiType, poiPos, home.pos()),
+                home.pos(),
+                1
+        );
+        if (reclaimedBed.isEmpty()) {
+            return false;
+        }
+        villager.getBrain().setMemory(MemoryModuleType.HOME, home);
+        return true;
+    }
+
     record HomeReference(ResourceLocation dimension, BlockPos bedPos) {
     }
 }

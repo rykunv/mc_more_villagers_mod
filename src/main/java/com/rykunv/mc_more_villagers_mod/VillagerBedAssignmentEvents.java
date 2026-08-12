@@ -11,6 +11,7 @@ import net.minecraft.world.entity.ai.Brain;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.schedule.Activity;
+import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BedPart;
@@ -50,6 +51,7 @@ public final class VillagerBedAssignmentEvents {
         Optional<UUID> selectedVillager = selectedVillager(player, gameTime);
         if (selectedVillager.filter(villager.getUUID()::equals).isPresent()) {
             clearSelection(player.server, player.getUUID());
+            clearSelectedVillagerHud(player);
             sendFeedback(player, BedAssignmentFeedback.cancelled());
             return;
         }
@@ -60,6 +62,7 @@ public final class VillagerBedAssignmentEvents {
                 villager.level().dimension()
         ));
         addGlow(villager);
+        showSelectedVillagerHud(player, villager);
         sendFeedback(player, BedAssignmentFeedback.selected());
     }
 
@@ -78,6 +81,7 @@ public final class VillagerBedAssignmentEvents {
 
         BlockPos bedPos = resolveBedPoiPosition(player.serverLevel(), event.getPos());
         if (bedPos == null) {
+            sendFeedback(player, BedAssignmentFeedback.notABed());
             return;
         }
 
@@ -86,13 +90,27 @@ public final class VillagerBedAssignmentEvents {
         Entity entity = player.serverLevel().getEntity(selectedVillager.get());
         if (!(entity instanceof Villager villager) || !canChangeHome(villager)) {
             clearSelection(player.server, player.getUUID());
+            clearSelectedVillagerHud(player);
             sendFeedback(player, BedAssignmentFeedback.villagerUnavailable());
             return;
         }
 
-        boolean releasingHome = VillagerHomeAssignment.isCurrentHome(villager.getBrain().getMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.HOME), player.serverLevel().dimension(), bedPos);
+        boolean releasingHome = VillagerHomeAssignment.isCurrentHome(villager.getBrain().getMemory(MemoryModuleType.HOME), player.serverLevel().dimension(), bedPos);
+        Optional<Villager> currentOwner = findCurrentOwner(player.serverLevel(), villager, bedPos);
+        if (currentOwner.isPresent() && !canChangeHome(currentOwner.orElseThrow())) {
+            clearSelection(player.server, player.getUUID());
+            clearSelectedVillagerHud(player);
+            sendFeedback(player, BedAssignmentFeedback.currentOwnerUnavailable());
+            return;
+        }
+        Optional<net.minecraft.core.GlobalPos> currentOwnerHome = currentOwner.flatMap(owner -> owner.getBrain().getMemory(MemoryModuleType.HOME));
+        currentOwner.ifPresent(owner -> VillagerHomeAssignment.releaseHome(player.serverLevel(), owner));
         boolean changed = VillagerHomeAssignment.assignOrRelease(player.serverLevel(), villager, bedPos);
+        if (!changed && currentOwner.isPresent() && currentOwnerHome.isPresent()) {
+            VillagerHomeAssignment.restoreHome(player.serverLevel(), currentOwner.orElseThrow(), currentOwnerHome.orElseThrow());
+        }
         clearSelection(player.server, player.getUUID());
+        clearSelectedVillagerHud(player);
         if (!changed) {
             sendFeedback(player, BedAssignmentFeedback.bedUnavailable(bedPos));
         } else if (releasingHome) {
@@ -104,6 +122,7 @@ public final class VillagerBedAssignmentEvents {
 
     public static void cancelSelection(ServerPlayer player) {
         if (clearSelection(player.server, player.getUUID())) {
+            clearSelectedVillagerHud(player);
             sendFeedback(player, BedAssignmentFeedback.cancelled());
         }
     }
@@ -123,6 +142,7 @@ public final class VillagerBedAssignmentEvents {
                 removeGlow(server, selected.selection().villagerId());
                 ServerPlayer player = server.getPlayerList().getPlayer(entry.getKey());
                 if (player != null) {
+                    clearSelectedVillagerHud(player);
                     sendFeedback(player, BedAssignmentFeedback.cancelled());
                 }
             }
@@ -134,6 +154,7 @@ public final class VillagerBedAssignmentEvents {
     public static void clearSelectionOnLogout(PlayerEvent.PlayerLoggedOutEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
             clearSelection(player.server, player.getUUID());
+            clearSelectedVillagerHud(player);
         }
     }
 
@@ -141,6 +162,7 @@ public final class VillagerBedAssignmentEvents {
     public static void clearSelectionOnDimensionChange(PlayerEvent.PlayerChangedDimensionEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
             clearSelection(player.server, player.getUUID());
+            clearSelectedVillagerHud(player);
         }
     }
 
@@ -150,11 +172,21 @@ public final class VillagerBedAssignmentEvents {
             return;
         }
 
+        MinecraftServer server = ((ServerLevel) event.getLevel()).getServer();
         GlowState glow = GLOWING_VILLAGERS.remove(villager.getUUID());
         if (glow != null) {
             villager.setGlowingTag(glow.wasGlowing());
         }
-        SELECTED_VILLAGERS.entrySet().removeIf(entry -> entry.getValue().selection().villagerId().equals(villager.getUUID()));
+        SELECTED_VILLAGERS.entrySet().removeIf(entry -> {
+            boolean selectedVillagerLeft = entry.getValue().selection().villagerId().equals(villager.getUUID());
+            if (selectedVillagerLeft) {
+                ServerPlayer player = server.getPlayerList().getPlayer(entry.getKey());
+                if (player != null) {
+                    clearSelectedVillagerHud(player);
+                }
+            }
+            return selectedVillagerLeft;
+        });
     }
 
     @SubscribeEvent
@@ -211,6 +243,27 @@ public final class VillagerBedAssignmentEvents {
 
     private static void sendFeedback(ServerPlayer player, BedAssignmentFeedback feedback) {
         MoreVillagersNetwork.sendFeedback(player, feedback);
+    }
+
+    private static void showSelectedVillagerHud(ServerPlayer player, Villager villager) {
+        Optional<net.minecraft.core.GlobalPos> home = villager.getBrain().getMemory(MemoryModuleType.HOME);
+        boolean homeInCurrentDimension = home.map(currentHome -> currentHome.dimension().equals(player.serverLevel().dimension())).orElse(true);
+        MoreVillagersNetwork.sendSelectedVillagerHud(player, true, homeInCurrentDimension, home.map(net.minecraft.core.GlobalPos::pos));
+    }
+
+    private static void clearSelectedVillagerHud(ServerPlayer player) {
+        MoreVillagersNetwork.sendSelectedVillagerHud(player, false, true, Optional.empty());
+    }
+
+    private static Optional<Villager> findCurrentOwner(ServerLevel level, Villager selectedVillager, BlockPos bedPos) {
+        for (Entity entity : level.getAllEntities()) {
+            if (entity instanceof Villager villager
+                    && !villager.getUUID().equals(selectedVillager.getUUID())
+                    && VillagerHomeAssignment.ownsBed(villager.getBrain().getMemory(MemoryModuleType.HOME), level.dimension(), bedPos)) {
+                return Optional.of(villager);
+            }
+        }
+        return Optional.empty();
     }
 
     private static void addGlow(Villager villager) {

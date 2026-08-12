@@ -33,4 +33,12 @@ class VillagerHomeAssignmentTest {
         assertTrue(VillagerHomeAssignment.isSelectedBedPoi(null, selectedBed, selectedBed));
         assertFalse(VillagerHomeAssignment.isSelectedBedPoi(null, selectedBed.offset(1, 0, 0), selectedBed));
     }
+
+    @Test
+    void recognizesTheOtherVillagerAsTheOwnerOfTheSelectedBed() {
+        BlockPos selectedBed = new BlockPos(12, 64, -8);
+        VillagerHomeAssignment.HomeReference home = new VillagerHomeAssignment.HomeReference(ResourceLocation.fromNamespaceAndPath("minecraft", "overworld"), selectedBed);
+
+        assertTrue(VillagerHomeAssignment.ownsBed(home, ResourceLocation.fromNamespaceAndPath("minecraft", "overworld"), selectedBed));
+    }
 }
