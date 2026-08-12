@@ -25,6 +25,10 @@ public final class ClientSelectedVillagerHud {
         state = selected ? Optional.of(new BedHudState(homeInCurrentDimension, home)) : Optional.empty();
     }
 
+    static Optional<net.minecraft.core.BlockPos> selectedBedForOutline() {
+        return state.filter(BedHudState::homeInCurrentDimension).flatMap(BedHudState::home);
+    }
+
     @SubscribeEvent
     public static void clearOnLogout(ClientPlayerNetworkEvent.LoggingOut event) {
         state = Optional.empty();

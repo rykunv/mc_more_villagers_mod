@@ -9,3 +9,4 @@
 - [Размер и границы ванильной деревни в Minecraft 1.20.1](mc_village_size_reference.md)
 - [План назначения кровати жителю](mc_villager_bed_assignment_plan.md)
 - [План диагностики назначения кровати](mc_diagnostics_plan.md)
+- [План контуров выбранного жителя и его кровати](mc_villager_selection_outline_plan.md)
