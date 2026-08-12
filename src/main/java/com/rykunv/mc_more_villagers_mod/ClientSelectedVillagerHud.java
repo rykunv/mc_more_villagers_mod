@@ -37,10 +37,18 @@ public final class ClientSelectedVillagerHud {
         }
         GuiGraphics graphics = event.getGuiGraphics();
         BedHudState hudState = state.orElseThrow();
-        graphics.fill(8, 8, 236, 42, 0xA0101010);
-        graphics.renderItem(new ItemStack(Items.RED_BED), 12, 17);
-        graphics.drawString(Minecraft.getInstance().font, Component.literal("Житель выбран"), 34, 12, 0xFFFFFF, true);
-        graphics.drawString(Minecraft.getInstance().font, Component.literal(bedText(hudState)), 34, 27, 0xE0E0E0, false);
+        graphics.fill(8, 8, 236, 55, 0xA0101010);
+        graphics.drawString(Minecraft.getInstance().font, Component.literal(headerText()), 12, 12, 0xFFFFFF, true);
+        graphics.renderItem(new ItemStack(Items.RED_BED), 12, 30);
+        graphics.drawString(Minecraft.getInstance().font, Component.literal(bedText(hudState)), 34, 35, 0xE0E0E0, false);
+    }
+
+    static String headerText() {
+        return "Информация о жителе";
+    }
+
+    static String distanceText(int distance) {
+        return distance + " м. от вас";
     }
 
     private static String bedText(BedHudState hudState) {
@@ -52,7 +60,7 @@ public final class ClientSelectedVillagerHud {
         }
         net.minecraft.core.BlockPos home = hudState.home().orElseThrow();
         int distance = (int) Math.round(Minecraft.getInstance().player.position().distanceTo(Vec3.atCenterOf(home)));
-        return "Кровать: " + home.getX() + ", " + home.getY() + ", " + home.getZ() + " (" + distance + " м.)";
+        return distanceText(distance);
     }
 
     private record BedHudState(boolean homeInCurrentDimension, Optional<net.minecraft.core.BlockPos> home) {
