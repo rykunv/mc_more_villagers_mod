@@ -15,6 +15,8 @@ import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BedPart;
+import net.minecraft.ChatFormatting;
+import net.minecraft.world.scores.PlayerTeam;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.EntityLeaveLevelEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
@@ -63,7 +65,7 @@ public final class VillagerBedAssignmentEvents {
                 VillagerBedSelection.select(Optional.empty(), villager.getUUID(), gameTime).orElseThrow(),
                 villager.level().dimension()
         ));
-        addGlow(villager);
+        addGlow(player, villager);
         showSelectedVillagerHud(player, villager);
         sendFeedback(player, BedAssignmentFeedback.selected());
     }
@@ -331,23 +333,32 @@ public final class VillagerBedAssignmentEvents {
         return Optional.empty();
     }
 
-    private static void addGlow(Villager villager) {
+    private static void addGlow(ServerPlayer player, Villager villager) {
         GLOWING_VILLAGERS.compute(villager.getUUID(), (villagerId, currentGlow) -> {
             if (currentGlow == null) {
                 boolean wasGlowing = villager.hasGlowingTag();
                 villager.setGlowingTag(true);
-                return new GlowState(wasGlowing, 1);
+                String oldTeam = null;
+                if (ASSIGNMENT_MODES.modeFor(player.getUUID()) == VillagerAssignmentMode.PROFESSION) {
+                    String name = villager.getScoreboardName();
+                    PlayerTeam previous = player.server.getScoreboard().getPlayersTeam(name);
+                    oldTeam = previous == null ? "" : previous.getName();
+                    PlayerTeam cyan = player.server.getScoreboard().getPlayerTeam("mc_profession_selection");
+                    if (cyan == null) { cyan = player.server.getScoreboard().addPlayerTeam("mc_profession_selection"); cyan.setColor(ChatFormatting.AQUA); }
+                    player.server.getScoreboard().addPlayerToTeam(name, cyan);
+                }
+                return new GlowState(wasGlowing, 1, oldTeam);
             }
-            return new GlowState(currentGlow.wasGlowing(), currentGlow.selectionCount() + 1);
+            return new GlowState(currentGlow.wasGlowing(), currentGlow.selectionCount() + 1, currentGlow.oldTeam());
         });
     }
 
     private static void removeGlow(MinecraftServer server, UUID villagerId) {
         GLOWING_VILLAGERS.computeIfPresent(villagerId, (id, currentGlow) -> {
             if (currentGlow.selectionCount() > 1) {
-                return new GlowState(currentGlow.wasGlowing(), currentGlow.selectionCount() - 1);
+                return new GlowState(currentGlow.wasGlowing(), currentGlow.selectionCount() - 1, currentGlow.oldTeam());
             }
-            findVillager(server, villagerId).ifPresent(villager -> villager.setGlowingTag(currentGlow.wasGlowing()));
+            findVillager(server, villagerId).ifPresent(villager -> { villager.setGlowingTag(currentGlow.wasGlowing()); if (currentGlow.oldTeam()!=null) { server.getScoreboard().removePlayerFromTeam(villager.getScoreboardName()); if (!currentGlow.oldTeam().isEmpty()) { PlayerTeam previous=server.getScoreboard().getPlayerTeam(currentGlow.oldTeam()); if(previous!=null) server.getScoreboard().addPlayerToTeam(villager.getScoreboardName(), previous); } } });
             return null;
         });
     }
@@ -365,6 +376,6 @@ public final class VillagerBedAssignmentEvents {
     private record SelectedVillager(VillagerBedSelection selection, net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> dimension) {
     }
 
-    private record GlowState(boolean wasGlowing, int selectionCount) {
+    private record GlowState(boolean wasGlowing, int selectionCount, String oldTeam) {
     }
 }
