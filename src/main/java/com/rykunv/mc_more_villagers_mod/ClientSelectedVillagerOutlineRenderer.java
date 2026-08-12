@@ -1,19 +1,15 @@
 package com.rykunv.mc_more_villagers_mod;
 
-import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.BufferBuilder;
-import com.mojang.blaze3d.vertex.BufferUploader;
-import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import com.mojang.blaze3d.vertex.Tesselator;
-import com.mojang.blaze3d.vertex.VertexFormat;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.LevelRenderer;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.phys.Vec3;
+import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RenderLevelStageEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -69,27 +65,19 @@ public final class ClientSelectedVillagerOutlineRenderer {
                 headState.getValue(BedBlock.FACING)
         );
         Vec3 cameraPosition = event.getCamera().getPosition();
-        BufferBuilder buffer = Tesselator.getInstance().getBuilder();
-
-        RenderSystem.disableDepthTest();
-        RenderSystem.depthMask(false);
-        RenderSystem.enableBlend();
-        RenderSystem.setShader(GameRenderer::getRendertypeLinesShader);
-        RenderSystem.lineWidth(2.0F);
+        MultiBufferSource.BufferSource buffers = minecraft.renderBuffers().bufferSource();
+        VertexConsumer lines = buffers.getBuffer(ClientMoreVillagersRenderTypes.bedOutline());
+        event.getPoseStack().pushPose();
         try {
-            buffer.begin(VertexFormat.Mode.LINES, DefaultVertexFormat.POSITION_COLOR_NORMAL);
             LevelRenderer.renderLineBox(
                     event.getPoseStack(),
-                    buffer,
-                    outline.bounds().move(-cameraPosition.x, -cameraPosition.y, -cameraPosition.z),
+                    lines,
+                    outline.renderBounds().move(-cameraPosition.x, -cameraPosition.y, -cameraPosition.z),
                     1.0F, 1.0F, 1.0F, 1.0F
             );
-            BufferUploader.drawWithShader(buffer.end());
+            buffers.endBatch(ClientMoreVillagersRenderTypes.bedOutline());
         } finally {
-            RenderSystem.lineWidth(1.0F);
-            RenderSystem.disableBlend();
-            RenderSystem.depthMask(true);
-            RenderSystem.enableDepthTest();
+            event.getPoseStack().popPose();
         }
     }
 }

@@ -27,4 +27,8 @@ public record SelectedVillagerBedOutline(BlockPos head, Direction facing) {
                 Math.max(head.getZ(), foot.getZ()) + 1.0D
         );
     }
+
+    public AABB renderBounds() {
+        return bounds().inflate(0.002D);
+    }
 }
