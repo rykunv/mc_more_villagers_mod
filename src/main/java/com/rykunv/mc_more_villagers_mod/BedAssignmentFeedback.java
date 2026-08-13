@@ -19,6 +19,11 @@ public record BedAssignmentFeedback(String hotbarMessage, String detailedMessage
         return new BedAssignmentFeedback("Кровать отвязана", "Привязка к кровати снята: " + coordinates(bedPos) + ".", false);
     }
 
+    public static BedAssignmentFeedback alreadyAssigned(String target) {
+        String hotbarMessage = target.equals("Кровать") ? "Эта кровать уже назначена" : "Это рабочее место уже назначено";
+        return new BedAssignmentFeedback(hotbarMessage, target + " уже назначено этому жителю. Выбор сохранён.", false);
+    }
+
     public static BedAssignmentFeedback bedUnavailable(BlockPos bedPos) {
         return new BedAssignmentFeedback("Эта кровать сейчас занята", "Кровать занята, но её владельца не удалось безопасно найти: " + coordinates(bedPos) + ".", true);
     }

@@ -5,6 +5,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import com.mojang.math.Axis;
 import net.minecraftforge.api.distmarker.Dist;
@@ -23,7 +24,11 @@ public final class ClientSelectedVillagerHud {
     }
 
     public static void update(boolean selected, boolean homeInCurrentDimension, Optional<net.minecraft.core.BlockPos> home) {
-        state = selected ? Optional.of(new BedHudState(homeInCurrentDimension, home)) : Optional.empty();
+        update(selected, homeInCurrentDimension, home, "");
+    }
+
+    public static void update(boolean selected, boolean homeInCurrentDimension, Optional<net.minecraft.core.BlockPos> home, String villagerName) {
+        state = selected ? Optional.of(new BedHudState(homeInCurrentDimension, home, villagerName)) : Optional.empty();
     }
 
     static Optional<net.minecraft.core.BlockPos> selectedBedForDirection() {
@@ -42,10 +47,12 @@ public final class ClientSelectedVillagerHud {
         }
         GuiGraphics graphics = event.getGuiGraphics();
         BedHudState hudState = state.orElseThrow();
-        graphics.fill(8, 8, 236, 55, 0xA0101010);
-        graphics.drawString(Minecraft.getInstance().font, Component.literal(headerText()), 12, 12, 0xFFFFFF, true);
-        graphics.renderItem(new ItemStack(Items.RED_BED), 12, 30);
-        graphics.drawString(Minecraft.getInstance().font, Component.literal(bedText(hudState)), 34, 35, 0xE0E0E0, false);
+        VillagerAssignmentMode mode = ClientVillagerAssignmentModeEvents.mode();
+        Optional<BlockState> workplace = workplaceAt(mode, hudState);
+        graphics.fill(8, 8, 196, 52, 0xA0101010);
+        graphics.drawString(Minecraft.getInstance().font, Component.literal(villagerTitle(hudState.villagerName())), 12, 12, 0xFFFFFF, true);
+        graphics.renderItem(targetIcon(mode, workplace), 11, 31);
+        graphics.drawString(Minecraft.getInstance().font, Component.literal(targetText(mode, hudState, workplace)), 33, 35, 0xE0E0E0, false);
         renderDirectionArrow(graphics, hudState);
     }
 
@@ -57,16 +64,44 @@ public final class ClientSelectedVillagerHud {
         return distance + " м. от вас";
     }
 
-    private static String bedText(BedHudState hudState) {
+    static String villagerTitle(String customName) {
+        return customName.isBlank() ? "Житель" : customName;
+    }
+
+    static String compactTargetText(VillagerAssignmentMode mode, int distance) {
+        return (mode == VillagerAssignmentMode.BED ? "Кровать" : "Работа") + " · " + distanceText(distance);
+    }
+
+    static ItemStack targetIcon(VillagerAssignmentMode mode, Optional<BlockState> workplace) {
+        if (mode == VillagerAssignmentMode.BED) {
+            return new ItemStack(Items.RED_BED);
+        }
+        return workplace.filter(state -> !state.isAir())
+                .map(state -> new ItemStack(state.getBlock().asItem()))
+                .orElseGet(() -> new ItemStack(Items.LECTERN));
+    }
+
+    private static Optional<BlockState> workplaceAt(VillagerAssignmentMode mode, BedHudState hudState) {
+        if (mode != VillagerAssignmentMode.PROFESSION || !hudState.homeInCurrentDimension() || hudState.home().isEmpty()) {
+            return Optional.empty();
+        }
+        return Optional.of(Minecraft.getInstance().level.getBlockState(hudState.home().orElseThrow()));
+    }
+
+    private static String targetText(VillagerAssignmentMode mode, BedHudState hudState, Optional<BlockState> workplace) {
+        String targetName = mode == VillagerAssignmentMode.BED ? "Кровать" : workplace
+                .filter(state -> !state.isAir())
+                .map(state -> state.getBlock().getName().getString())
+                .orElse("Работа");
         if (hudState.home().isEmpty()) {
-            return "Кровать: не назначена";
+            return targetName + ": не назначена";
         }
         if (!hudState.homeInCurrentDimension()) {
-            return "Кровать: другое измерение";
+            return targetName + ": другое измерение";
         }
         net.minecraft.core.BlockPos home = hudState.home().orElseThrow();
         int distance = (int) Math.round(Minecraft.getInstance().player.position().distanceTo(Vec3.atCenterOf(home)));
-        return distanceText(distance);
+        return targetName + " · " + distanceText(distance);
     }
 
     private static void renderDirectionArrow(GuiGraphics graphics, BedHudState hudState) {
@@ -83,7 +118,7 @@ public final class ClientSelectedVillagerHud {
         );
         graphics.pose().pushPose();
         try {
-            graphics.pose().translate(220.0F, 39.0F, 0.0F);
+            graphics.pose().translate(180.0F, 39.0F, 0.0F);
             graphics.pose().mulPose(Axis.ZP.rotationDegrees(rotation));
             drawArrow(graphics);
         } finally {
@@ -99,6 +134,6 @@ public final class ClientSelectedVillagerHud {
         graphics.fill(-2, 1, 3, 8, color);
     }
 
-    private record BedHudState(boolean homeInCurrentDimension, Optional<net.minecraft.core.BlockPos> home) {
+    private record BedHudState(boolean homeInCurrentDimension, Optional<net.minecraft.core.BlockPos> home, String villagerName) {
     }
 }
