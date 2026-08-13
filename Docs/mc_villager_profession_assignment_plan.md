@@ -124,6 +124,6 @@
 - Обновить `Docs/README.md`.
 - Запустить `./gradlew clean build`.
 - Заменить только
-  `/Users/vladislavrykunov/Library/Application Support/minecraft/mods/mc_more_villagers_mod-0.1.0.jar`.
+  `/Users/vladislavrykunov/Library/Application Support/minecraft/mods/mc_more_villagers_mod-0.2.0.jar`.
 - Вручную проверить свободное место, место с владельцем, профессию уровня 1,
   профессию с торговлей, отмену, сон, рейд и два игрока на сервере.
