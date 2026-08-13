@@ -6,8 +6,15 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class VillagerAssignmentModeTest {
     @Test
-    void togglesBetweenBedAndProfessionModes() {
+    void cyclesThroughBedProfessionAndFarmerFieldModes() {
         assertEquals(VillagerAssignmentMode.PROFESSION, VillagerAssignmentMode.BED.next());
-        assertEquals(VillagerAssignmentMode.BED, VillagerAssignmentMode.PROFESSION.next());
+        assertEquals(VillagerAssignmentMode.FIELD, VillagerAssignmentMode.PROFESSION.next());
+        assertEquals(VillagerAssignmentMode.BED, VillagerAssignmentMode.FIELD.next());
+    }
+
+    @Test
+    void skipsFarmerFieldModeForOtherProfessions() {
+        assertEquals(VillagerAssignmentMode.PROFESSION, VillagerAssignmentMode.BED.nextFor(false));
+        assertEquals(VillagerAssignmentMode.BED, VillagerAssignmentMode.PROFESSION.nextFor(false));
     }
 }

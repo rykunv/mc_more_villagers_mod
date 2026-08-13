@@ -26,6 +26,7 @@ class ClientSelectedVillagerHudTest {
     void formatsOneLineTargetTextForEachAssignmentMode() {
         assertEquals("Кровать · 37 м. от вас", ClientSelectedVillagerHud.compactTargetText(VillagerAssignmentMode.BED, 37));
         assertEquals("Работа · 37 м. от вас", ClientSelectedVillagerHud.compactTargetText(VillagerAssignmentMode.PROFESSION, 37));
+        assertEquals("Поле · 37 м. от вас", ClientSelectedVillagerHud.compactTargetText(VillagerAssignmentMode.FIELD, 37));
     }
 
     @Test

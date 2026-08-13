@@ -1,6 +1,11 @@
 package com.rykunv.mc_more_villagers_mod;
 
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraft.client.Minecraft;
+import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.EntityHitResult;
+import net.minecraft.world.phys.HitResult;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -13,17 +18,39 @@ public final class ClientVillagerAssignmentModeEvents {
     }
 
     @SubscribeEvent
-    public static void toggleMode(TickEvent.ClientTickEvent event) {
+    public static void handleKeys(TickEvent.ClientTickEvent event) {
         if (event.phase != TickEvent.Phase.END) {
             return;
         }
         while (ClientVillagerAssignmentModeKey.TOGGLE_MODE.consumeClick()) {
-            mode = mode.next();
-            MoreVillagersNetwork.CHANNEL.sendToServer(new MoreVillagersNetwork.SetVillagerAssignmentModePacket(mode));
+            sendContextAction();
+        }
+        while (ClientVillagerAssignmentModeKey.OPEN_WORK_INVENTORY.consumeClick()) {
+            if (Minecraft.getInstance().hitResult instanceof EntityHitResult hit && hit.getEntity() instanceof Villager) {
+                MoreVillagersNetwork.CHANNEL.sendToServer(new MoreVillagersNetwork.OpenVillagerWorkInventoryPacket(hit.getEntity().getId()));
+            }
         }
     }
 
     public static VillagerAssignmentMode mode() {
         return mode;
+    }
+
+    public static void updateMode(VillagerAssignmentMode updatedMode) {
+        mode = updatedMode;
+        ClientFarmerFieldPreview.clear();
+    }
+
+    private static void sendContextAction() {
+        HitResult hit = Minecraft.getInstance().hitResult;
+        if (hit instanceof EntityHitResult entityHit && entityHit.getEntity() instanceof Villager) {
+            MoreVillagersNetwork.CHANNEL.sendToServer(MoreVillagersNetwork.ContextVillagerActionPacket.entity(entityHit.getEntity().getId()));
+        } else if (hit instanceof BlockHitResult blockHit && hit.getType() == HitResult.Type.BLOCK) {
+            ClientFarmerFieldPreview.handleContextBlock(blockHit.getBlockPos());
+            MoreVillagersNetwork.CHANNEL.sendToServer(MoreVillagersNetwork.ContextVillagerActionPacket.block(blockHit.getBlockPos()));
+        } else {
+            ClientFarmerFieldPreview.clear();
+            MoreVillagersNetwork.CHANNEL.sendToServer(MoreVillagersNetwork.ContextVillagerActionPacket.empty());
+        }
     }
 }

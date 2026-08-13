@@ -33,6 +33,10 @@ public final class ClientSelectedVillagerOutlineRenderer {
         if (minecraft.level == null) {
             return;
         }
+        if (ClientVillagerAssignmentModeEvents.mode() == VillagerAssignmentMode.FIELD) {
+            renderFieldPreview(event, minecraft);
+            return;
+        }
         Optional<BlockPos> selectedBed = ClientSelectedVillagerHud.selectedBedForDirection();
         if (selectedBed.isEmpty()) {
             return;
@@ -86,5 +90,22 @@ public final class ClientSelectedVillagerOutlineRenderer {
         } finally {
             event.getPoseStack().popPose();
         }
+    }
+
+    private static void renderFieldPreview(RenderLevelStageEvent event, Minecraft minecraft) {
+        Optional<McFarmerField> preview = ClientFarmerFieldPreview.currentPreview();
+        if (preview.isEmpty()) return;
+        McFarmerField field = preview.orElseThrow();
+        net.minecraft.world.phys.BlockHitResult hit = (net.minecraft.world.phys.BlockHitResult) minecraft.hitResult;
+        double y = hit.getBlockPos().getY() + 1.002D;
+        Vec3 camera = event.getCamera().getPosition();
+        MultiBufferSource.BufferSource buffers = minecraft.renderBuffers().bufferSource();
+        VertexConsumer lines = buffers.getBuffer(RenderType.lines());
+        float red = field.fitsMaximumSize() ? 1.0F : 1.0F;
+        float green = field.fitsMaximumSize() ? 0.84F : 0.18F;
+        LevelRenderer.renderLineBox(event.getPoseStack(), lines,
+                new AABB(field.minX(), y, field.minZ(), field.maxX() + 1.0D, y + 0.02D, field.maxZ() + 1.0D)
+                        .move(-camera.x, -camera.y, -camera.z), red, green, 0.0F, 1.0F);
+        buffers.endBatch(RenderType.lines());
     }
 }

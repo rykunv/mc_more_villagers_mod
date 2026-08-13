@@ -16,6 +16,9 @@ public final class ClientVillagerAssignmentModeKey {
             GLFW.GLFW_KEY_V,
             "key.categories.mc_more_villagers_mod"
     );
+    public static final KeyMapping OPEN_WORK_INVENTORY = new KeyMapping(
+            "key.mc_more_villagers_mod.open_work_inventory", InputConstants.Type.KEYSYM,
+            GLFW.GLFW_KEY_I, "key.categories.mc_more_villagers_mod");
 
     private ClientVillagerAssignmentModeKey() {
     }
@@ -23,5 +26,6 @@ public final class ClientVillagerAssignmentModeKey {
     @SubscribeEvent
     public static void register(RegisterKeyMappingsEvent event) {
         event.register(TOGGLE_MODE);
+        event.register(OPEN_WORK_INVENTORY);
     }
 }

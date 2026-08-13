@@ -1,0 +1,67 @@
+package com.rykunv.mc_more_villagers_mod;
+
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.ExperienceOrb;
+import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.inventory.MerchantMenu;
+import net.minecraftforge.event.AttachCapabilitiesEvent;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+import net.minecraftforge.event.entity.player.TradeWithVillagerEvent;
+import net.minecraftforge.event.entity.living.LivingEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+
+@Mod.EventBusSubscriber(modid = MoreVillagersMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
+public final class McVillagerWorkInventoryEvents {
+    private static final ResourceLocation KEY = ResourceLocation.fromNamespaceAndPath(MoreVillagersMod.MOD_ID, "villager_work_inventory");
+    private McVillagerWorkInventoryEvents() {}
+
+    @SubscribeEvent public static void attach(AttachCapabilitiesEvent<Entity> event) {
+        if (event.getObject() instanceof Villager) event.addCapability(KEY, new McVillagerWorkInventoryProvider());
+    }
+
+    @SubscribeEvent
+    public static void prepareInventorySales(PlayerInteractEvent.EntityInteract event) {
+        if (event.getEntity() instanceof net.minecraft.server.level.ServerPlayer player
+                && event.getHand() == net.minecraft.world.InteractionHand.MAIN_HAND
+                && !player.isShiftKeyDown()
+                && event.getTarget() instanceof Villager villager
+                && !villager.isBaby()) {
+            McVillagerInventorySales.prepareForTrading(villager);
+        }
+    }
+
+    @SubscribeEvent
+    public static void refreshInventorySales(LivingEvent.LivingTickEvent event) {
+        if (event.getEntity() instanceof Villager villager
+                && !villager.level().isClientSide()
+                && !villager.isBaby()
+                && villager.tickCount % 20 == 0) {
+            villager.getCapability(McVillagerWorkInventoryCapability.CAPABILITY).ifPresent(inventory -> {
+                inventory.compactForLevel(villager.getVillagerData().getLevel());
+                McVillagerInventorySales.prepareForTrading(villager);
+                McFarmerFieldWork.tick(villager, inventory);
+            });
+        }
+    }
+
+    /** Sends the same vanilla offer packet used when the trading screen opens, now with current XP. */
+    @SubscribeEvent
+    public static void refreshTradingScreenExperience(TradeWithVillagerEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer player)
+                || !(event.getAbstractVillager() instanceof Villager villager)
+                || !(event.getMerchantOffer() instanceof McVillagerInventorySaleOffer)
+                || !(player.containerMenu instanceof MerchantMenu)) {
+            return;
+        }
+        player.sendMerchantOffers(player.containerMenu.containerId, villager.getOffers(),
+                villager.getVillagerData().getLevel(), villager.getVillagerXp(),
+                villager.showProgressBar(), villager.canRestock());
+        villager.level().addFreshEntity(new ExperienceOrb(villager.level(), villager.getX(), villager.getY() + 0.5D,
+                villager.getZ(), McVillagerPlayerTradeExperience.amountFor(villager.getVillagerData().getLevel(),
+                villager.getVillagerXp())));
+    }
+
+}

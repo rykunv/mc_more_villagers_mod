@@ -9,6 +9,9 @@ import net.minecraftforge.network.simple.SimpleChannel;
 import net.minecraftforge.network.PacketDistributor;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.fml.DistExecutor;
+import net.minecraftforge.network.NetworkHooks;
+import net.minecraft.world.SimpleMenuProvider;
+import net.minecraft.network.chat.Component;
 
 import java.util.function.Supplier;
 
@@ -48,6 +51,9 @@ public final class MoreVillagersNetwork {
                 .add();
         CHANNEL.messageBuilder(ProfessionProposalPacket.class, nextPacketId++, NetworkDirection.PLAY_TO_CLIENT).encoder(ProfessionProposalPacket::encode).decoder(ProfessionProposalPacket::decode).consumerMainThread(ProfessionProposalPacket::handle).add();
         CHANNEL.messageBuilder(ResolveProfessionProposalPacket.class, nextPacketId++, NetworkDirection.PLAY_TO_SERVER).encoder(ResolveProfessionProposalPacket::encode).decoder(ResolveProfessionProposalPacket::decode).consumerMainThread(ResolveProfessionProposalPacket::handle).add();
+        CHANNEL.messageBuilder(OpenVillagerWorkInventoryPacket.class, nextPacketId++, NetworkDirection.PLAY_TO_SERVER).encoder(OpenVillagerWorkInventoryPacket::encode).decoder(OpenVillagerWorkInventoryPacket::decode).consumerMainThread(OpenVillagerWorkInventoryPacket::handle).add();
+        CHANNEL.messageBuilder(ContextVillagerActionPacket.class, nextPacketId++, NetworkDirection.PLAY_TO_SERVER).encoder(ContextVillagerActionPacket::encode).decoder(ContextVillagerActionPacket::decode).consumerMainThread(ContextVillagerActionPacket::handle).add();
+        CHANNEL.messageBuilder(AssignmentModeUpdatePacket.class, nextPacketId++, NetworkDirection.PLAY_TO_CLIENT).encoder(AssignmentModeUpdatePacket::encode).decoder(AssignmentModeUpdatePacket::decode).consumerMainThread(AssignmentModeUpdatePacket::handle).add();
     }
 
     public record CancelVillagerBedSelectionPacket() {
@@ -110,6 +116,44 @@ public final class MoreVillagersNetwork {
         public static void encode(ResolveProfessionProposalPacket p, FriendlyByteBuf b) { b.writeBoolean(p.confirmed); }
         public static ResolveProfessionProposalPacket decode(FriendlyByteBuf b) { return new ResolveProfessionProposalPacket(b.readBoolean()); }
         public static void handle(ResolveProfessionProposalPacket p, Supplier<NetworkEvent.Context> c) { NetworkEvent.Context x=c.get(); x.enqueueWork(() -> { if (x.getSender()!=null) VillagerBedAssignmentEvents.resolveProfessionProposal(x.getSender(), p.confirmed); }); x.setPacketHandled(true); }
+    }
+
+    public record OpenVillagerWorkInventoryPacket(int villagerEntityId) {
+        public static void encode(OpenVillagerWorkInventoryPacket packet, FriendlyByteBuf buffer) { buffer.writeVarInt(packet.villagerEntityId); }
+        public static OpenVillagerWorkInventoryPacket decode(FriendlyByteBuf buffer) { return new OpenVillagerWorkInventoryPacket(buffer.readVarInt()); }
+        public static void handle(OpenVillagerWorkInventoryPacket packet, Supplier<NetworkEvent.Context> contextSupplier) {
+            NetworkEvent.Context context = contextSupplier.get();
+            context.enqueueWork(() -> { if (context.getSender() != null && context.getSender().serverLevel().getEntity(packet.villagerEntityId) instanceof net.minecraft.world.entity.npc.Villager villager && !villager.isBaby() && context.getSender().distanceToSqr(villager) <= 36.0D) villager.getCapability(McVillagerWorkInventoryCapability.CAPABILITY).ifPresent(inventory -> {
+                boolean editable = context.getSender().getAbilities().instabuild;
+                int villagerLevel = villager.getVillagerData().getLevel();
+                NetworkHooks.openScreen(context.getSender(), new SimpleMenuProvider((id, playerInventory, player) -> new McVillagerWorkInventoryMenu(id, playerInventory, inventory, editable, villagerLevel), Component.literal("Инвентарь: ").append(villager.getDisplayName())), buffer -> { buffer.writeBoolean(editable); buffer.writeVarInt(villagerLevel); });
+            }); });
+            context.setPacketHandled(true);
+        }
+    }
+
+    public record ContextVillagerActionPacket(Target target, int entityId, net.minecraft.core.BlockPos blockPos) {
+        enum Target { ENTITY, BLOCK, EMPTY }
+        static ContextVillagerActionPacket entity(int entityId) { return new ContextVillagerActionPacket(Target.ENTITY, entityId, net.minecraft.core.BlockPos.ZERO); }
+        static ContextVillagerActionPacket block(net.minecraft.core.BlockPos blockPos) { return new ContextVillagerActionPacket(Target.BLOCK, -1, blockPos); }
+        static ContextVillagerActionPacket empty() { return new ContextVillagerActionPacket(Target.EMPTY, -1, net.minecraft.core.BlockPos.ZERO); }
+        public static void encode(ContextVillagerActionPacket packet, FriendlyByteBuf buffer) { buffer.writeEnum(packet.target); buffer.writeVarInt(packet.entityId); buffer.writeBlockPos(packet.blockPos); }
+        public static ContextVillagerActionPacket decode(FriendlyByteBuf buffer) { return new ContextVillagerActionPacket(buffer.readEnum(Target.class), buffer.readVarInt(), buffer.readBlockPos()); }
+        public static void handle(ContextVillagerActionPacket packet, Supplier<NetworkEvent.Context> contextSupplier) {
+            NetworkEvent.Context context = contextSupplier.get();
+            context.enqueueWork(() -> { if (context.getSender() != null) VillagerBedAssignmentEvents.handleContextAction(context.getSender(), packet.target, packet.entityId, packet.blockPos); });
+            context.setPacketHandled(true);
+        }
+    }
+
+    public record AssignmentModeUpdatePacket(VillagerAssignmentMode mode) {
+        public static void encode(AssignmentModeUpdatePacket packet, FriendlyByteBuf buffer) { buffer.writeEnum(packet.mode); }
+        public static AssignmentModeUpdatePacket decode(FriendlyByteBuf buffer) { return new AssignmentModeUpdatePacket(buffer.readEnum(VillagerAssignmentMode.class)); }
+        public static void handle(AssignmentModeUpdatePacket packet, Supplier<NetworkEvent.Context> contextSupplier) { NetworkEvent.Context context = contextSupplier.get(); context.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientVillagerAssignmentModeEvents.updateMode(packet.mode))); context.setPacketHandled(true); }
+    }
+
+    public static void sendAssignmentMode(net.minecraft.server.level.ServerPlayer player, VillagerAssignmentMode mode) {
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new AssignmentModeUpdatePacket(mode));
     }
 
     public record BedAssignmentFeedbackPacket(BedAssignmentFeedback feedback) {

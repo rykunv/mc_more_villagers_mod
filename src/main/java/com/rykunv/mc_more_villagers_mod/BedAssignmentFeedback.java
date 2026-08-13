@@ -40,6 +40,22 @@ public record BedAssignmentFeedback(String hotbarMessage, String detailedMessage
         return new BedAssignmentFeedback("Это не кровать жителя", "Выберите целую кровать, которую Minecraft распознаёт как домашний POI.", true);
     }
 
+    public static BedAssignmentFeedback fieldFirstCorner() {
+        return new BedAssignmentFeedback("Первый угол поля выбран", "Выберите второй угол поля.", false);
+    }
+
+    public static BedAssignmentFeedback fieldAssigned(McFarmerField field) {
+        return new BedAssignmentFeedback("Поле назначено", "Размер поля: " + field.width() + "×" + field.length() + ".", false);
+    }
+
+    public static BedAssignmentFeedback fieldTooLarge() {
+        return new BedAssignmentFeedback("Поле слишком большое", "Размер поля не может превышать 32×32 клетки.", true);
+    }
+
+    public static BedAssignmentFeedback fieldOnlyForFarmer() {
+        return new BedAssignmentFeedback("Поле доступно только фермеру", "Сначала назначьте жителю профессию фермера.", true);
+    }
+
     private static String coordinates(BlockPos pos) {
         return "x=" + pos.getX() + ", y=" + pos.getY() + ", z=" + pos.getZ();
     }

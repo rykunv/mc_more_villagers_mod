@@ -1,0 +1,98 @@
+package com.rykunv.mc_more_villagers_mod;
+
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.item.ItemStack;
+import net.minecraftforge.items.ItemStackHandler;
+
+import java.util.Optional;
+
+/** Persistent career inventory kept separately from the villager's vanilla food inventory. */
+public final class McVillagerWorkInventory extends ItemStackHandler {
+    public static final int MAX_SLOTS = 45;
+    private final McVillagerSaleState saleState = new McVillagerSaleState();
+    private McFarmerField farmerField;
+    private long revision;
+
+    public McVillagerWorkInventory() {
+        super(MAX_SLOTS);
+    }
+
+    public static int slotsForLevel(int level) {
+        int normalizedLevel = Math.max(1, Math.min(5, level));
+        return normalizedLevel * 9;
+    }
+
+    public int accessibleSlots(int villagerLevel) {
+        return slotsForLevel(villagerLevel);
+    }
+
+    static int compactionSourceStart(int villagerLevel) {
+        return slotsForLevel(villagerLevel);
+    }
+
+    /** Moves what fits from newly locked rows into the currently usable rows without deleting overflow. */
+    public void compactForLevel(int villagerLevel) {
+        int accessibleSlots = compactionSourceStart(villagerLevel);
+        for (int sourceSlot = accessibleSlots; sourceSlot < getSlots(); sourceSlot++) {
+            ItemStack remaining = getStackInSlot(sourceSlot).copy();
+            if (remaining.isEmpty()) {
+                continue;
+            }
+            for (int targetSlot = 0; targetSlot < accessibleSlots && !remaining.isEmpty(); targetSlot++) {
+                remaining = insertItem(targetSlot, remaining, false);
+            }
+            if (remaining.getCount() != getStackInSlot(sourceSlot).getCount()) {
+                setStackInSlot(sourceSlot, remaining);
+            }
+        }
+    }
+
+    public McVillagerSaleState saleState() {
+        return saleState;
+    }
+
+    public Optional<McFarmerField> farmerField() {
+        return Optional.ofNullable(farmerField);
+    }
+
+    public void setFarmerField(McFarmerField farmerField) {
+        this.farmerField = farmerField;
+    }
+
+    public long revision() {
+        return revision;
+    }
+
+    @Override
+    protected void onContentsChanged(int slot) {
+        revision++;
+    }
+
+    @Override
+    public CompoundTag serializeNBT() {
+        CompoundTag tag = super.serializeNBT();
+        tag.put("McVillagerSaleState", saleState.serializeNBT());
+        if (farmerField != null) {
+            CompoundTag field = new CompoundTag();
+            field.putInt("MinX", farmerField.minX());
+            field.putInt("MaxX", farmerField.maxX());
+            field.putInt("MinZ", farmerField.minZ());
+            field.putInt("MaxZ", farmerField.maxZ());
+            tag.put("McFarmerField", field);
+        }
+        return tag;
+    }
+
+    @Override
+    public void deserializeNBT(CompoundTag tag) {
+        super.deserializeNBT(tag);
+        if (tag.contains("McVillagerSaleState")) {
+            saleState.deserializeNBT(tag.getCompound("McVillagerSaleState"));
+        }
+        farmerField = tag.contains("McFarmerField") ? readFarmerField(tag.getCompound("McFarmerField")) : null;
+    }
+
+    private static McFarmerField readFarmerField(CompoundTag tag) {
+        return new McFarmerField(tag.getInt("MinX"), tag.getInt("MaxX"), tag.getInt("MinZ"), tag.getInt("MaxZ"));
+    }
+}

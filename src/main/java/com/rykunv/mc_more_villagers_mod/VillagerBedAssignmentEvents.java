@@ -9,6 +9,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.ai.Brain;
 import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.entity.npc.VillagerProfession;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.schedule.Activity;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
@@ -36,11 +37,11 @@ public final class VillagerBedAssignmentEvents {
     private static final Map<UUID, GlowState> GLOWING_VILLAGERS = new HashMap<>();
     private static final VillagerAssignmentModeStore ASSIGNMENT_MODES = new VillagerAssignmentModeStore();
     private static final Map<UUID, ProfessionChangeProposal> PROFESSION_PROPOSALS = new HashMap<>();
+    private static final Map<UUID, BlockPos> FIELD_FIRST_CORNERS = new HashMap<>();
 
     private VillagerBedAssignmentEvents() {
     }
 
-    @SubscribeEvent
     public static void selectVillager(PlayerInteractEvent.EntityInteract event) {
         if (!(event.getEntity() instanceof ServerPlayer player)
                 || event.getHand() != InteractionHand.MAIN_HAND
@@ -70,7 +71,6 @@ public final class VillagerBedAssignmentEvents {
         sendFeedback(player, BedAssignmentFeedback.selected());
     }
 
-    @SubscribeEvent
     public static void assignBed(PlayerInteractEvent.RightClickBlock event) {
         if (!(event.getEntity() instanceof ServerPlayer player)
                 || event.getHand() != InteractionHand.MAIN_HAND
@@ -131,7 +131,6 @@ public final class VillagerBedAssignmentEvents {
         }
     }
 
-    @SubscribeEvent
     public static void proposeProfession(PlayerInteractEvent.RightClickBlock event) {
         if (!(event.getEntity() instanceof ServerPlayer player) || event.getHand() != InteractionHand.MAIN_HAND
                 || !isSneakingWithEmptyMainHand(player) || ASSIGNMENT_MODES.modeFor(player.getUUID()) != VillagerAssignmentMode.PROFESSION) {
@@ -161,6 +160,33 @@ public final class VillagerBedAssignmentEvents {
         MoreVillagersNetwork.sendProfessionProposal(player, proposal, villager.getVillagerData().getProfession(), villager.getVillagerData().getLevel());
     }
 
+    public static void assignFarmerField(PlayerInteractEvent.RightClickBlock event) {
+        if (!(event.getEntity() instanceof ServerPlayer player) || event.getHand() != InteractionHand.MAIN_HAND
+                || !isSneakingWithEmptyMainHand(player) || ASSIGNMENT_MODES.modeFor(player.getUUID()) != VillagerAssignmentMode.FIELD) return;
+        Optional<Villager> selected = selectedVillagerFor(player);
+        if (selected.isEmpty()) return;
+        Villager villager = selected.orElseThrow();
+        if (villager.getVillagerData().getProfession() != VillagerProfession.FARMER) {
+            sendFeedback(player, BedAssignmentFeedback.fieldOnlyForFarmer());
+            return;
+        }
+        event.setCanceled(true);
+        event.setCancellationResult(InteractionResult.SUCCESS);
+        BlockPos first = FIELD_FIRST_CORNERS.putIfAbsent(player.getUUID(), event.getPos());
+        if (first == null) {
+            sendFeedback(player, BedAssignmentFeedback.fieldFirstCorner());
+            return;
+        }
+        McFarmerField field = McFarmerField.between(first, event.getPos());
+        FIELD_FIRST_CORNERS.remove(player.getUUID());
+        if (!field.fitsMaximumSize()) {
+            sendFeedback(player, BedAssignmentFeedback.fieldTooLarge());
+            return;
+        }
+        villager.getCapability(McVillagerWorkInventoryCapability.CAPABILITY).ifPresent(inventory -> inventory.setFarmerField(field));
+        sendFeedback(player, BedAssignmentFeedback.fieldAssigned(field));
+    }
+
     public static void resolveProfessionProposal(ServerPlayer player, boolean confirmed) {
         ProfessionChangeProposal proposal = PROFESSION_PROPOSALS.remove(player.getUUID());
         if (!confirmed || proposal == null || !proposal.isActive(player.serverLevel().getGameTime())) return;
@@ -176,6 +202,7 @@ public final class VillagerBedAssignmentEvents {
     }
 
     public static void cancelSelection(ServerPlayer player) {
+        FIELD_FIRST_CORNERS.remove(player.getUUID());
         if (clearSelection(player.server, player.getUUID())) {
             clearSelectedVillagerHud(player);
             sendFeedback(player, BedAssignmentFeedback.cancelled());
@@ -185,6 +212,7 @@ public final class VillagerBedAssignmentEvents {
     public static void setAssignmentMode(ServerPlayer player, VillagerAssignmentMode mode) {
         ASSIGNMENT_MODES.setMode(player.getUUID(), mode);
         PROFESSION_PROPOSALS.remove(player.getUUID());
+        FIELD_FIRST_CORNERS.remove(player.getUUID());
         SelectedVillager selected = SELECTED_VILLAGERS.get(player.getUUID());
         if (selected == null) {
             return;
@@ -194,6 +222,85 @@ public final class VillagerBedAssignmentEvents {
             updateGlowForMode(player, villager, mode);
             showSelectedVillagerHud(player, villager);
         }
+    }
+
+    public static void handleContextAction(ServerPlayer player, MoreVillagersNetwork.ContextVillagerActionPacket.Target target, int entityId, BlockPos blockPos) {
+        switch (target) {
+            case ENTITY -> handleVillagerContext(player, entityId);
+            case BLOCK -> handleBlockContext(player, blockPos);
+            case EMPTY -> cancelSelection(player);
+        }
+    }
+
+    private static void handleVillagerContext(ServerPlayer player, int entityId) {
+        Entity entity = player.serverLevel().getEntity(entityId);
+        if (!(entity instanceof Villager villager) || villager.isBaby() || player.distanceToSqr(villager) > 36.0D) return;
+        Optional<UUID> selected = selectedVillager(player, player.serverLevel().getGameTime());
+        if (selected.filter(villager.getUUID()::equals).isPresent()) {
+            VillagerAssignmentMode next = ASSIGNMENT_MODES.modeFor(player.getUUID())
+                    .nextFor(villager.getVillagerData().getProfession() == VillagerProfession.FARMER);
+            setAssignmentMode(player, next);
+            MoreVillagersNetwork.sendAssignmentMode(player, next);
+            return;
+        }
+        clearSelection(player.server, player.getUUID());
+        FIELD_FIRST_CORNERS.remove(player.getUUID());
+        ASSIGNMENT_MODES.setMode(player.getUUID(), VillagerAssignmentMode.BED);
+        SELECTED_VILLAGERS.put(player.getUUID(), new SelectedVillager(
+                VillagerBedSelection.select(Optional.empty(), villager.getUUID(), player.serverLevel().getGameTime()).orElseThrow(),
+                villager.level().dimension()));
+        addGlow(player, villager);
+        showSelectedVillagerHud(player, villager);
+        MoreVillagersNetwork.sendAssignmentMode(player, VillagerAssignmentMode.BED);
+        sendFeedback(player, BedAssignmentFeedback.selected());
+    }
+
+    private static void handleBlockContext(ServerPlayer player, BlockPos blockPos) {
+        if (player.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(blockPos)) > 36.0D || selectedVillager(player, player.serverLevel().getGameTime()).isEmpty()) return;
+        switch (ASSIGNMENT_MODES.modeFor(player.getUUID())) {
+            case BED -> assignBedAt(player, blockPos);
+            case PROFESSION -> proposeProfessionAt(player, blockPos);
+            case FIELD -> assignFarmerFieldAt(player, blockPos);
+        }
+    }
+
+    private static void assignBedAt(ServerPlayer player, BlockPos clickedPos) {
+        BlockPos bedPos = resolveBedPoiPosition(player.serverLevel(), clickedPos);
+        if (bedPos == null) { sendFeedback(player, BedAssignmentFeedback.notABed()); return; }
+        Villager villager = selectedVillagerFor(player).orElse(null);
+        if (villager == null || !canChangeHome(villager)) { cancelSelection(player); sendFeedback(player, BedAssignmentFeedback.villagerUnavailable()); return; }
+        if (VillagerHomeAssignment.isCurrentHome(villager.getBrain().getMemory(MemoryModuleType.HOME), player.serverLevel().dimension(), bedPos)) { sendFeedback(player, BedAssignmentFeedback.alreadyAssigned("Кровать")); return; }
+        Optional<Villager> currentOwner = findCurrentOwner(player.serverLevel(), villager, bedPos);
+        if (currentOwner.isPresent() && !canChangeHome(currentOwner.orElseThrow())) { cancelSelection(player); sendFeedback(player, BedAssignmentFeedback.currentOwnerUnavailable()); return; }
+        Optional<net.minecraft.core.GlobalPos> previous = currentOwner.flatMap(owner -> owner.getBrain().getMemory(MemoryModuleType.HOME));
+        currentOwner.ifPresent(owner -> VillagerHomeAssignment.releaseHome(player.serverLevel(), owner));
+        boolean changed = VillagerHomeAssignment.assignOrRelease(player.serverLevel(), villager, bedPos);
+        if (!changed && currentOwner.isPresent() && previous.isPresent()) VillagerHomeAssignment.restoreHome(player.serverLevel(), currentOwner.orElseThrow(), previous.orElseThrow());
+        if (changed) sendFeedback(player, BedAssignmentFeedback.assigned(bedPos)); else sendFeedback(player, BedAssignmentFeedback.bedUnavailable(bedPos));
+    }
+
+    private static void proposeProfessionAt(ServerPlayer player, BlockPos pos) {
+        Optional<net.minecraft.world.entity.npc.VillagerProfession> profession = VillagerProfessionAssignment.professionAt(player.serverLevel(), pos);
+        Villager villager = selectedVillagerFor(player).orElse(null);
+        if (villager == null || profession.isEmpty() || !canChangeHome(villager)) return;
+        if (VillagerProfessionAssignment.isCurrentJob(villager, player.serverLevel(), pos, profession.orElseThrow())) { sendFeedback(player, BedAssignmentFeedback.alreadyAssigned("Рабочее место")); return; }
+        Optional<UUID> owner = findJobOwner(player.serverLevel(), villager, pos).map(Entity::getUUID);
+        ProfessionChangeProposal proposal = new ProfessionChangeProposal(villager.getUUID(), pos, profession.orElseThrow(), owner, player.serverLevel().getGameTime() + 200L);
+        PROFESSION_PROPOSALS.put(player.getUUID(), proposal);
+        MoreVillagersNetwork.sendProfessionProposal(player, proposal, villager.getVillagerData().getProfession(), villager.getVillagerData().getLevel());
+    }
+
+    private static void assignFarmerFieldAt(ServerPlayer player, BlockPos pos) {
+        Villager villager = selectedVillagerFor(player).orElse(null);
+        if (villager == null) return;
+        if (villager.getVillagerData().getProfession() != VillagerProfession.FARMER) { sendFeedback(player, BedAssignmentFeedback.fieldOnlyForFarmer()); return; }
+        BlockPos first = FIELD_FIRST_CORNERS.putIfAbsent(player.getUUID(), pos);
+        if (first == null) { sendFeedback(player, BedAssignmentFeedback.fieldFirstCorner()); return; }
+        McFarmerField field = McFarmerField.between(first, pos);
+        FIELD_FIRST_CORNERS.remove(player.getUUID());
+        if (!field.fitsMaximumSize()) { sendFeedback(player, BedAssignmentFeedback.fieldTooLarge()); return; }
+        villager.getCapability(McVillagerWorkInventoryCapability.CAPABILITY).ifPresent(inventory -> inventory.setFarmerField(field));
+        sendFeedback(player, BedAssignmentFeedback.fieldAssigned(field));
     }
 
     @SubscribeEvent
@@ -283,6 +390,11 @@ public final class VillagerBedAssignmentEvents {
         return VillagerBedSelection.activeVillager(Optional.of(selected.selection()), gameTime);
     }
 
+    public static Optional<Villager> selectedVillagerFor(ServerPlayer player) {
+        return selectedVillager(player, player.serverLevel().getGameTime())
+                .map(player.serverLevel()::getEntity).filter(Villager.class::isInstance).map(Villager.class::cast);
+    }
+
     private static BlockPos resolveBedPoiPosition(ServerLevel level, BlockPos clickedPos) {
         BlockState state = level.getBlockState(clickedPos);
         if (!(state.getBlock() instanceof BedBlock)) {
@@ -316,7 +428,16 @@ public final class VillagerBedAssignmentEvents {
     }
 
     private static void showSelectedVillagerHud(ServerPlayer player, Villager villager) {
-        if (ASSIGNMENT_MODES.modeFor(player.getUUID()) == VillagerAssignmentMode.PROFESSION) {
+        VillagerAssignmentMode mode = ASSIGNMENT_MODES.modeFor(player.getUUID());
+        if (mode == VillagerAssignmentMode.FIELD) {
+            Optional<BlockPos> fieldCenter = villager.getCapability(McVillagerWorkInventoryCapability.CAPABILITY).resolve()
+                    .flatMap(McVillagerWorkInventory::farmerField)
+                    .map(field -> new BlockPos((field.minX() + field.maxX()) / 2, villager.getBlockY(),
+                            (field.minZ() + field.maxZ()) / 2));
+            MoreVillagersNetwork.sendSelectedVillagerHud(player, true, true, fieldCenter, villagerTitle(villager));
+            return;
+        }
+        if (mode == VillagerAssignmentMode.PROFESSION) {
             Optional<net.minecraft.core.GlobalPos> job = villager.getBrain().getMemory(MemoryModuleType.JOB_SITE);
             boolean jobInCurrentDimension = job.map(current -> current.dimension().equals(player.serverLevel().dimension())).orElse(true);
             MoreVillagersNetwork.sendSelectedVillagerHud(player, true, jobInCurrentDimension, job.map(net.minecraft.core.GlobalPos::pos), villagerTitle(villager));
@@ -361,13 +482,12 @@ public final class VillagerBedAssignmentEvents {
                 boolean wasGlowing = villager.hasGlowingTag();
                 villager.setGlowingTag(true);
                 String oldTeam = null;
-                if (ASSIGNMENT_MODES.modeFor(player.getUUID()) == VillagerAssignmentMode.PROFESSION) {
+                VillagerAssignmentMode mode = ASSIGNMENT_MODES.modeFor(player.getUUID());
+                if (mode != VillagerAssignmentMode.BED) {
                     String name = villager.getScoreboardName();
                     PlayerTeam previous = player.server.getScoreboard().getPlayersTeam(name);
                     oldTeam = previous == null ? "" : previous.getName();
-                    PlayerTeam cyan = player.server.getScoreboard().getPlayerTeam("mc_profession_selection");
-                    if (cyan == null) { cyan = player.server.getScoreboard().addPlayerTeam("mc_profession_selection"); cyan.setColor(ChatFormatting.AQUA); }
-                    player.server.getScoreboard().addPlayerToTeam(name, cyan);
+                    player.server.getScoreboard().addPlayerToTeam(name, selectionTeam(player, mode));
                 }
                 return new GlowState(wasGlowing, 1, oldTeam);
             }
@@ -378,16 +498,16 @@ public final class VillagerBedAssignmentEvents {
     private static void updateGlowForMode(ServerPlayer player, Villager villager, VillagerAssignmentMode mode) {
         GLOWING_VILLAGERS.computeIfPresent(villager.getUUID(), (villagerId, currentGlow) -> {
             String name = villager.getScoreboardName();
-            if (mode == VillagerAssignmentMode.PROFESSION && currentGlow.oldTeam() == null) {
+            if (mode != VillagerAssignmentMode.BED && currentGlow.oldTeam() == null) {
                 PlayerTeam previous = player.server.getScoreboard().getPlayersTeam(name);
                 String oldTeam = previous == null ? "" : previous.getName();
-                PlayerTeam cyan = player.server.getScoreboard().getPlayerTeam("mc_profession_selection");
-                if (cyan == null) {
-                    cyan = player.server.getScoreboard().addPlayerTeam("mc_profession_selection");
-                    cyan.setColor(ChatFormatting.AQUA);
-                }
-                player.server.getScoreboard().addPlayerToTeam(name, cyan);
+                player.server.getScoreboard().addPlayerToTeam(name, selectionTeam(player, mode));
                 return new GlowState(currentGlow.wasGlowing(), currentGlow.selectionCount(), oldTeam);
+            }
+            if (mode != VillagerAssignmentMode.BED) {
+                player.server.getScoreboard().removePlayerFromTeam(name);
+                player.server.getScoreboard().addPlayerToTeam(name, selectionTeam(player, mode));
+                return currentGlow;
             }
             if (mode == VillagerAssignmentMode.BED && currentGlow.oldTeam() != null) {
                 player.server.getScoreboard().removePlayerFromTeam(name);
@@ -401,6 +521,17 @@ public final class VillagerBedAssignmentEvents {
             }
             return currentGlow;
         });
+    }
+
+    private static PlayerTeam selectionTeam(ServerPlayer player, VillagerAssignmentMode mode) {
+        String teamName = mode == VillagerAssignmentMode.FIELD ? "mc_field_selection" : "mc_profession_selection";
+        ChatFormatting color = mode == VillagerAssignmentMode.FIELD ? ChatFormatting.YELLOW : ChatFormatting.AQUA;
+        PlayerTeam team = player.server.getScoreboard().getPlayerTeam(teamName);
+        if (team == null) {
+            team = player.server.getScoreboard().addPlayerTeam(teamName);
+            team.setColor(color);
+        }
+        return team;
     }
 
     private static void removeGlow(MinecraftServer server, UUID villagerId) {
