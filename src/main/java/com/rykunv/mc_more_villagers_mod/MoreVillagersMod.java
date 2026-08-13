@@ -11,6 +11,9 @@ import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
+import net.minecraftforge.fml.DistExecutor;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.fml.config.ModConfig;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -23,6 +26,9 @@ public class MoreVillagersMod {
 
     public MoreVillagersMod(FMLJavaModLoadingContext context) {
         IEventBus modEventBus = context.getModEventBus();
+        context.registerConfig(ModConfig.Type.CLIENT, MoreVillagersConfig.SPEC);
+        MoreVillagersNetwork.register();
+        DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> ClientDiagnosticsConfigScreen::register);
         ITEMS.register(modEventBus);
         modEventBus.addListener(this::addCreativeTabItem);
         modEventBus.addListener(this::registerCompassProperty);
@@ -35,7 +41,7 @@ public class MoreVillagersMod {
     }
 
     private void registerCompassProperty(FMLClientSetupEvent event) {
-        event.enqueueWork(() -> ItemProperties.register(VILLAGE_COMPASS.get(), new ResourceLocation("angle"),
+        event.enqueueWork(() -> ItemProperties.register(VILLAGE_COMPASS.get(), ResourceLocation.withDefaultNamespace("angle"),
                 new CompassItemPropertyFunction((level, stack, entity) -> VillageCompassTarget.readLodestoneTarget(stack.getTag()))));
     }
 }

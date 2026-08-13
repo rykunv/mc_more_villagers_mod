@@ -7,3 +7,8 @@
 - [План деревенского компаса](mc_village_compass_plan.md)
 - [Справочник по ИИ жителей в Minecraft 1.20.1](mc_villager_ai_reference.md)
 - [Размер и границы ванильной деревни в Minecraft 1.20.1](mc_village_size_reference.md)
+- [План назначения кровати жителю](mc_villager_bed_assignment_plan.md)
+- [План диагностики назначения кровати](mc_diagnostics_plan.md)
+- [План контуров выбранного жителя и его кровати](mc_villager_selection_outline_plan.md)
+- [План ручного назначения профессии жителю](mc_villager_profession_assignment_plan.md)
+- [Совместимость с Forge 47.4.20](mc_forge_47_4_20_compatibility.md)
