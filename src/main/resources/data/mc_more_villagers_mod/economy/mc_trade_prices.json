@@ -1,0 +1,4877 @@
+{
+  "source": "Итоговые цены, версия 0.2.0",
+  "prices": {
+    "minecraft:acacia_boat": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:acacia_button": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:acacia_chest_boat": {
+      "bundle_size": 1,
+      "emerald_price": 5
+    },
+    "minecraft:acacia_door": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:acacia_fence": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:acacia_fence_gate": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:acacia_hanging_sign": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:acacia_leaves": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:acacia_log": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:acacia_planks": {
+      "bundle_size": 4,
+      "emerald_price": 1
+    },
+    "minecraft:acacia_pressure_plate": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:acacia_sapling": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:acacia_sign": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:acacia_slab": {
+      "bundle_size": 5,
+      "emerald_price": 1
+    },
+    "minecraft:acacia_stairs": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:acacia_trapdoor": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:acacia_wood": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:activator_rail": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:allay_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 256
+    },
+    "minecraft:allium": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:amethyst_block": {
+      "bundle_size": 1,
+      "emerald_price": 22
+    },
+    "minecraft:amethyst_cluster": {
+      "bundle_size": 1,
+      "emerald_price": 5
+    },
+    "minecraft:amethyst_shard": {
+      "bundle_size": 1,
+      "emerald_price": 5
+    },
+    "minecraft:ancient_debris": {
+      "bundle_size": 1,
+      "emerald_price": 76
+    },
+    "minecraft:andesite": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:andesite_slab": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:andesite_stairs": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:andesite_wall": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:angler_pottery_sherd": {
+      "bundle_size": 1,
+      "emerald_price": 30
+    },
+    "minecraft:anvil": {
+      "bundle_size": 1,
+      "emerald_price": 92
+    },
+    "minecraft:apple": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:archer_pottery_sherd": {
+      "bundle_size": 1,
+      "emerald_price": 30
+    },
+    "minecraft:armor_stand": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:arms_up_pottery_sherd": {
+      "bundle_size": 1,
+      "emerald_price": 30
+    },
+    "minecraft:arrow": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:axolotl_bucket": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:axolotl_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 91
+    },
+    "minecraft:azalea": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:azalea_leaves": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:azure_bluet": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:baked_potato": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:bamboo": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:bamboo_block": {
+      "bundle_size": 1,
+      "emerald_price": 5
+    },
+    "minecraft:bamboo_button": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:bamboo_chest_raft": {
+      "bundle_size": 1,
+      "emerald_price": 17
+    },
+    "minecraft:bamboo_door": {
+      "bundle_size": 1,
+      "emerald_price": 6
+    },
+    "minecraft:bamboo_fence": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:bamboo_fence_gate": {
+      "bundle_size": 1,
+      "emerald_price": 7
+    },
+    "minecraft:bamboo_hanging_sign": {
+      "bundle_size": 1,
+      "emerald_price": 7
+    },
+    "minecraft:bamboo_mosaic": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:bamboo_mosaic_slab": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:bamboo_mosaic_stairs": {
+      "bundle_size": 1,
+      "emerald_price": 5
+    },
+    "minecraft:bamboo_planks": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:bamboo_pressure_plate": {
+      "bundle_size": 1,
+      "emerald_price": 6
+    },
+    "minecraft:bamboo_raft": {
+      "bundle_size": 1,
+      "emerald_price": 14
+    },
+    "minecraft:bamboo_sign": {
+      "bundle_size": 1,
+      "emerald_price": 6
+    },
+    "minecraft:bamboo_slab": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:bamboo_stairs": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:bamboo_trapdoor": {
+      "bundle_size": 1,
+      "emerald_price": 9
+    },
+    "minecraft:barrel": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:basalt": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:bat_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 16
+    },
+    "minecraft:beacon": {
+      "bundle_size": 1,
+      "emerald_price": 97
+    },
+    "minecraft:bee_nest": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:bee_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 32
+    },
+    "minecraft:beef": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:beehive": {
+      "bundle_size": 1,
+      "emerald_price": 10
+    },
+    "minecraft:beetroot": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:beetroot_seeds": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:beetroot_soup": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:bell": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:big_dripleaf": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:birch_boat": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:birch_button": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:birch_chest_boat": {
+      "bundle_size": 1,
+      "emerald_price": 5
+    },
+    "minecraft:birch_door": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:birch_fence": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:birch_fence_gate": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:birch_hanging_sign": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:birch_leaves": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:birch_log": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:birch_planks": {
+      "bundle_size": 4,
+      "emerald_price": 1
+    },
+    "minecraft:birch_pressure_plate": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:birch_sapling": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:birch_sign": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:birch_slab": {
+      "bundle_size": 5,
+      "emerald_price": 1
+    },
+    "minecraft:birch_stairs": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:birch_trapdoor": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:birch_wood": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:black_banner": {
+      "bundle_size": 1,
+      "emerald_price": 48
+    },
+    "minecraft:black_bed": {
+      "bundle_size": 1,
+      "emerald_price": 18
+    },
+    "minecraft:black_candle": {
+      "bundle_size": 1,
+      "emerald_price": 8
+    },
+    "minecraft:black_carpet": {
+      "bundle_size": 1,
+      "emerald_price": 5
+    },
+    "minecraft:black_concrete": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:black_concrete_powder": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:black_dye": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:black_glazed_terracotta": {
+      "bundle_size": 1,
+      "emerald_price": 14
+    },
+    "minecraft:black_shulker_box": {
+      "bundle_size": 1,
+      "emerald_price": 67
+    },
+    "minecraft:black_stained_glass": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:black_stained_glass_pane": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:black_terracotta": {
+      "bundle_size": 1,
+      "emerald_price": 13
+    },
+    "minecraft:black_wool": {
+      "bundle_size": 1,
+      "emerald_price": 8
+    },
+    "minecraft:blackstone": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:blackstone_slab": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:blackstone_stairs": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:blackstone_wall": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:blade_pottery_sherd": {
+      "bundle_size": 1,
+      "emerald_price": 30
+    },
+    "minecraft:blast_furnace": {
+      "bundle_size": 1,
+      "emerald_price": 31
+    },
+    "minecraft:blaze_powder": {
+      "bundle_size": 1,
+      "emerald_price": 5
+    },
+    "minecraft:blaze_rod": {
+      "bundle_size": 1,
+      "emerald_price": 10
+    },
+    "minecraft:blaze_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 136
+    },
+    "minecraft:blue_banner": {
+      "bundle_size": 1,
+      "emerald_price": 35
+    },
+    "minecraft:blue_bed": {
+      "bundle_size": 1,
+      "emerald_price": 16
+    },
+    "minecraft:blue_candle": {
+      "bundle_size": 1,
+      "emerald_price": 6
+    },
+    "minecraft:blue_carpet": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:blue_concrete": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:blue_concrete_powder": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:blue_dye": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:blue_glazed_terracotta": {
+      "bundle_size": 1,
+      "emerald_price": 13
+    },
+    "minecraft:blue_ice": {
+      "bundle_size": 1,
+      "emerald_price": 221
+    },
+    "minecraft:blue_orchid": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:blue_shulker_box": {
+      "bundle_size": 1,
+      "emerald_price": 65
+    },
+    "minecraft:blue_stained_glass": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:blue_stained_glass_pane": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:blue_terracotta": {
+      "bundle_size": 1,
+      "emerald_price": 12
+    },
+    "minecraft:blue_wool": {
+      "bundle_size": 1,
+      "emerald_price": 6
+    },
+    "minecraft:bone": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:bone_block": {
+      "bundle_size": 1,
+      "emerald_price": 5
+    },
+    "minecraft:bone_meal": {
+      "bundle_size": 3,
+      "emerald_price": 1
+    },
+    "minecraft:book": {
+      "bundle_size": 1,
+      "emerald_price": 14
+    },
+    "minecraft:bookshelf": {
+      "bundle_size": 1,
+      "emerald_price": 43
+    },
+    "minecraft:bow": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:bowl": {
+      "bundle_size": 4,
+      "emerald_price": 1
+    },
+    "minecraft:brain_coral": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:brain_coral_block": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:brain_coral_fan": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:bread": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:brewer_pottery_sherd": {
+      "bundle_size": 1,
+      "emerald_price": 30
+    },
+    "minecraft:brewing_stand": {
+      "bundle_size": 1,
+      "emerald_price": 13
+    },
+    "minecraft:brick": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:brick_slab": {
+      "bundle_size": 1,
+      "emerald_price": 8
+    },
+    "minecraft:brick_stairs": {
+      "bundle_size": 1,
+      "emerald_price": 16
+    },
+    "minecraft:brick_wall": {
+      "bundle_size": 1,
+      "emerald_price": 15
+    },
+    "minecraft:bricks": {
+      "bundle_size": 1,
+      "emerald_price": 15
+    },
+    "minecraft:brown_banner": {
+      "bundle_size": 1,
+      "emerald_price": 35
+    },
+    "minecraft:brown_bed": {
+      "bundle_size": 1,
+      "emerald_price": 16
+    },
+    "minecraft:brown_candle": {
+      "bundle_size": 1,
+      "emerald_price": 6
+    },
+    "minecraft:brown_carpet": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:brown_concrete": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:brown_concrete_powder": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:brown_dye": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:brown_glazed_terracotta": {
+      "bundle_size": 1,
+      "emerald_price": 13
+    },
+    "minecraft:brown_mushroom": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:brown_mushroom_block": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:brown_shulker_box": {
+      "bundle_size": 1,
+      "emerald_price": 65
+    },
+    "minecraft:brown_stained_glass": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:brown_stained_glass_pane": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:brown_terracotta": {
+      "bundle_size": 1,
+      "emerald_price": 12
+    },
+    "minecraft:brown_wool": {
+      "bundle_size": 1,
+      "emerald_price": 6
+    },
+    "minecraft:brush": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:bubble_coral": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:bubble_coral_block": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:bubble_coral_fan": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:bucket": {
+      "bundle_size": 1,
+      "emerald_price": 9
+    },
+    "minecraft:budding_amethyst": {
+      "bundle_size": 1,
+      "emerald_price": 13
+    },
+    "minecraft:burn_pottery_sherd": {
+      "bundle_size": 1,
+      "emerald_price": 30
+    },
+    "minecraft:cactus": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:cake": {
+      "bundle_size": 1,
+      "emerald_price": 9
+    },
+    "minecraft:calcite": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:calibrated_sculk_sensor": {
+      "bundle_size": 1,
+      "emerald_price": 24
+    },
+    "minecraft:camel_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 114
+    },
+    "minecraft:campfire": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:candle": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:carrot": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:carrot_on_a_stick": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:cartography_table": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:carved_pumpkin": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:cat_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 32
+    },
+    "minecraft:cauldron": {
+      "bundle_size": 1,
+      "emerald_price": 21
+    },
+    "minecraft:cave_spider_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 51
+    },
+    "minecraft:chain": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:charcoal": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:cherry_boat": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:cherry_button": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:cherry_chest_boat": {
+      "bundle_size": 1,
+      "emerald_price": 5
+    },
+    "minecraft:cherry_door": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:cherry_fence": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:cherry_fence_gate": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:cherry_hanging_sign": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:cherry_leaves": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:cherry_log": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:cherry_planks": {
+      "bundle_size": 4,
+      "emerald_price": 1
+    },
+    "minecraft:cherry_pressure_plate": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:cherry_sapling": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:cherry_sign": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:cherry_slab": {
+      "bundle_size": 5,
+      "emerald_price": 1
+    },
+    "minecraft:cherry_stairs": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:cherry_trapdoor": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:cherry_wood": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:chest": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:chest_minecart": {
+      "bundle_size": 1,
+      "emerald_price": 18
+    },
+    "minecraft:chicken": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:chicken_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 16
+    },
+    "minecraft:chiseled_bookshelf": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:chiseled_deepslate": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:chiseled_nether_bricks": {
+      "bundle_size": 1,
+      "emerald_price": 16
+    },
+    "minecraft:chiseled_polished_blackstone": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:chiseled_quartz_block": {
+      "bundle_size": 1,
+      "emerald_price": 10
+    },
+    "minecraft:chiseled_red_sandstone": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:chiseled_sandstone": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:chiseled_stone_bricks": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:chorus_flower": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:chorus_fruit": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:chorus_plant": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:clay": {
+      "bundle_size": 1,
+      "emerald_price": 11
+    },
+    "minecraft:clay_ball": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:clock": {
+      "bundle_size": 1,
+      "emerald_price": 20
+    },
+    "minecraft:coal": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:coal_block": {
+      "bundle_size": 1,
+      "emerald_price": 20
+    },
+    "minecraft:coal_ore": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:coarse_dirt": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:coast_armor_trim_smithing_template": {
+      "bundle_size": 1,
+      "emerald_price": 13
+    },
+    "minecraft:cobbled_deepslate": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:cobbled_deepslate_slab": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:cobbled_deepslate_stairs": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:cobbled_deepslate_wall": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:cobblestone": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:cobblestone_slab": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:cobblestone_stairs": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:cobblestone_wall": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:cobweb": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:cocoa_beans": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:cod": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:cod_bucket": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:cod_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 16
+    },
+    "minecraft:comparator": {
+      "bundle_size": 1,
+      "emerald_price": 25
+    },
+    "minecraft:compass": {
+      "bundle_size": 1,
+      "emerald_price": 17
+    },
+    "minecraft:composter": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:conduit": {
+      "bundle_size": 1,
+      "emerald_price": 169
+    },
+    "minecraft:cooked_beef": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:cooked_chicken": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:cooked_cod": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:cooked_mutton": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:cooked_porkchop": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:cooked_rabbit": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:cooked_salmon": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:cookie": {
+      "bundle_size": 4,
+      "emerald_price": 1
+    },
+    "minecraft:copper_block": {
+      "bundle_size": 1,
+      "emerald_price": 20
+    },
+    "minecraft:copper_ingot": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:copper_ore": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:cornflower": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:cow_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 16
+    },
+    "minecraft:cracked_deepslate_bricks": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:cracked_deepslate_tiles": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:cracked_nether_bricks": {
+      "bundle_size": 1,
+      "emerald_price": 16
+    },
+    "minecraft:cracked_polished_blackstone_bricks": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:cracked_stone_bricks": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:crafting_table": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:creeper_banner_pattern": {
+      "bundle_size": 1,
+      "emerald_price": 97
+    },
+    "minecraft:creeper_head": {
+      "bundle_size": 1,
+      "emerald_price": 96
+    },
+    "minecraft:creeper_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 45
+    },
+    "minecraft:crimson_button": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:crimson_door": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:crimson_fence": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:crimson_fence_gate": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:crimson_fungus": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:crimson_hanging_sign": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:crimson_hyphae": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:crimson_nylium": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:crimson_planks": {
+      "bundle_size": 4,
+      "emerald_price": 1
+    },
+    "minecraft:crimson_pressure_plate": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:crimson_roots": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:crimson_sign": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:crimson_slab": {
+      "bundle_size": 5,
+      "emerald_price": 1
+    },
+    "minecraft:crimson_stairs": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:crimson_stem": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:crimson_trapdoor": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:crossbow": {
+      "bundle_size": 1,
+      "emerald_price": 8
+    },
+    "minecraft:crying_obsidian": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:cut_copper": {
+      "bundle_size": 1,
+      "emerald_price": 20
+    },
+    "minecraft:cut_copper_slab": {
+      "bundle_size": 1,
+      "emerald_price": 10
+    },
+    "minecraft:cut_copper_stairs": {
+      "bundle_size": 1,
+      "emerald_price": 21
+    },
+    "minecraft:cut_red_sandstone": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:cut_red_sandstone_slab": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:cut_sandstone": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:cut_sandstone_slab": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:cyan_banner": {
+      "bundle_size": 1,
+      "emerald_price": 32
+    },
+    "minecraft:cyan_bed": {
+      "bundle_size": 1,
+      "emerald_price": 15
+    },
+    "minecraft:cyan_candle": {
+      "bundle_size": 1,
+      "emerald_price": 5
+    },
+    "minecraft:cyan_carpet": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:cyan_concrete": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:cyan_concrete_powder": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:cyan_dye": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:cyan_glazed_terracotta": {
+      "bundle_size": 1,
+      "emerald_price": 13
+    },
+    "minecraft:cyan_shulker_box": {
+      "bundle_size": 1,
+      "emerald_price": 64
+    },
+    "minecraft:cyan_stained_glass": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:cyan_stained_glass_pane": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:cyan_terracotta": {
+      "bundle_size": 1,
+      "emerald_price": 12
+    },
+    "minecraft:cyan_wool": {
+      "bundle_size": 1,
+      "emerald_price": 5
+    },
+    "minecraft:dandelion": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:danger_pottery_sherd": {
+      "bundle_size": 1,
+      "emerald_price": 30
+    },
+    "minecraft:dark_oak_boat": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:dark_oak_button": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:dark_oak_chest_boat": {
+      "bundle_size": 1,
+      "emerald_price": 5
+    },
+    "minecraft:dark_oak_door": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:dark_oak_fence": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:dark_oak_fence_gate": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:dark_oak_hanging_sign": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:dark_oak_leaves": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:dark_oak_log": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:dark_oak_planks": {
+      "bundle_size": 4,
+      "emerald_price": 1
+    },
+    "minecraft:dark_oak_pressure_plate": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:dark_oak_sapling": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:dark_oak_sign": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:dark_oak_slab": {
+      "bundle_size": 5,
+      "emerald_price": 1
+    },
+    "minecraft:dark_oak_stairs": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:dark_oak_trapdoor": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:dark_oak_wood": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:dark_prismarine": {
+      "bundle_size": 1,
+      "emerald_price": 64
+    },
+    "minecraft:dark_prismarine_slab": {
+      "bundle_size": 1,
+      "emerald_price": 32
+    },
+    "minecraft:dark_prismarine_stairs": {
+      "bundle_size": 1,
+      "emerald_price": 65
+    },
+    "minecraft:daylight_detector": {
+      "bundle_size": 1,
+      "emerald_price": 13
+    },
+    "minecraft:dead_brain_coral": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:dead_brain_coral_block": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:dead_brain_coral_fan": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:dead_bubble_coral": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:dead_bubble_coral_block": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:dead_bubble_coral_fan": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:dead_bush": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:dead_fire_coral": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:dead_fire_coral_block": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:dead_fire_coral_fan": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:dead_horn_coral": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:dead_horn_coral_block": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:dead_horn_coral_fan": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:dead_tube_coral": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:dead_tube_coral_block": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:dead_tube_coral_fan": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:decorated_pot": {
+      "bundle_size": 1,
+      "emerald_price": 15
+    },
+    "minecraft:deepslate": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:deepslate_brick_slab": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:deepslate_brick_stairs": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:deepslate_brick_wall": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:deepslate_bricks": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:deepslate_coal_ore": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:deepslate_copper_ore": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:deepslate_diamond_ore": {
+      "bundle_size": 1,
+      "emerald_price": 20
+    },
+    "minecraft:deepslate_emerald_ore": {
+      "bundle_size": 1,
+      "emerald_price": 43
+    },
+    "minecraft:deepslate_gold_ore": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:deepslate_iron_ore": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:deepslate_lapis_ore": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:deepslate_redstone_ore": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:deepslate_tile_slab": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:deepslate_tile_stairs": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:deepslate_tile_wall": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:deepslate_tiles": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:detector_rail": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:diamond": {
+      "bundle_size": 1,
+      "emerald_price": 16
+    },
+    "minecraft:diamond_axe": {
+      "bundle_size": 1,
+      "emerald_price": 49
+    },
+    "minecraft:diamond_block": {
+      "bundle_size": 1,
+      "emerald_price": 145
+    },
+    "minecraft:diamond_boots": {
+      "bundle_size": 1,
+      "emerald_price": 65
+    },
+    "minecraft:diamond_chestplate": {
+      "bundle_size": 1,
+      "emerald_price": 129
+    },
+    "minecraft:diamond_helmet": {
+      "bundle_size": 1,
+      "emerald_price": 81
+    },
+    "minecraft:diamond_hoe": {
+      "bundle_size": 1,
+      "emerald_price": 33
+    },
+    "minecraft:diamond_horse_armor": {
+      "bundle_size": 1,
+      "emerald_price": 30
+    },
+    "minecraft:diamond_leggings": {
+      "bundle_size": 1,
+      "emerald_price": 113
+    },
+    "minecraft:diamond_ore": {
+      "bundle_size": 1,
+      "emerald_price": 15
+    },
+    "minecraft:diamond_pickaxe": {
+      "bundle_size": 1,
+      "emerald_price": 49
+    },
+    "minecraft:diamond_shovel": {
+      "bundle_size": 1,
+      "emerald_price": 17
+    },
+    "minecraft:diamond_sword": {
+      "bundle_size": 1,
+      "emerald_price": 33
+    },
+    "minecraft:diorite": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:diorite_slab": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:diorite_stairs": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:diorite_wall": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:dirt": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:dirt_path": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:disc_fragment_5": {
+      "bundle_size": 1,
+      "emerald_price": 54
+    },
+    "minecraft:dispenser": {
+      "bundle_size": 1,
+      "emerald_price": 15
+    },
+    "minecraft:dolphin_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 40
+    },
+    "minecraft:donkey_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 32
+    },
+    "minecraft:dragon_egg": {
+      "bundle_size": 1,
+      "emerald_price": 152
+    },
+    "minecraft:dragon_head": {
+      "bundle_size": 1,
+      "emerald_price": 114
+    },
+    "minecraft:dried_kelp": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:dried_kelp_block": {
+      "bundle_size": 1,
+      "emerald_price": 10
+    },
+    "minecraft:dripstone_block": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:dropper": {
+      "bundle_size": 1,
+      "emerald_price": 11
+    },
+    "minecraft:drowned_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 51
+    },
+    "minecraft:dune_armor_trim_smithing_template": {
+      "bundle_size": 1,
+      "emerald_price": 17
+    },
+    "minecraft:echo_shard": {
+      "bundle_size": 1,
+      "emerald_price": 43
+    },
+    "minecraft:egg": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:elder_guardian_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 575
+    },
+    "minecraft:elytra": {
+      "bundle_size": 1,
+      "emerald_price": 121
+    },
+    "minecraft:emerald": {
+      "bundle_size": 1,
+      "emerald_price": 31
+    },
+    "minecraft:emerald_block": {
+      "bundle_size": 1,
+      "emerald_price": 281
+    },
+    "minecraft:emerald_ore": {
+      "bundle_size": 1,
+      "emerald_price": 30
+    },
+    "minecraft:enchanted_golden_apple": {
+      "bundle_size": 1,
+      "emerald_price": 85
+    },
+    "minecraft:enchanting_table": {
+      "bundle_size": 1,
+      "emerald_price": 61
+    },
+    "minecraft:end_crystal": {
+      "bundle_size": 1,
+      "emerald_price": 41
+    },
+    "minecraft:end_rod": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:end_stone": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:end_stone_brick_slab": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:end_stone_brick_stairs": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:end_stone_brick_wall": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:end_stone_bricks": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:ender_chest": {
+      "bundle_size": 1,
+      "emerald_price": 40
+    },
+    "minecraft:ender_dragon_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 1827
+    },
+    "minecraft:ender_eye": {
+      "bundle_size": 1,
+      "emerald_price": 11
+    },
+    "minecraft:ender_pearl": {
+      "bundle_size": 1,
+      "emerald_price": 5
+    },
+    "minecraft:enderman_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 91
+    },
+    "minecraft:endermite_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 64
+    },
+    "minecraft:evoker_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 362
+    },
+    "minecraft:explorer_pottery_sherd": {
+      "bundle_size": 1,
+      "emerald_price": 30
+    },
+    "minecraft:exposed_copper": {
+      "bundle_size": 1,
+      "emerald_price": 20
+    },
+    "minecraft:exposed_cut_copper": {
+      "bundle_size": 1,
+      "emerald_price": 20
+    },
+    "minecraft:exposed_cut_copper_slab": {
+      "bundle_size": 1,
+      "emerald_price": 10
+    },
+    "minecraft:exposed_cut_copper_stairs": {
+      "bundle_size": 1,
+      "emerald_price": 21
+    },
+    "minecraft:eye_armor_trim_smithing_template": {
+      "bundle_size": 1,
+      "emerald_price": 27
+    },
+    "minecraft:feather": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:fermented_spider_eye": {
+      "bundle_size": 1,
+      "emerald_price": 5
+    },
+    "minecraft:fern": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:fire_charge": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:fire_coral": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:fire_coral_block": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:fire_coral_fan": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:firework_rocket": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:fishing_rod": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:fletching_table": {
+      "bundle_size": 1,
+      "emerald_price": 7
+    },
+    "minecraft:flint": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:flint_and_steel": {
+      "bundle_size": 1,
+      "emerald_price": 6
+    },
+    "minecraft:flower_banner_pattern": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:flower_pot": {
+      "bundle_size": 1,
+      "emerald_price": 12
+    },
+    "minecraft:flowering_azalea": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:flowering_azalea_leaves": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:fox_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 40
+    },
+    "minecraft:friend_pottery_sherd": {
+      "bundle_size": 1,
+      "emerald_price": 30
+    },
+    "minecraft:frog_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 32
+    },
+    "minecraft:frogspawn": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:furnace": {
+      "bundle_size": 1,
+      "emerald_price": 7
+    },
+    "minecraft:furnace_minecart": {
+      "bundle_size": 1,
+      "emerald_price": 23
+    },
+    "minecraft:ghast_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 128
+    },
+    "minecraft:ghast_tear": {
+      "bundle_size": 1,
+      "emerald_price": 17
+    },
+    "minecraft:gilded_blackstone": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:glass": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:glass_bottle": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:glass_pane": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:glistering_melon_slice": {
+      "bundle_size": 1,
+      "emerald_price": 5
+    },
+    "minecraft:globe_banner_pattern": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:glow_berries": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:glow_ink_sac": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:glow_item_frame": {
+      "bundle_size": 1,
+      "emerald_price": 17
+    },
+    "minecraft:glow_lichen": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:glow_squid_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 32
+    },
+    "minecraft:glowstone": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:glowstone_dust": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:goat_horn": {
+      "bundle_size": 1,
+      "emerald_price": 17
+    },
+    "minecraft:goat_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 40
+    },
+    "minecraft:gold_block": {
+      "bundle_size": 1,
+      "emerald_price": 34
+    },
+    "minecraft:gold_ingot": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:gold_nugget": {
+      "bundle_size": 3,
+      "emerald_price": 1
+    },
+    "minecraft:gold_ore": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:golden_apple": {
+      "bundle_size": 1,
+      "emerald_price": 33
+    },
+    "minecraft:golden_axe": {
+      "bundle_size": 1,
+      "emerald_price": 12
+    },
+    "minecraft:golden_boots": {
+      "bundle_size": 1,
+      "emerald_price": 15
+    },
+    "minecraft:golden_carrot": {
+      "bundle_size": 1,
+      "emerald_price": 5
+    },
+    "minecraft:golden_chestplate": {
+      "bundle_size": 1,
+      "emerald_price": 30
+    },
+    "minecraft:golden_helmet": {
+      "bundle_size": 1,
+      "emerald_price": 19
+    },
+    "minecraft:golden_hoe": {
+      "bundle_size": 1,
+      "emerald_price": 8
+    },
+    "minecraft:golden_horse_armor": {
+      "bundle_size": 1,
+      "emerald_price": 17
+    },
+    "minecraft:golden_leggings": {
+      "bundle_size": 1,
+      "emerald_price": 26
+    },
+    "minecraft:golden_pickaxe": {
+      "bundle_size": 1,
+      "emerald_price": 12
+    },
+    "minecraft:golden_shovel": {
+      "bundle_size": 1,
+      "emerald_price": 5
+    },
+    "minecraft:golden_sword": {
+      "bundle_size": 1,
+      "emerald_price": 8
+    },
+    "minecraft:granite": {
+      "bundle_size": 1,
+      "emerald_price": 6
+    },
+    "minecraft:granite_slab": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:granite_stairs": {
+      "bundle_size": 1,
+      "emerald_price": 6
+    },
+    "minecraft:granite_wall": {
+      "bundle_size": 1,
+      "emerald_price": 6
+    },
+    "minecraft:grass": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:grass_block": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:gravel": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:gray_banner": {
+      "bundle_size": 1,
+      "emerald_price": 43
+    },
+    "minecraft:gray_bed": {
+      "bundle_size": 1,
+      "emerald_price": 17
+    },
+    "minecraft:gray_candle": {
+      "bundle_size": 1,
+      "emerald_price": 7
+    },
+    "minecraft:gray_carpet": {
+      "bundle_size": 1,
+      "emerald_price": 5
+    },
+    "minecraft:gray_concrete": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:gray_concrete_powder": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:gray_dye": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:gray_glazed_terracotta": {
+      "bundle_size": 1,
+      "emerald_price": 14
+    },
+    "minecraft:gray_shulker_box": {
+      "bundle_size": 1,
+      "emerald_price": 66
+    },
+    "minecraft:gray_stained_glass": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:gray_stained_glass_pane": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:gray_terracotta": {
+      "bundle_size": 1,
+      "emerald_price": 13
+    },
+    "minecraft:gray_wool": {
+      "bundle_size": 1,
+      "emerald_price": 7
+    },
+    "minecraft:green_banner": {
+      "bundle_size": 1,
+      "emerald_price": 38
+    },
+    "minecraft:green_bed": {
+      "bundle_size": 1,
+      "emerald_price": 16
+    },
+    "minecraft:green_candle": {
+      "bundle_size": 1,
+      "emerald_price": 6
+    },
+    "minecraft:green_carpet": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:green_concrete": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:green_concrete_powder": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:green_dye": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:green_glazed_terracotta": {
+      "bundle_size": 1,
+      "emerald_price": 13
+    },
+    "minecraft:green_shulker_box": {
+      "bundle_size": 1,
+      "emerald_price": 65
+    },
+    "minecraft:green_stained_glass": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:green_stained_glass_pane": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:green_terracotta": {
+      "bundle_size": 1,
+      "emerald_price": 12
+    },
+    "minecraft:green_wool": {
+      "bundle_size": 1,
+      "emerald_price": 6
+    },
+    "minecraft:grindstone": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:guardian_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 161
+    },
+    "minecraft:gunpowder": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:hanging_roots": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:hay_block": {
+      "bundle_size": 1,
+      "emerald_price": 5
+    },
+    "minecraft:heart_of_the_sea": {
+      "bundle_size": 1,
+      "emerald_price": 60
+    },
+    "minecraft:heart_pottery_sherd": {
+      "bundle_size": 1,
+      "emerald_price": 30
+    },
+    "minecraft:heartbreak_pottery_sherd": {
+      "bundle_size": 1,
+      "emerald_price": 30
+    },
+    "minecraft:heavy_weighted_pressure_plate": {
+      "bundle_size": 1,
+      "emerald_price": 6
+    },
+    "minecraft:hoglin_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 76
+    },
+    "minecraft:honey_block": {
+      "bundle_size": 1,
+      "emerald_price": 11
+    },
+    "minecraft:honey_bottle": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:honeycomb": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:honeycomb_block": {
+      "bundle_size": 1,
+      "emerald_price": 11
+    },
+    "minecraft:hopper": {
+      "bundle_size": 1,
+      "emerald_price": 17
+    },
+    "minecraft:hopper_minecart": {
+      "bundle_size": 1,
+      "emerald_price": 33
+    },
+    "minecraft:horn_coral": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:horn_coral_block": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:horn_coral_fan": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:horse_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 32
+    },
+    "minecraft:host_armor_trim_smithing_template": {
+      "bundle_size": 1,
+      "emerald_price": 17
+    },
+    "minecraft:howl_pottery_sherd": {
+      "bundle_size": 1,
+      "emerald_price": 30
+    },
+    "minecraft:husk_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 51
+    },
+    "minecraft:ice": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:infested_chiseled_stone_bricks": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:infested_cobblestone": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:infested_cracked_stone_bricks": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:infested_deepslate": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:infested_mossy_stone_bricks": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:infested_stone": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:infested_stone_bricks": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:ink_sac": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:iron_axe": {
+      "bundle_size": 1,
+      "emerald_price": 10
+    },
+    "minecraft:iron_bars": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:iron_block": {
+      "bundle_size": 1,
+      "emerald_price": 26
+    },
+    "minecraft:iron_boots": {
+      "bundle_size": 1,
+      "emerald_price": 12
+    },
+    "minecraft:iron_chestplate": {
+      "bundle_size": 1,
+      "emerald_price": 24
+    },
+    "minecraft:iron_door": {
+      "bundle_size": 1,
+      "emerald_price": 6
+    },
+    "minecraft:iron_golem_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 114
+    },
+    "minecraft:iron_helmet": {
+      "bundle_size": 1,
+      "emerald_price": 15
+    },
+    "minecraft:iron_hoe": {
+      "bundle_size": 1,
+      "emerald_price": 7
+    },
+    "minecraft:iron_horse_armor": {
+      "bundle_size": 1,
+      "emerald_price": 8
+    },
+    "minecraft:iron_ingot": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:iron_leggings": {
+      "bundle_size": 1,
+      "emerald_price": 21
+    },
+    "minecraft:iron_nugget": {
+      "bundle_size": 3,
+      "emerald_price": 1
+    },
+    "minecraft:iron_ore": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:iron_pickaxe": {
+      "bundle_size": 1,
+      "emerald_price": 10
+    },
+    "minecraft:iron_shovel": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:iron_sword": {
+      "bundle_size": 1,
+      "emerald_price": 7
+    },
+    "minecraft:iron_trapdoor": {
+      "bundle_size": 1,
+      "emerald_price": 12
+    },
+    "minecraft:item_frame": {
+      "bundle_size": 1,
+      "emerald_price": 14
+    },
+    "minecraft:jack_o_lantern": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:jukebox": {
+      "bundle_size": 1,
+      "emerald_price": 19
+    },
+    "minecraft:jungle_boat": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:jungle_button": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:jungle_chest_boat": {
+      "bundle_size": 1,
+      "emerald_price": 5
+    },
+    "minecraft:jungle_door": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:jungle_fence": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:jungle_fence_gate": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:jungle_hanging_sign": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:jungle_leaves": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:jungle_log": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:jungle_planks": {
+      "bundle_size": 4,
+      "emerald_price": 1
+    },
+    "minecraft:jungle_pressure_plate": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:jungle_sapling": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:jungle_sign": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:jungle_slab": {
+      "bundle_size": 5,
+      "emerald_price": 1
+    },
+    "minecraft:jungle_stairs": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:jungle_trapdoor": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:jungle_wood": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:kelp": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:ladder": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:lantern": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:lapis_block": {
+      "bundle_size": 1,
+      "emerald_price": 43
+    },
+    "minecraft:lapis_lazuli": {
+      "bundle_size": 1,
+      "emerald_price": 5
+    },
+    "minecraft:lapis_ore": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:large_amethyst_bud": {
+      "bundle_size": 1,
+      "emerald_price": 5
+    },
+    "minecraft:large_fern": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:lava_bucket": {
+      "bundle_size": 1,
+      "emerald_price": 12
+    },
+    "minecraft:lead": {
+      "bundle_size": 1,
+      "emerald_price": 5
+    },
+    "minecraft:leather": {
+      "bundle_size": 1,
+      "emerald_price": 11
+    },
+    "minecraft:leather_boots": {
+      "bundle_size": 1,
+      "emerald_price": 45
+    },
+    "minecraft:leather_chestplate": {
+      "bundle_size": 1,
+      "emerald_price": 90
+    },
+    "minecraft:leather_helmet": {
+      "bundle_size": 1,
+      "emerald_price": 56
+    },
+    "minecraft:leather_horse_armor": {
+      "bundle_size": 1,
+      "emerald_price": 79
+    },
+    "minecraft:leather_leggings": {
+      "bundle_size": 1,
+      "emerald_price": 79
+    },
+    "minecraft:lectern": {
+      "bundle_size": 1,
+      "emerald_price": 44
+    },
+    "minecraft:lever": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:light_blue_banner": {
+      "bundle_size": 1,
+      "emerald_price": 35
+    },
+    "minecraft:light_blue_bed": {
+      "bundle_size": 1,
+      "emerald_price": 16
+    },
+    "minecraft:light_blue_candle": {
+      "bundle_size": 1,
+      "emerald_price": 6
+    },
+    "minecraft:light_blue_carpet": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:light_blue_concrete": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:light_blue_concrete_powder": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:light_blue_dye": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:light_blue_glazed_terracotta": {
+      "bundle_size": 1,
+      "emerald_price": 13
+    },
+    "minecraft:light_blue_shulker_box": {
+      "bundle_size": 1,
+      "emerald_price": 65
+    },
+    "minecraft:light_blue_stained_glass": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:light_blue_stained_glass_pane": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:light_blue_terracotta": {
+      "bundle_size": 1,
+      "emerald_price": 12
+    },
+    "minecraft:light_blue_wool": {
+      "bundle_size": 1,
+      "emerald_price": 6
+    },
+    "minecraft:light_gray_banner": {
+      "bundle_size": 1,
+      "emerald_price": 35
+    },
+    "minecraft:light_gray_bed": {
+      "bundle_size": 1,
+      "emerald_price": 16
+    },
+    "minecraft:light_gray_candle": {
+      "bundle_size": 1,
+      "emerald_price": 6
+    },
+    "minecraft:light_gray_carpet": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:light_gray_concrete": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:light_gray_concrete_powder": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:light_gray_dye": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:light_gray_glazed_terracotta": {
+      "bundle_size": 1,
+      "emerald_price": 13
+    },
+    "minecraft:light_gray_shulker_box": {
+      "bundle_size": 1,
+      "emerald_price": 65
+    },
+    "minecraft:light_gray_stained_glass": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:light_gray_stained_glass_pane": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:light_gray_terracotta": {
+      "bundle_size": 1,
+      "emerald_price": 12
+    },
+    "minecraft:light_gray_wool": {
+      "bundle_size": 1,
+      "emerald_price": 6
+    },
+    "minecraft:light_weighted_pressure_plate": {
+      "bundle_size": 1,
+      "emerald_price": 8
+    },
+    "minecraft:lightning_rod": {
+      "bundle_size": 1,
+      "emerald_price": 7
+    },
+    "minecraft:lilac": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:lily_of_the_valley": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:lily_pad": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:lime_banner": {
+      "bundle_size": 1,
+      "emerald_price": 38
+    },
+    "minecraft:lime_bed": {
+      "bundle_size": 1,
+      "emerald_price": 16
+    },
+    "minecraft:lime_candle": {
+      "bundle_size": 1,
+      "emerald_price": 6
+    },
+    "minecraft:lime_carpet": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:lime_concrete": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:lime_concrete_powder": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:lime_dye": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:lime_glazed_terracotta": {
+      "bundle_size": 1,
+      "emerald_price": 13
+    },
+    "minecraft:lime_shulker_box": {
+      "bundle_size": 1,
+      "emerald_price": 65
+    },
+    "minecraft:lime_stained_glass": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:lime_stained_glass_pane": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:lime_terracotta": {
+      "bundle_size": 1,
+      "emerald_price": 12
+    },
+    "minecraft:lime_wool": {
+      "bundle_size": 1,
+      "emerald_price": 6
+    },
+    "minecraft:llama_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 36
+    },
+    "minecraft:lodestone": {
+      "bundle_size": 1,
+      "emerald_price": 343
+    },
+    "minecraft:loom": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:magenta_banner": {
+      "bundle_size": 1,
+      "emerald_price": 32
+    },
+    "minecraft:magenta_bed": {
+      "bundle_size": 1,
+      "emerald_price": 15
+    },
+    "minecraft:magenta_candle": {
+      "bundle_size": 1,
+      "emerald_price": 5
+    },
+    "minecraft:magenta_carpet": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:magenta_concrete": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:magenta_concrete_powder": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:magenta_dye": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:magenta_glazed_terracotta": {
+      "bundle_size": 1,
+      "emerald_price": 13
+    },
+    "minecraft:magenta_shulker_box": {
+      "bundle_size": 1,
+      "emerald_price": 64
+    },
+    "minecraft:magenta_stained_glass": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:magenta_stained_glass_pane": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:magenta_terracotta": {
+      "bundle_size": 1,
+      "emerald_price": 12
+    },
+    "minecraft:magenta_wool": {
+      "bundle_size": 1,
+      "emerald_price": 5
+    },
+    "minecraft:magma_block": {
+      "bundle_size": 1,
+      "emerald_price": 44
+    },
+    "minecraft:magma_cream": {
+      "bundle_size": 1,
+      "emerald_price": 11
+    },
+    "minecraft:magma_cube_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 91
+    },
+    "minecraft:mangrove_boat": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:mangrove_button": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:mangrove_chest_boat": {
+      "bundle_size": 1,
+      "emerald_price": 5
+    },
+    "minecraft:mangrove_door": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:mangrove_fence": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:mangrove_fence_gate": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:mangrove_hanging_sign": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:mangrove_leaves": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:mangrove_log": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:mangrove_planks": {
+      "bundle_size": 4,
+      "emerald_price": 1
+    },
+    "minecraft:mangrove_pressure_plate": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:mangrove_propagule": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:mangrove_roots": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:mangrove_sign": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:mangrove_slab": {
+      "bundle_size": 5,
+      "emerald_price": 1
+    },
+    "minecraft:mangrove_stairs": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:mangrove_trapdoor": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:mangrove_wood": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:map": {
+      "bundle_size": 1,
+      "emerald_price": 23
+    },
+    "minecraft:medium_amethyst_bud": {
+      "bundle_size": 1,
+      "emerald_price": 5
+    },
+    "minecraft:melon": {
+      "bundle_size": 1,
+      "emerald_price": 5
+    },
+    "minecraft:melon_seeds": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:melon_slice": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:milk_bucket": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:minecart": {
+      "bundle_size": 1,
+      "emerald_price": 15
+    },
+    "minecraft:miner_pottery_sherd": {
+      "bundle_size": 1,
+      "emerald_price": 30
+    },
+    "minecraft:mojang_banner_pattern": {
+      "bundle_size": 1,
+      "emerald_price": 87
+    },
+    "minecraft:mooshroom_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 161
+    },
+    "minecraft:moss_block": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:moss_carpet": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:mossy_cobblestone": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:mossy_cobblestone_slab": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:mossy_cobblestone_stairs": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:mossy_cobblestone_wall": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:mossy_stone_brick_slab": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:mossy_stone_brick_stairs": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:mossy_stone_brick_wall": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:mossy_stone_bricks": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:mourner_pottery_sherd": {
+      "bundle_size": 1,
+      "emerald_price": 30
+    },
+    "minecraft:mud": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:mud_brick_slab": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:mud_brick_stairs": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:mud_brick_wall": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:mud_bricks": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:muddy_mangrove_roots": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:mule_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 57
+    },
+    "minecraft:mushroom_stem": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:mushroom_stew": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:music_disc_11": {
+      "bundle_size": 1,
+      "emerald_price": 17
+    },
+    "minecraft:music_disc_13": {
+      "bundle_size": 1,
+      "emerald_price": 17
+    },
+    "minecraft:music_disc_5": {
+      "bundle_size": 1,
+      "emerald_price": 485
+    },
+    "minecraft:music_disc_blocks": {
+      "bundle_size": 1,
+      "emerald_price": 17
+    },
+    "minecraft:music_disc_cat": {
+      "bundle_size": 1,
+      "emerald_price": 17
+    },
+    "minecraft:music_disc_chirp": {
+      "bundle_size": 1,
+      "emerald_price": 17
+    },
+    "minecraft:music_disc_far": {
+      "bundle_size": 1,
+      "emerald_price": 17
+    },
+    "minecraft:music_disc_mall": {
+      "bundle_size": 1,
+      "emerald_price": 17
+    },
+    "minecraft:music_disc_mellohi": {
+      "bundle_size": 1,
+      "emerald_price": 17
+    },
+    "minecraft:music_disc_otherside": {
+      "bundle_size": 1,
+      "emerald_price": 17
+    },
+    "minecraft:music_disc_pigstep": {
+      "bundle_size": 1,
+      "emerald_price": 68
+    },
+    "minecraft:music_disc_relic": {
+      "bundle_size": 1,
+      "emerald_price": 48
+    },
+    "minecraft:music_disc_stal": {
+      "bundle_size": 1,
+      "emerald_price": 17
+    },
+    "minecraft:music_disc_strad": {
+      "bundle_size": 1,
+      "emerald_price": 17
+    },
+    "minecraft:music_disc_wait": {
+      "bundle_size": 1,
+      "emerald_price": 17
+    },
+    "minecraft:music_disc_ward": {
+      "bundle_size": 1,
+      "emerald_price": 17
+    },
+    "minecraft:mutton": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:mycelium": {
+      "bundle_size": 1,
+      "emerald_price": 6
+    },
+    "minecraft:name_tag": {
+      "bundle_size": 1,
+      "emerald_price": 13
+    },
+    "minecraft:nautilus_shell": {
+      "bundle_size": 1,
+      "emerald_price": 13
+    },
+    "minecraft:nether_brick": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:nether_brick_fence": {
+      "bundle_size": 1,
+      "emerald_price": 11
+    },
+    "minecraft:nether_brick_slab": {
+      "bundle_size": 1,
+      "emerald_price": 8
+    },
+    "minecraft:nether_brick_stairs": {
+      "bundle_size": 1,
+      "emerald_price": 16
+    },
+    "minecraft:nether_brick_wall": {
+      "bundle_size": 1,
+      "emerald_price": 15
+    },
+    "minecraft:nether_bricks": {
+      "bundle_size": 1,
+      "emerald_price": 15
+    },
+    "minecraft:nether_gold_ore": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:nether_quartz_ore": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:nether_sprouts": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:nether_star": {
+      "bundle_size": 1,
+      "emerald_price": 76
+    },
+    "minecraft:nether_wart": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:nether_wart_block": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:netherite_axe": {
+      "bundle_size": 1,
+      "emerald_price": 411
+    },
+    "minecraft:netherite_block": {
+      "bundle_size": 1,
+      "emerald_price": 2913
+    },
+    "minecraft:netherite_boots": {
+      "bundle_size": 1,
+      "emerald_price": 427
+    },
+    "minecraft:netherite_chestplate": {
+      "bundle_size": 1,
+      "emerald_price": 491
+    },
+    "minecraft:netherite_helmet": {
+      "bundle_size": 1,
+      "emerald_price": 443
+    },
+    "minecraft:netherite_hoe": {
+      "bundle_size": 1,
+      "emerald_price": 395
+    },
+    "minecraft:netherite_ingot": {
+      "bundle_size": 1,
+      "emerald_price": 324
+    },
+    "minecraft:netherite_leggings": {
+      "bundle_size": 1,
+      "emerald_price": 475
+    },
+    "minecraft:netherite_pickaxe": {
+      "bundle_size": 1,
+      "emerald_price": 411
+    },
+    "minecraft:netherite_scrap": {
+      "bundle_size": 1,
+      "emerald_price": 77
+    },
+    "minecraft:netherite_shovel": {
+      "bundle_size": 1,
+      "emerald_price": 379
+    },
+    "minecraft:netherite_sword": {
+      "bundle_size": 1,
+      "emerald_price": 395
+    },
+    "minecraft:netherite_upgrade_smithing_template": {
+      "bundle_size": 1,
+      "emerald_price": 38
+    },
+    "minecraft:netherrack": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:note_block": {
+      "bundle_size": 1,
+      "emerald_price": 7
+    },
+    "minecraft:oak_boat": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:oak_button": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:oak_chest_boat": {
+      "bundle_size": 1,
+      "emerald_price": 5
+    },
+    "minecraft:oak_door": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:oak_fence": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:oak_fence_gate": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:oak_hanging_sign": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:oak_leaves": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:oak_log": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:oak_planks": {
+      "bundle_size": 4,
+      "emerald_price": 1
+    },
+    "minecraft:oak_pressure_plate": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:oak_sapling": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:oak_sign": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:oak_slab": {
+      "bundle_size": 5,
+      "emerald_price": 1
+    },
+    "minecraft:oak_stairs": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:oak_trapdoor": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:oak_wood": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:observer": {
+      "bundle_size": 1,
+      "emerald_price": 17
+    },
+    "minecraft:obsidian": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:ocelot_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 64
+    },
+    "minecraft:ochre_froglight": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:orange_banner": {
+      "bundle_size": 1,
+      "emerald_price": 34
+    },
+    "minecraft:orange_bed": {
+      "bundle_size": 1,
+      "emerald_price": 15
+    },
+    "minecraft:orange_candle": {
+      "bundle_size": 1,
+      "emerald_price": 5
+    },
+    "minecraft:orange_carpet": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:orange_concrete": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:orange_concrete_powder": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:orange_dye": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:orange_glazed_terracotta": {
+      "bundle_size": 1,
+      "emerald_price": 13
+    },
+    "minecraft:orange_shulker_box": {
+      "bundle_size": 1,
+      "emerald_price": 65
+    },
+    "minecraft:orange_stained_glass": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:orange_stained_glass_pane": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:orange_terracotta": {
+      "bundle_size": 1,
+      "emerald_price": 12
+    },
+    "minecraft:orange_tulip": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:orange_wool": {
+      "bundle_size": 1,
+      "emerald_price": 6
+    },
+    "minecraft:oxeye_daisy": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:oxidized_copper": {
+      "bundle_size": 1,
+      "emerald_price": 20
+    },
+    "minecraft:oxidized_cut_copper": {
+      "bundle_size": 1,
+      "emerald_price": 20
+    },
+    "minecraft:oxidized_cut_copper_slab": {
+      "bundle_size": 1,
+      "emerald_price": 10
+    },
+    "minecraft:oxidized_cut_copper_stairs": {
+      "bundle_size": 1,
+      "emerald_price": 21
+    },
+    "minecraft:packed_ice": {
+      "bundle_size": 1,
+      "emerald_price": 25
+    },
+    "minecraft:packed_mud": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:painting": {
+      "bundle_size": 1,
+      "emerald_price": 7
+    },
+    "minecraft:panda_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 91
+    },
+    "minecraft:paper": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:parrot_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 102
+    },
+    "minecraft:pearlescent_froglight": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:peony": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:phantom_membrane": {
+      "bundle_size": 1,
+      "emerald_price": 6
+    },
+    "minecraft:phantom_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 102
+    },
+    "minecraft:pig_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 16
+    },
+    "minecraft:piglin_banner_pattern": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:piglin_brute_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 242
+    },
+    "minecraft:piglin_head": {
+      "bundle_size": 1,
+      "emerald_price": 96
+    },
+    "minecraft:piglin_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 76
+    },
+    "minecraft:pillager_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 91
+    },
+    "minecraft:pink_banner": {
+      "bundle_size": 1,
+      "emerald_price": 32
+    },
+    "minecraft:pink_bed": {
+      "bundle_size": 1,
+      "emerald_price": 15
+    },
+    "minecraft:pink_candle": {
+      "bundle_size": 1,
+      "emerald_price": 5
+    },
+    "minecraft:pink_carpet": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:pink_concrete": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:pink_concrete_powder": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:pink_dye": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:pink_glazed_terracotta": {
+      "bundle_size": 1,
+      "emerald_price": 13
+    },
+    "minecraft:pink_petals": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:pink_shulker_box": {
+      "bundle_size": 1,
+      "emerald_price": 64
+    },
+    "minecraft:pink_stained_glass": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:pink_stained_glass_pane": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:pink_terracotta": {
+      "bundle_size": 1,
+      "emerald_price": 12
+    },
+    "minecraft:pink_tulip": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:pink_wool": {
+      "bundle_size": 1,
+      "emerald_price": 5
+    },
+    "minecraft:piston": {
+      "bundle_size": 1,
+      "emerald_price": 12
+    },
+    "minecraft:pitcher_plant": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:pitcher_pod": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:plenty_pottery_sherd": {
+      "bundle_size": 1,
+      "emerald_price": 30
+    },
+    "minecraft:podzol": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:pointed_dripstone": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:poisonous_potato": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:polar_bear_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 57
+    },
+    "minecraft:polished_andesite": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:polished_andesite_slab": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:polished_andesite_stairs": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:polished_basalt": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:polished_blackstone": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:polished_blackstone_brick_slab": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:polished_blackstone_brick_stairs": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:polished_blackstone_brick_wall": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:polished_blackstone_bricks": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:polished_blackstone_button": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:polished_blackstone_pressure_plate": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:polished_blackstone_slab": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:polished_blackstone_stairs": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:polished_blackstone_wall": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:polished_deepslate": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:polished_deepslate_slab": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:polished_deepslate_stairs": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:polished_deepslate_wall": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:polished_diorite": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:polished_diorite_slab": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:polished_diorite_stairs": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:polished_granite": {
+      "bundle_size": 1,
+      "emerald_price": 6
+    },
+    "minecraft:polished_granite_slab": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:polished_granite_stairs": {
+      "bundle_size": 1,
+      "emerald_price": 6
+    },
+    "minecraft:popped_chorus_fruit": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:poppy": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:porkchop": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:potato": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:powder_snow_bucket": {
+      "bundle_size": 1,
+      "emerald_price": 13
+    },
+    "minecraft:powered_rail": {
+      "bundle_size": 1,
+      "emerald_price": 5
+    },
+    "minecraft:prismarine": {
+      "bundle_size": 1,
+      "emerald_price": 31
+    },
+    "minecraft:prismarine_brick_slab": {
+      "bundle_size": 1,
+      "emerald_price": 34
+    },
+    "minecraft:prismarine_brick_stairs": {
+      "bundle_size": 1,
+      "emerald_price": 69
+    },
+    "minecraft:prismarine_bricks": {
+      "bundle_size": 1,
+      "emerald_price": 68
+    },
+    "minecraft:prismarine_crystals": {
+      "bundle_size": 1,
+      "emerald_price": 8
+    },
+    "minecraft:prismarine_shard": {
+      "bundle_size": 1,
+      "emerald_price": 8
+    },
+    "minecraft:prismarine_slab": {
+      "bundle_size": 1,
+      "emerald_price": 15
+    },
+    "minecraft:prismarine_stairs": {
+      "bundle_size": 1,
+      "emerald_price": 31
+    },
+    "minecraft:prismarine_wall": {
+      "bundle_size": 1,
+      "emerald_price": 31
+    },
+    "minecraft:prize_pottery_sherd": {
+      "bundle_size": 1,
+      "emerald_price": 30
+    },
+    "minecraft:pufferfish": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:pufferfish_bucket": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:pufferfish_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 24
+    },
+    "minecraft:pumpkin": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:pumpkin_pie": {
+      "bundle_size": 1,
+      "emerald_price": 5
+    },
+    "minecraft:pumpkin_seeds": {
+      "bundle_size": 4,
+      "emerald_price": 1
+    },
+    "minecraft:purple_banner": {
+      "bundle_size": 1,
+      "emerald_price": 35
+    },
+    "minecraft:purple_bed": {
+      "bundle_size": 1,
+      "emerald_price": 16
+    },
+    "minecraft:purple_candle": {
+      "bundle_size": 1,
+      "emerald_price": 6
+    },
+    "minecraft:purple_carpet": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:purple_concrete": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:purple_concrete_powder": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:purple_dye": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:purple_glazed_terracotta": {
+      "bundle_size": 1,
+      "emerald_price": 13
+    },
+    "minecraft:purple_shulker_box": {
+      "bundle_size": 1,
+      "emerald_price": 65
+    },
+    "minecraft:purple_stained_glass": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:purple_stained_glass_pane": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:purple_terracotta": {
+      "bundle_size": 1,
+      "emerald_price": 12
+    },
+    "minecraft:purple_wool": {
+      "bundle_size": 1,
+      "emerald_price": 6
+    },
+    "minecraft:purpur_block": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:purpur_pillar": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:purpur_slab": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:purpur_stairs": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:quartz": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:quartz_block": {
+      "bundle_size": 1,
+      "emerald_price": 9
+    },
+    "minecraft:quartz_bricks": {
+      "bundle_size": 1,
+      "emerald_price": 9
+    },
+    "minecraft:quartz_pillar": {
+      "bundle_size": 1,
+      "emerald_price": 10
+    },
+    "minecraft:quartz_slab": {
+      "bundle_size": 1,
+      "emerald_price": 5
+    },
+    "minecraft:quartz_stairs": {
+      "bundle_size": 1,
+      "emerald_price": 10
+    },
+    "minecraft:rabbit": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:rabbit_foot": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:rabbit_hide": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:rabbit_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 24
+    },
+    "minecraft:rabbit_stew": {
+      "bundle_size": 1,
+      "emerald_price": 6
+    },
+    "minecraft:rail": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:raiser_armor_trim_smithing_template": {
+      "bundle_size": 1,
+      "emerald_price": 17
+    },
+    "minecraft:ravager_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 457
+    },
+    "minecraft:raw_copper": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:raw_copper_block": {
+      "bundle_size": 1,
+      "emerald_price": 13
+    },
+    "minecraft:raw_gold": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:raw_gold_block": {
+      "bundle_size": 1,
+      "emerald_price": 25
+    },
+    "minecraft:raw_iron": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:raw_iron_block": {
+      "bundle_size": 1,
+      "emerald_price": 17
+    },
+    "minecraft:recovery_compass": {
+      "bundle_size": 1,
+      "emerald_price": 359
+    },
+    "minecraft:red_banner": {
+      "bundle_size": 1,
+      "emerald_price": 32
+    },
+    "minecraft:red_bed": {
+      "bundle_size": 1,
+      "emerald_price": 15
+    },
+    "minecraft:red_candle": {
+      "bundle_size": 1,
+      "emerald_price": 5
+    },
+    "minecraft:red_carpet": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:red_concrete": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:red_concrete_powder": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:red_dye": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:red_glazed_terracotta": {
+      "bundle_size": 1,
+      "emerald_price": 13
+    },
+    "minecraft:red_mushroom": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:red_mushroom_block": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:red_nether_brick_slab": {
+      "bundle_size": 1,
+      "emerald_price": 5
+    },
+    "minecraft:red_nether_brick_stairs": {
+      "bundle_size": 1,
+      "emerald_price": 9
+    },
+    "minecraft:red_nether_brick_wall": {
+      "bundle_size": 1,
+      "emerald_price": 9
+    },
+    "minecraft:red_nether_bricks": {
+      "bundle_size": 1,
+      "emerald_price": 9
+    },
+    "minecraft:red_sand": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:red_sandstone": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:red_sandstone_slab": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:red_sandstone_stairs": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:red_sandstone_wall": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:red_shulker_box": {
+      "bundle_size": 1,
+      "emerald_price": 64
+    },
+    "minecraft:red_stained_glass": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:red_stained_glass_pane": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:red_terracotta": {
+      "bundle_size": 1,
+      "emerald_price": 12
+    },
+    "minecraft:red_tulip": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:red_wool": {
+      "bundle_size": 1,
+      "emerald_price": 5
+    },
+    "minecraft:redstone": {
+      "bundle_size": 1,
+      "emerald_price": 5
+    },
+    "minecraft:redstone_block": {
+      "bundle_size": 1,
+      "emerald_price": 43
+    },
+    "minecraft:redstone_lamp": {
+      "bundle_size": 1,
+      "emerald_price": 23
+    },
+    "minecraft:redstone_ore": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:redstone_torch": {
+      "bundle_size": 1,
+      "emerald_price": 6
+    },
+    "minecraft:repeater": {
+      "bundle_size": 1,
+      "emerald_price": 22
+    },
+    "minecraft:respawn_anchor": {
+      "bundle_size": 1,
+      "emerald_price": 28
+    },
+    "minecraft:rib_armor_trim_smithing_template": {
+      "bundle_size": 1,
+      "emerald_price": 30
+    },
+    "minecraft:rooted_dirt": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:rose_bush": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:rotten_flesh": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:saddle": {
+      "bundle_size": 1,
+      "emerald_price": 17
+    },
+    "minecraft:salmon": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:salmon_bucket": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:salmon_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 16
+    },
+    "minecraft:sand": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:sandstone": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:sandstone_slab": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:sandstone_stairs": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:sandstone_wall": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:scaffolding": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:sculk": {
+      "bundle_size": 1,
+      "emerald_price": 8
+    },
+    "minecraft:sculk_catalyst": {
+      "bundle_size": 1,
+      "emerald_price": 13
+    },
+    "minecraft:sculk_sensor": {
+      "bundle_size": 1,
+      "emerald_price": 8
+    },
+    "minecraft:sculk_shrieker": {
+      "bundle_size": 1,
+      "emerald_price": 13
+    },
+    "minecraft:sculk_vein": {
+      "bundle_size": 1,
+      "emerald_price": 8
+    },
+    "minecraft:scute": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:sea_lantern": {
+      "bundle_size": 1,
+      "emerald_price": 68
+    },
+    "minecraft:sea_pickle": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:seagrass": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:sentry_armor_trim_smithing_template": {
+      "bundle_size": 1,
+      "emerald_price": 11
+    },
+    "minecraft:shaper_armor_trim_smithing_template": {
+      "bundle_size": 1,
+      "emerald_price": 17
+    },
+    "minecraft:sheaf_pottery_sherd": {
+      "bundle_size": 1,
+      "emerald_price": 30
+    },
+    "minecraft:shears": {
+      "bundle_size": 1,
+      "emerald_price": 6
+    },
+    "minecraft:sheep_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 16
+    },
+    "minecraft:shelter_pottery_sherd": {
+      "bundle_size": 1,
+      "emerald_price": 30
+    },
+    "minecraft:shield": {
+      "bundle_size": 1,
+      "emerald_price": 5
+    },
+    "minecraft:shroomlight": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:shulker_box": {
+      "bundle_size": 1,
+      "emerald_price": 63
+    },
+    "minecraft:shulker_shell": {
+      "bundle_size": 1,
+      "emerald_price": 30
+    },
+    "minecraft:shulker_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 362
+    },
+    "minecraft:silence_armor_trim_smithing_template": {
+      "bundle_size": 1,
+      "emerald_price": 96
+    },
+    "minecraft:silverfish_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 45
+    },
+    "minecraft:skeleton_horse_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 288
+    },
+    "minecraft:skeleton_skull": {
+      "bundle_size": 1,
+      "emerald_price": 76
+    },
+    "minecraft:skeleton_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 45
+    },
+    "minecraft:skull_banner_pattern": {
+      "bundle_size": 1,
+      "emerald_price": 77
+    },
+    "minecraft:skull_pottery_sherd": {
+      "bundle_size": 1,
+      "emerald_price": 30
+    },
+    "minecraft:slime_ball": {
+      "bundle_size": 1,
+      "emerald_price": 5
+    },
+    "minecraft:slime_block": {
+      "bundle_size": 1,
+      "emerald_price": 49
+    },
+    "minecraft:slime_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 72
+    },
+    "minecraft:small_amethyst_bud": {
+      "bundle_size": 1,
+      "emerald_price": 5
+    },
+    "minecraft:small_dripleaf": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:smithing_table": {
+      "bundle_size": 1,
+      "emerald_price": 7
+    },
+    "minecraft:smoker": {
+      "bundle_size": 1,
+      "emerald_price": 10
+    },
+    "minecraft:smooth_basalt": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:smooth_quartz": {
+      "bundle_size": 1,
+      "emerald_price": 10
+    },
+    "minecraft:smooth_quartz_slab": {
+      "bundle_size": 1,
+      "emerald_price": 5
+    },
+    "minecraft:smooth_quartz_stairs": {
+      "bundle_size": 1,
+      "emerald_price": 11
+    },
+    "minecraft:smooth_red_sandstone": {
+      "bundle_size": 1,
+      "emerald_price": 5
+    },
+    "minecraft:smooth_red_sandstone_slab": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:smooth_red_sandstone_stairs": {
+      "bundle_size": 1,
+      "emerald_price": 5
+    },
+    "minecraft:smooth_sandstone": {
+      "bundle_size": 1,
+      "emerald_price": 5
+    },
+    "minecraft:smooth_sandstone_slab": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:smooth_sandstone_stairs": {
+      "bundle_size": 1,
+      "emerald_price": 5
+    },
+    "minecraft:smooth_stone": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:smooth_stone_slab": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:sniffer_egg": {
+      "bundle_size": 1,
+      "emerald_price": 54
+    },
+    "minecraft:sniffer_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 362
+    },
+    "minecraft:snort_pottery_sherd": {
+      "bundle_size": 1,
+      "emerald_price": 30
+    },
+    "minecraft:snout_armor_trim_smithing_template": {
+      "bundle_size": 1,
+      "emerald_price": 21
+    },
+    "minecraft:snow": {
+      "bundle_size": 1,
+      "emerald_price": 6
+    },
+    "minecraft:snow_block": {
+      "bundle_size": 1,
+      "emerald_price": 11
+    },
+    "minecraft:snow_golem_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 51
+    },
+    "minecraft:snowball": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:soul_campfire": {
+      "bundle_size": 1,
+      "emerald_price": 5
+    },
+    "minecraft:soul_lantern": {
+      "bundle_size": 1,
+      "emerald_price": 5
+    },
+    "minecraft:soul_sand": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:soul_soil": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:soul_torch": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:spectral_arrow": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:spider_eye": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:spider_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 32
+    },
+    "minecraft:spire_armor_trim_smithing_template": {
+      "bundle_size": 1,
+      "emerald_price": 43
+    },
+    "minecraft:sponge": {
+      "bundle_size": 1,
+      "emerald_price": 21
+    },
+    "minecraft:spore_blossom": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:spruce_boat": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:spruce_button": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:spruce_chest_boat": {
+      "bundle_size": 1,
+      "emerald_price": 5
+    },
+    "minecraft:spruce_door": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:spruce_fence": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:spruce_fence_gate": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:spruce_hanging_sign": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:spruce_leaves": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:spruce_log": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:spruce_planks": {
+      "bundle_size": 4,
+      "emerald_price": 1
+    },
+    "minecraft:spruce_pressure_plate": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:spruce_sapling": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:spruce_sign": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:spruce_slab": {
+      "bundle_size": 5,
+      "emerald_price": 1
+    },
+    "minecraft:spruce_stairs": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:spruce_trapdoor": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:spruce_wood": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:spyglass": {
+      "bundle_size": 1,
+      "emerald_price": 10
+    },
+    "minecraft:squid_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 16
+    },
+    "minecraft:stick": {
+      "bundle_size": 4,
+      "emerald_price": 1
+    },
+    "minecraft:sticky_piston": {
+      "bundle_size": 1,
+      "emerald_price": 18
+    },
+    "minecraft:stone": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:stone_axe": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:stone_brick_slab": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:stone_brick_stairs": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:stone_brick_wall": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:stone_bricks": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:stone_button": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:stone_hoe": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:stone_pickaxe": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:stone_pressure_plate": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:stone_shovel": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:stone_slab": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:stone_stairs": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:stone_sword": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:stonecutter": {
+      "bundle_size": 1,
+      "emerald_price": 9
+    },
+    "minecraft:stray_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 64
+    },
+    "minecraft:strider_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 51
+    },
+    "minecraft:string": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:stripped_acacia_log": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:stripped_acacia_wood": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:stripped_bamboo_block": {
+      "bundle_size": 1,
+      "emerald_price": 6
+    },
+    "minecraft:stripped_birch_log": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:stripped_birch_wood": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:stripped_cherry_log": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:stripped_cherry_wood": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:stripped_crimson_hyphae": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:stripped_crimson_stem": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:stripped_dark_oak_log": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:stripped_dark_oak_wood": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:stripped_jungle_log": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:stripped_jungle_wood": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:stripped_mangrove_log": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:stripped_mangrove_wood": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:stripped_oak_log": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:stripped_oak_wood": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:stripped_spruce_log": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:stripped_spruce_wood": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:stripped_warped_hyphae": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:stripped_warped_stem": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:sugar": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:sugar_cane": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:sunflower": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:suspicious_gravel": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:suspicious_sand": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:sweet_berries": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:tadpole_bucket": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:tadpole_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 20
+    },
+    "minecraft:tall_grass": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:target": {
+      "bundle_size": 1,
+      "emerald_price": 25
+    },
+    "minecraft:terracotta": {
+      "bundle_size": 1,
+      "emerald_price": 12
+    },
+    "minecraft:tide_armor_trim_smithing_template": {
+      "bundle_size": 1,
+      "emerald_price": 34
+    },
+    "minecraft:tinted_glass": {
+      "bundle_size": 1,
+      "emerald_price": 12
+    },
+    "minecraft:tnt": {
+      "bundle_size": 1,
+      "emerald_price": 17
+    },
+    "minecraft:tnt_minecart": {
+      "bundle_size": 1,
+      "emerald_price": 33
+    },
+    "minecraft:torch": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:torchflower": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:torchflower_seeds": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:totem_of_undying": {
+      "bundle_size": 1,
+      "emerald_price": 43
+    },
+    "minecraft:trader_llama_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 102
+    },
+    "minecraft:trapped_chest": {
+      "bundle_size": 1,
+      "emerald_price": 5
+    },
+    "minecraft:trident": {
+      "bundle_size": 1,
+      "emerald_price": 30
+    },
+    "minecraft:tripwire_hook": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:tropical_fish": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:tropical_fish_bucket": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:tropical_fish_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 32
+    },
+    "minecraft:tube_coral": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:tube_coral_block": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:tube_coral_fan": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:tuff": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:turtle_egg": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:turtle_helmet": {
+      "bundle_size": 1,
+      "emerald_price": 14
+    },
+    "minecraft:turtle_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 51
+    },
+    "minecraft:twisting_vines": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:verdant_froglight": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:vex_armor_trim_smithing_template": {
+      "bundle_size": 1,
+      "emerald_price": 20
+    },
+    "minecraft:vex_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 288
+    },
+    "minecraft:villager_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 32
+    },
+    "minecraft:vindicator_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 203
+    },
+    "minecraft:vine": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:wandering_trader_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 114
+    },
+    "minecraft:ward_armor_trim_smithing_template": {
+      "bundle_size": 1,
+      "emerald_price": 60
+    },
+    "minecraft:warden_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 1292
+    },
+    "minecraft:warped_button": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:warped_door": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:warped_fence": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:warped_fence_gate": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:warped_fungus": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:warped_fungus_on_a_stick": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:warped_hanging_sign": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:warped_hyphae": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:warped_nylium": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:warped_planks": {
+      "bundle_size": 4,
+      "emerald_price": 1
+    },
+    "minecraft:warped_pressure_plate": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:warped_roots": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:warped_sign": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:warped_slab": {
+      "bundle_size": 5,
+      "emerald_price": 1
+    },
+    "minecraft:warped_stairs": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:warped_stem": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:warped_trapdoor": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:warped_wart_block": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:water_bucket": {
+      "bundle_size": 1,
+      "emerald_price": 9
+    },
+    "minecraft:waxed_copper_block": {
+      "bundle_size": 1,
+      "emerald_price": 23
+    },
+    "minecraft:waxed_cut_copper": {
+      "bundle_size": 1,
+      "emerald_price": 23
+    },
+    "minecraft:waxed_cut_copper_slab": {
+      "bundle_size": 1,
+      "emerald_price": 12
+    },
+    "minecraft:waxed_cut_copper_stairs": {
+      "bundle_size": 1,
+      "emerald_price": 24
+    },
+    "minecraft:waxed_exposed_copper": {
+      "bundle_size": 1,
+      "emerald_price": 23
+    },
+    "minecraft:waxed_exposed_cut_copper": {
+      "bundle_size": 1,
+      "emerald_price": 23
+    },
+    "minecraft:waxed_exposed_cut_copper_slab": {
+      "bundle_size": 1,
+      "emerald_price": 12
+    },
+    "minecraft:waxed_exposed_cut_copper_stairs": {
+      "bundle_size": 1,
+      "emerald_price": 24
+    },
+    "minecraft:waxed_oxidized_copper": {
+      "bundle_size": 1,
+      "emerald_price": 23
+    },
+    "minecraft:waxed_oxidized_cut_copper": {
+      "bundle_size": 1,
+      "emerald_price": 23
+    },
+    "minecraft:waxed_oxidized_cut_copper_slab": {
+      "bundle_size": 1,
+      "emerald_price": 12
+    },
+    "minecraft:waxed_oxidized_cut_copper_stairs": {
+      "bundle_size": 1,
+      "emerald_price": 24
+    },
+    "minecraft:waxed_weathered_copper": {
+      "bundle_size": 1,
+      "emerald_price": 23
+    },
+    "minecraft:waxed_weathered_cut_copper": {
+      "bundle_size": 1,
+      "emerald_price": 23
+    },
+    "minecraft:waxed_weathered_cut_copper_slab": {
+      "bundle_size": 1,
+      "emerald_price": 12
+    },
+    "minecraft:waxed_weathered_cut_copper_stairs": {
+      "bundle_size": 1,
+      "emerald_price": 24
+    },
+    "minecraft:wayfinder_armor_trim_smithing_template": {
+      "bundle_size": 1,
+      "emerald_price": 17
+    },
+    "minecraft:weathered_copper": {
+      "bundle_size": 1,
+      "emerald_price": 20
+    },
+    "minecraft:weathered_cut_copper": {
+      "bundle_size": 1,
+      "emerald_price": 20
+    },
+    "minecraft:weathered_cut_copper_slab": {
+      "bundle_size": 1,
+      "emerald_price": 10
+    },
+    "minecraft:weathered_cut_copper_stairs": {
+      "bundle_size": 1,
+      "emerald_price": 21
+    },
+    "minecraft:weeping_vines": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:wet_sponge": {
+      "bundle_size": 1,
+      "emerald_price": 20
+    },
+    "minecraft:wheat": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:wheat_seeds": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:white_banner": {
+      "bundle_size": 1,
+      "emerald_price": 26
+    },
+    "minecraft:white_bed": {
+      "bundle_size": 1,
+      "emerald_price": 14
+    },
+    "minecraft:white_candle": {
+      "bundle_size": 1,
+      "emerald_price": 6
+    },
+    "minecraft:white_carpet": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:white_concrete": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:white_concrete_powder": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:white_dye": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:white_glazed_terracotta": {
+      "bundle_size": 1,
+      "emerald_price": 13
+    },
+    "minecraft:white_shulker_box": {
+      "bundle_size": 1,
+      "emerald_price": 65
+    },
+    "minecraft:white_stained_glass": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:white_stained_glass_pane": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:white_terracotta": {
+      "bundle_size": 1,
+      "emerald_price": 12
+    },
+    "minecraft:white_tulip": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:white_wool": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:wild_armor_trim_smithing_template": {
+      "bundle_size": 1,
+      "emerald_price": 19
+    },
+    "minecraft:witch_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 91
+    },
+    "minecraft:wither_rose": {
+      "bundle_size": 1,
+      "emerald_price": 3
+    },
+    "minecraft:wither_skeleton_skull": {
+      "bundle_size": 1,
+      "emerald_price": 76
+    },
+    "minecraft:wither_skeleton_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 228
+    },
+    "minecraft:wither_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 1450
+    },
+    "minecraft:wolf_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 32
+    },
+    "minecraft:wooden_axe": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:wooden_hoe": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:wooden_pickaxe": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:wooden_shovel": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:wooden_sword": {
+      "bundle_size": 1,
+      "emerald_price": 1
+    },
+    "minecraft:writable_book": {
+      "bundle_size": 1,
+      "emerald_price": 18
+    },
+    "minecraft:yellow_banner": {
+      "bundle_size": 1,
+      "emerald_price": 32
+    },
+    "minecraft:yellow_bed": {
+      "bundle_size": 1,
+      "emerald_price": 15
+    },
+    "minecraft:yellow_candle": {
+      "bundle_size": 1,
+      "emerald_price": 5
+    },
+    "minecraft:yellow_carpet": {
+      "bundle_size": 1,
+      "emerald_price": 4
+    },
+    "minecraft:yellow_concrete": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:yellow_concrete_powder": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:yellow_dye": {
+      "bundle_size": 2,
+      "emerald_price": 1
+    },
+    "minecraft:yellow_glazed_terracotta": {
+      "bundle_size": 1,
+      "emerald_price": 13
+    },
+    "minecraft:yellow_shulker_box": {
+      "bundle_size": 1,
+      "emerald_price": 64
+    },
+    "minecraft:yellow_stained_glass": {
+      "bundle_size": 1,
+      "emerald_price": 2
+    },
+    "minecraft:yellow_stained_glass_pane": {
+      "bundle_size": 2,
+      "emerald_price": 2
+    },
+    "minecraft:yellow_terracotta": {
+      "bundle_size": 1,
+      "emerald_price": 12
+    },
+    "minecraft:yellow_wool": {
+      "bundle_size": 1,
+      "emerald_price": 5
+    },
+    "minecraft:zoglin_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 114
+    },
+    "minecraft:zombie_head": {
+      "bundle_size": 1,
+      "emerald_price": 76
+    },
+    "minecraft:zombie_horse_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 323
+    },
+    "minecraft:zombie_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 32
+    },
+    "minecraft:zombie_villager_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 51
+    },
+    "minecraft:zombified_piglin_spawn_egg": {
+      "bundle_size": 1,
+      "emerald_price": 72
+    }
+  }
+}

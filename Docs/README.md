@@ -17,4 +17,5 @@
 - [Таблица баланса для Numbers / Excel](mc_item_value_catalog.xlsx)
 - [Редкость первично добываемых предметов](mc_item_rarity_catalog.md)
 - [План пересборки цен по ванильным сделкам](mc_item_value_rebalance_plan.md)
+- [План редактора торговых цен](mc_item_trade_price_editor_plan.md)
 - [Совместимость с Forge 47.4.20](mc_forge_47_4_20_compatibility.md)

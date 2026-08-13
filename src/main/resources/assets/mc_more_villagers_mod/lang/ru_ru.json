@@ -1,4 +1,12 @@
 {
+  "screen.mc_more_villagers_mod.trade_prices.open": "Торговые цены",
+  "screen.mc_more_villagers_mod.trade_prices.title": "Торговые цены",
+  "screen.mc_more_villagers_mod.trade_prices.bundle": "Партия",
+  "screen.mc_more_villagers_mod.trade_prices.price": "Цена",
+  "screen.mc_more_villagers_mod.trade_prices.each": "изумр. за шт.",
+  "screen.mc_more_villagers_mod.trade_prices.save": "Сохранить",
+  "screen.mc_more_villagers_mod.trade_prices.cancel": "Отмена",
+  "screen.mc_more_villagers_mod.trade_prices.search": "Поиск по названию или ID",
   "item.mc_more_villagers_mod.mc_village_compass": "Деревенский компас",
   "item.mc_more_villagers_mod.mc_village_compass.found": "Деревня найдена",
   "item.mc_more_villagers_mod.mc_village_compass.not_found": "Поблизости нет деревни"
