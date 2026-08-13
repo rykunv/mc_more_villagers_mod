@@ -17,6 +17,12 @@ class ClientSelectedVillagerHudTest {
     }
 
     @Test
+    void usesTheCustomVillagerNameAsTheHudTitleWhenPresent() {
+        assertEquals("Житель", ClientSelectedVillagerHud.villagerTitle(""));
+        assertEquals("Григорий", ClientSelectedVillagerHud.villagerTitle("Григорий"));
+    }
+
+    @Test
     void formatsOneLineTargetTextForEachAssignmentMode() {
         assertEquals("Кровать · 37 м. от вас", ClientSelectedVillagerHud.compactTargetText(VillagerAssignmentMode.BED, 37));
         assertEquals("Работа · 37 м. от вас", ClientSelectedVillagerHud.compactTargetText(VillagerAssignmentMode.PROFESSION, 37));

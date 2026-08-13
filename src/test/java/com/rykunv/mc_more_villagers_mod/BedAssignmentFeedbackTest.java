@@ -22,4 +22,12 @@ class BedAssignmentFeedbackTest {
         assertEquals("Кровать занята, но её владельца не удалось безопасно найти: x=12, y=64, z=-8.", feedback.detailedMessage());
         assertEquals(true, feedback.isError());
     }
+
+    @Test
+    void explainsThatTheSelectedTargetIsAlreadyAssignedWithoutAnError() {
+        BedAssignmentFeedback feedback = BedAssignmentFeedback.alreadyAssigned("Кровать");
+
+        assertEquals("Эта кровать уже назначена", feedback.hotbarMessage());
+        assertEquals(false, feedback.isError());
+    }
 }

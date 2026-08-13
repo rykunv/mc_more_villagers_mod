@@ -59,14 +59,20 @@ public final class VillagerProfessionAssignment {
                 .flatMap(VillagerProfessionAssignment::vanillaProfession);
     }
 
+    public static boolean isCurrentJob(Villager villager, ServerLevel level, BlockPos poiPos, VillagerProfession profession) {
+        return villager.getBrain().getMemory(MemoryModuleType.JOB_SITE)
+                .filter(job -> job.dimension().equals(level.dimension()) && job.pos().equals(poiPos))
+                .filter(job -> villager.getVillagerData().getProfession().equals(profession))
+                .isPresent();
+    }
+
     public static boolean assign(ServerLevel level, Villager villager, BlockPos poiPos, VillagerProfession profession) {
         PoiManager poiManager = level.getPoiManager();
         if (professionAt(level, poiPos).filter(profession::equals).isEmpty()) {
             return false;
         }
         Optional<GlobalPos> oldJob = villager.getBrain().getMemory(MemoryModuleType.JOB_SITE);
-        if (oldJob.filter(job -> job.dimension().equals(level.dimension()) && job.pos().equals(poiPos)).isPresent()
-                && villager.getVillagerData().getProfession().equals(profession)) {
+        if (isCurrentJob(villager, level, poiPos, profession)) {
             return true;
         }
         villager.releasePoi(MemoryModuleType.JOB_SITE);

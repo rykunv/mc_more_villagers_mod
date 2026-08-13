@@ -13,7 +13,7 @@ import net.minecraftforge.fml.DistExecutor;
 import java.util.function.Supplier;
 
 public final class MoreVillagersNetwork {
-    private static final String PROTOCOL_VERSION = "2";
+    private static final String PROTOCOL_VERSION = "3";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             ResourceLocation.fromNamespaceAndPath(MoreVillagersMod.MOD_ID, "main"),
             () -> PROTOCOL_VERSION,
@@ -93,8 +93,8 @@ public final class MoreVillagersNetwork {
         CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new BedAssignmentFeedbackPacket(feedback));
     }
 
-    public static void sendSelectedVillagerHud(net.minecraft.server.level.ServerPlayer player, boolean selected, boolean homeInCurrentDimension, java.util.Optional<net.minecraft.core.BlockPos> home) {
-        CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new SelectedVillagerHudPacket(selected, homeInCurrentDimension, home));
+    public static void sendSelectedVillagerHud(net.minecraft.server.level.ServerPlayer player, boolean selected, boolean homeInCurrentDimension, java.util.Optional<net.minecraft.core.BlockPos> home, String villagerName) {
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new SelectedVillagerHudPacket(selected, homeInCurrentDimension, home, villagerName));
     }
     public static void sendProfessionProposal(net.minecraft.server.level.ServerPlayer player, ProfessionChangeProposal proposal, net.minecraft.world.entity.npc.VillagerProfession oldProfession, int oldLevel) {
         CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new ProfessionProposalPacket(proposal.profession().name(), oldProfession.name(), oldLevel, proposal.currentOwnerId().isPresent()));
@@ -130,24 +130,25 @@ public final class MoreVillagersNetwork {
         }
     }
 
-    public record SelectedVillagerHudPacket(boolean selected, boolean homeInCurrentDimension, java.util.Optional<net.minecraft.core.BlockPos> home) {
+    public record SelectedVillagerHudPacket(boolean selected, boolean homeInCurrentDimension, java.util.Optional<net.minecraft.core.BlockPos> home, String villagerName) {
         public static void encode(SelectedVillagerHudPacket packet, FriendlyByteBuf buffer) {
             buffer.writeBoolean(packet.selected);
             buffer.writeBoolean(packet.homeInCurrentDimension);
             buffer.writeBoolean(packet.home.isPresent());
             packet.home.ifPresent(buffer::writeBlockPos);
+            buffer.writeUtf(packet.villagerName);
         }
 
         public static SelectedVillagerHudPacket decode(FriendlyByteBuf buffer) {
             boolean selected = buffer.readBoolean();
             boolean homeInCurrentDimension = buffer.readBoolean();
             java.util.Optional<net.minecraft.core.BlockPos> home = buffer.readBoolean() ? java.util.Optional.of(buffer.readBlockPos()) : java.util.Optional.empty();
-            return new SelectedVillagerHudPacket(selected, homeInCurrentDimension, home);
+            return new SelectedVillagerHudPacket(selected, homeInCurrentDimension, home, buffer.readUtf());
         }
 
         public static void handle(SelectedVillagerHudPacket packet, Supplier<NetworkEvent.Context> contextSupplier) {
             NetworkEvent.Context context = contextSupplier.get();
-            context.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientSelectedVillagerHud.update(packet.selected, packet.homeInCurrentDimension, packet.home)));
+            context.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientSelectedVillagerHud.update(packet.selected, packet.homeInCurrentDimension, packet.home, packet.villagerName)));
             context.setPacketHandled(true);
         }
     }
