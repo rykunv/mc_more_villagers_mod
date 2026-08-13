@@ -15,4 +15,5 @@
 - [План каталога ценности предметов](mc_item_value_catalog_plan.md)
 - [Каталог ценности предметов](mc_item_value_catalog.md)
 - [Таблица баланса для Numbers / Excel](mc_item_value_catalog.xlsx)
+- [План пересборки цен по ванильным сделкам](mc_item_value_rebalance_plan.md)
 - [Совместимость с Forge 47.4.20](mc_forge_47_4_20_compatibility.md)
