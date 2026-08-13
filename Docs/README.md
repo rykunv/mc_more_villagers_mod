@@ -12,4 +12,5 @@
 - [План контуров выбранного жителя и его кровати](mc_villager_selection_outline_plan.md)
 - [План ручного назначения профессии жителю](mc_villager_profession_assignment_plan.md)
 - [Идея живой экономики профессий](mc_villager_profession_economy_idea.md)
+- [План каталога ценности предметов](mc_item_value_catalog_plan.md)
 - [Совместимость с Forge 47.4.20](mc_forge_47_4_20_compatibility.md)
