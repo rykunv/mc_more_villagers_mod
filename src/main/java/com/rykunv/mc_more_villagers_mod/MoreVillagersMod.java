@@ -11,6 +11,7 @@ import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
+import net.minecraftforge.data.event.GatherDataEvent;
 import net.minecraftforge.fml.DistExecutor;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.fml.config.ModConfig;
@@ -32,6 +33,7 @@ public class MoreVillagersMod {
         ITEMS.register(modEventBus);
         modEventBus.addListener(this::addCreativeTabItem);
         modEventBus.addListener(this::registerCompassProperty);
+        modEventBus.addListener(this::gatherData);
     }
 
     private void addCreativeTabItem(BuildCreativeModeTabContentsEvent event) {
@@ -43,5 +45,9 @@ public class MoreVillagersMod {
     private void registerCompassProperty(FMLClientSetupEvent event) {
         event.enqueueWork(() -> ItemProperties.register(VILLAGE_COMPASS.get(), ResourceLocation.withDefaultNamespace("angle"),
                 new CompassItemPropertyFunction((level, stack, entity) -> VillageCompassTarget.readLodestoneTarget(stack.getTag()))));
+    }
+
+    private void gatherData(GatherDataEvent event) {
+        event.getGenerator().addProvider(event.includeServer(), new McItemValueDataProvider(event.getGenerator().getPackOutput()));
     }
 }

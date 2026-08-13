@@ -13,4 +13,5 @@
 - [План ручного назначения профессии жителю](mc_villager_profession_assignment_plan.md)
 - [Идея живой экономики профессий](mc_villager_profession_economy_idea.md)
 - [План каталога ценности предметов](mc_item_value_catalog_plan.md)
+- [Каталог ценности предметов](mc_item_value_catalog.md)
 - [Совместимость с Forge 47.4.20](mc_forge_47_4_20_compatibility.md)
