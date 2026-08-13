@@ -1,4 +1,12 @@
 {
+  "screen.mc_more_villagers_mod.trade_prices.open": "Trade prices",
+  "screen.mc_more_villagers_mod.trade_prices.title": "Trade prices",
+  "screen.mc_more_villagers_mod.trade_prices.bundle": "Bundle",
+  "screen.mc_more_villagers_mod.trade_prices.price": "Price",
+  "screen.mc_more_villagers_mod.trade_prices.each": "emeralds each",
+  "screen.mc_more_villagers_mod.trade_prices.save": "Save",
+  "screen.mc_more_villagers_mod.trade_prices.cancel": "Cancel",
+  "screen.mc_more_villagers_mod.trade_prices.search": "Search by name or ID",
   "item.mc_more_villagers_mod.mc_village_compass": "Village Compass",
   "item.mc_more_villagers_mod.mc_village_compass.found": "Village located",
   "item.mc_more_villagers_mod.mc_village_compass.not_found": "No village found nearby"

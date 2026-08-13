@@ -20,7 +20,11 @@ build
 # other
 eclipse
 run
+run-data
 logs
+
+# Forge data-generator cache; generated data itself is versioned.
+src/generated/resources/.cache/
 
 # Files from Forge MDK
 forge*changelog.txt
