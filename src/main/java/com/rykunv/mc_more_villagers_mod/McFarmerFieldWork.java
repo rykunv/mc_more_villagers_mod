@@ -104,13 +104,14 @@ public final class McFarmerFieldWork {
             boolean oldPlantsRemain = false;
             for (int x = field.minX(); x <= field.maxX(); x++) for (int z = field.minZ(); z <= field.maxZ(); z++) {
                 BlockPos ground = surface(level, x, z);
-                if (!field.contains(ground)) continue;
-                BlockPos cropPos = ground.above();
-                BlockState state = level.getBlockState(cropPos);
-                if (state.is(retiringCrop.block())) {
-                    oldPlantsRemain = true;
-                    Target candidate = harvestTarget(level, cropPos, retiringCrop, inventory, villagerLevel, false);
-                    if (candidate != null && !unreachable.contains(candidate.position().asLong())) return Optional.of(candidate);
+                for (BlockPos cropPos : List.of(ground, ground.above())) {
+                    if (!field.allowsCropAt(cropPos)) continue;
+                    BlockState state = level.getBlockState(cropPos);
+                    if (state.is(retiringCrop.block())) {
+                        oldPlantsRemain = true;
+                        Target candidate = harvestTarget(level, cropPos, retiringCrop, inventory, villagerLevel, false);
+                        if (candidate != null && !unreachable.contains(candidate.position().asLong())) return Optional.of(candidate);
+                    }
                 }
             }
             if (!oldPlantsRemain) inventory.clearRetiringFarmerCrop();
@@ -119,10 +120,17 @@ public final class McFarmerFieldWork {
         for (McFarmerFieldAction action : McFarmerFieldAction.workOrder()) {
             for (int x = field.minX(); x <= field.maxX(); x++) for (int z = field.minZ(); z <= field.maxZ(); z++) {
                 BlockPos ground = surface(level, x, z);
-                if (!field.contains(ground)) continue;
-                if (action == McFarmerFieldAction.HARVEST) ground = ground.above();
-                Target candidate = targetAt(level, ground, crop, action, inventory, villagerLevel);
-                if (candidate != null && !unreachable.contains(candidate.position().asLong())) return Optional.of(candidate);
+                if (action == McFarmerFieldAction.HARVEST) {
+                    for (BlockPos cropPos : List.of(ground, ground.above())) {
+                        if (!field.allowsCropAt(cropPos)) continue;
+                        Target candidate = targetAt(level, cropPos, crop, action, inventory, villagerLevel);
+                        if (candidate != null && !unreachable.contains(candidate.position().asLong())) return Optional.of(candidate);
+                    }
+                } else {
+                    if (!field.contains(ground)) continue;
+                    Target candidate = targetAt(level, ground, crop, action, inventory, villagerLevel);
+                    if (candidate != null && !unreachable.contains(candidate.position().asLong())) return Optional.of(candidate);
+                }
             }
         }
         return Optional.empty();

@@ -22,6 +22,8 @@ public record McFarmerField(int minX, int maxX, int minY, int maxY, int minZ, in
                 && pos.getY() >= minY && pos.getY() <= maxY
                 && pos.getZ() >= minZ && pos.getZ() <= maxZ;
     }
+    /** The field is selected by soil blocks, while a crop itself occupies the block above. */
+    public boolean allowsCropAt(BlockPos cropPos) { return contains(cropPos.below()); }
     public AABB outlineBounds() { return new AABB(minX, minY, minZ, maxX + 1.0D, maxY + 1.0D, maxZ + 1.0D); }
     public boolean fitsMaximumSize() { return width() <= MAX_SIDE_LENGTH && length() <= MAX_SIDE_LENGTH; }
     public boolean intersects(McFarmerField other) {

@@ -17,6 +17,14 @@ class McFarmerFieldTest {
         assertFalse(field.contains(new BlockPos(5, 64, 0)));
         assertFalse(field.contains(new BlockPos(7, 63, 0)));
     }
+
+    @Test
+    void allowsCropDirectlyAboveSelectedSoil() {
+        McFarmerField field = new McFarmerField(4, 6, 62, 63, -2, 1);
+
+        assertTrue(field.allowsCropAt(new BlockPos(5, 64, 0)));
+        assertFalse(field.allowsCropAt(new BlockPos(5, 65, 0)));
+    }
     @Test
     void createsAThreeDimensionalFieldFromTwoCorners() {
         McFarmerField field = McFarmerField.between(new BlockPos(8, 64, 3), new BlockPos(5, 89, 6));
