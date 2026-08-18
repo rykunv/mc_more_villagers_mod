@@ -43,6 +43,9 @@ public final class McVillagerWorkInventoryEvents {
                 inventory.compactForLevel(villager.getVillagerData().getLevel());
                 McVillagerInventorySales.prepareForTrading(villager);
                 McFarmerFieldWork.tick(villager, inventory);
+                if (villager.tickCount % McVillagerActiveItem.CHANGE_INTERVAL_TICKS == 0) {
+                    McVillagerActiveItem.refresh(villager, inventory);
+                }
             });
         }
     }
