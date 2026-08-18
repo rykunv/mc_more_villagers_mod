@@ -80,6 +80,22 @@ public final class McFarmerFieldWork {
     }
 
     private static Optional<Target> findTarget(ServerLevel level, McFarmerField field, Crop crop, McVillagerWorkInventory inventory, int villagerLevel) {
+        McFarmerCrop retiring = inventory.retiringFarmerCrop().orElse(null);
+        if (retiring != null) {
+            Crop retiringCrop = new Crop(retiring.seed(), retiring.produce(), retiring.block());
+            boolean oldPlantsRemain = false;
+            for (int x = field.minX(); x <= field.maxX(); x++) for (int z = field.minZ(); z <= field.maxZ(); z++) {
+                BlockPos ground = new BlockPos(x, level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) - 1, z);
+                BlockState state = level.getBlockState(ground);
+                if (state.is(retiringCrop.block())) {
+                    oldPlantsRemain = true;
+                    Target candidate = harvestTarget(level, ground, retiringCrop, inventory, villagerLevel, false);
+                    if (candidate != null) return Optional.of(candidate);
+                }
+            }
+            if (!oldPlantsRemain) inventory.clearRetiringFarmerCrop();
+            else return Optional.empty();
+        }
         for (McFarmerFieldAction action : List.of(McFarmerFieldAction.TILL, McFarmerFieldAction.PLANT, McFarmerFieldAction.HARVEST)) {
             for (int x = field.minX(); x <= field.maxX(); x++) for (int z = field.minZ(); z <= field.maxZ(); z++) {
                 BlockPos ground = new BlockPos(x, level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) - 1, z);
@@ -91,6 +107,11 @@ public final class McFarmerFieldWork {
     }
 
     private static boolean isStillValid(ServerLevel level, Target target, Crop crop, McVillagerWorkInventory inventory, int villagerLevel) {
+        if (target.action() == McFarmerFieldAction.HARVEST) {
+            BlockState state = level.getBlockState(target.position());
+            if (!(state.getBlock() instanceof CropBlock cropBlock) || !cropBlock.isMaxAge(state)) return false;
+            return canFitAll(inventory, villagerLevel, Block.getDrops(state, level, target.position(), null));
+        }
         return targetAt(level, target.action() == McFarmerFieldAction.PLANT ? target.position().below() : target.position(), crop, target.action(), inventory, villagerLevel) != null;
     }
 
@@ -104,16 +125,20 @@ public final class McFarmerFieldWork {
 
     private static Target targetAt(ServerLevel level, BlockPos ground, Crop crop, McFarmerFieldAction action, McVillagerWorkInventory inventory, int villagerLevel) {
         BlockState state = level.getBlockState(ground);
-        if (action == McFarmerFieldAction.HARVEST && state.is(crop.block()) && state.getBlock() instanceof CropBlock cropBlock
-                && cropBlock.isMaxAge(state) && count(inventory, crop.seed(), villagerLevel) > 0) {
-            List<ItemStack> drops = Block.getDrops(state, level, ground, null);
-            return canFitAll(inventory, villagerLevel, drops) ? new Target(action, ground) : null;
-        }
+        if (action == McFarmerFieldAction.HARVEST) return harvestTarget(level, ground, crop, inventory, villagerLevel, true);
         if (action == McFarmerFieldAction.PLANT && state.is(Blocks.FARMLAND) && level.getBlockState(ground.above()).isAir()
                 && count(inventory, crop.seed(), villagerLevel) > 0) return new Target(action, ground.above());
         if (action == McFarmerFieldAction.TILL && hasHoe(inventory, villagerLevel) && level.getBlockState(ground.above()).isAir()
                 && (state.is(Blocks.DIRT) || state.is(Blocks.GRASS_BLOCK) || state.is(Blocks.DIRT_PATH) || state.is(Blocks.COARSE_DIRT))) return new Target(action, ground);
         return null;
+    }
+
+    private static Target harvestTarget(ServerLevel level, BlockPos ground, Crop crop, McVillagerWorkInventory inventory, int villagerLevel, boolean requiresSeed) {
+        BlockState state = level.getBlockState(ground);
+        if (!state.is(crop.block()) || !(state.getBlock() instanceof CropBlock cropBlock) || !cropBlock.isMaxAge(state)
+                || (requiresSeed && count(inventory, crop.seed(), villagerLevel) <= 0)) return null;
+        List<ItemStack> drops = Block.getDrops(state, level, ground, null);
+        return canFitAll(inventory, villagerLevel, drops) ? new Target(McFarmerFieldAction.HARVEST, ground) : null;
     }
 
     private static void perform(ServerLevel level, Villager villager, McVillagerWorkInventory inventory, Crop crop, Target target) {

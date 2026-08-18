@@ -16,7 +16,7 @@ import net.minecraft.network.chat.Component;
 import java.util.function.Supplier;
 
 public final class MoreVillagersNetwork {
-    private static final String PROTOCOL_VERSION = "4";
+    private static final String PROTOCOL_VERSION = "5";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             ResourceLocation.fromNamespaceAndPath(MoreVillagersMod.MOD_ID, "main"),
             () -> PROTOCOL_VERSION,
@@ -57,6 +57,12 @@ public final class MoreVillagersNetwork {
         CHANNEL.messageBuilder(FarmerFieldOutlinePacket.class, nextPacketId++, NetworkDirection.PLAY_TO_CLIENT)
                 .encoder(FarmerFieldOutlinePacket::encode).decoder(FarmerFieldOutlinePacket::decode)
                 .consumerMainThread(FarmerFieldOutlinePacket::handle).add();
+        CHANNEL.messageBuilder(FarmerCropProposalPacket.class, nextPacketId++, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(FarmerCropProposalPacket::encode).decoder(FarmerCropProposalPacket::decode)
+                .consumerMainThread(FarmerCropProposalPacket::handle).add();
+        CHANNEL.messageBuilder(ResolveFarmerCropProposalPacket.class, nextPacketId++, NetworkDirection.PLAY_TO_SERVER)
+                .encoder(ResolveFarmerCropProposalPacket::encode).decoder(ResolveFarmerCropProposalPacket::decode)
+                .consumerMainThread(ResolveFarmerCropProposalPacket::handle).add();
     }
 
     public record CancelVillagerBedSelectionPacket() {
@@ -107,6 +113,29 @@ public final class MoreVillagersNetwork {
     }
     public static void sendProfessionProposal(net.minecraft.server.level.ServerPlayer player, ProfessionChangeProposal proposal, net.minecraft.world.entity.npc.VillagerProfession oldProfession, int oldLevel) {
         CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new ProfessionProposalPacket(proposal.profession().name(), oldProfession.name(), oldLevel, proposal.currentOwnerId().isPresent()));
+    }
+    public static void sendFarmerCropProposal(net.minecraft.server.level.ServerPlayer player, McFarmerCrop crop) {
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new FarmerCropProposalPacket(crop.name().toLowerCase(java.util.Locale.ROOT)));
+    }
+
+    public record FarmerCropProposalPacket(String cropName) {
+        public static void encode(FarmerCropProposalPacket packet, FriendlyByteBuf buffer) { buffer.writeUtf(packet.cropName); }
+        public static FarmerCropProposalPacket decode(FriendlyByteBuf buffer) { return new FarmerCropProposalPacket(buffer.readUtf()); }
+        public static void handle(FarmerCropProposalPacket packet, Supplier<NetworkEvent.Context> contextSupplier) {
+            NetworkEvent.Context context = contextSupplier.get();
+            context.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientFarmerCropConfirmationScreen.open(packet)));
+            context.setPacketHandled(true);
+        }
+    }
+
+    public record ResolveFarmerCropProposalPacket(boolean confirmed) {
+        public static void encode(ResolveFarmerCropProposalPacket packet, FriendlyByteBuf buffer) { buffer.writeBoolean(packet.confirmed); }
+        public static ResolveFarmerCropProposalPacket decode(FriendlyByteBuf buffer) { return new ResolveFarmerCropProposalPacket(buffer.readBoolean()); }
+        public static void handle(ResolveFarmerCropProposalPacket packet, Supplier<NetworkEvent.Context> contextSupplier) {
+            NetworkEvent.Context context = contextSupplier.get();
+            context.enqueueWork(() -> { if (context.getSender() != null) VillagerBedAssignmentEvents.resolveFarmerCropProposal(context.getSender(), packet.confirmed); });
+            context.setPacketHandled(true);
+        }
     }
 
     public record ProfessionProposalPacket(String newProfession, String oldProfession, int oldLevel, boolean workplaceOccupied) {

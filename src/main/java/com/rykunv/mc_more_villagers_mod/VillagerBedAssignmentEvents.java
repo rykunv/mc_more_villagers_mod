@@ -37,6 +37,7 @@ public final class VillagerBedAssignmentEvents {
     private static final Map<UUID, GlowState> GLOWING_VILLAGERS = new HashMap<>();
     private static final VillagerAssignmentModeStore ASSIGNMENT_MODES = new VillagerAssignmentModeStore();
     private static final Map<UUID, ProfessionChangeProposal> PROFESSION_PROPOSALS = new HashMap<>();
+    private static final Map<UUID, FarmerCropChangeProposal> FARMER_CROP_PROPOSALS = new HashMap<>();
     private static final Map<UUID, BlockPos> FIELD_FIRST_CORNERS = new HashMap<>();
 
     private VillagerBedAssignmentEvents() {
@@ -201,6 +202,19 @@ public final class VillagerBedAssignmentEvents {
         clearSelectedVillagerHud(player);
     }
 
+    public static void resolveFarmerCropProposal(ServerPlayer player, boolean confirmed) {
+        FarmerCropChangeProposal proposal = FARMER_CROP_PROPOSALS.remove(player.getUUID());
+        if (!confirmed || proposal == null || !proposal.isActive(player.serverLevel().getGameTime())) return;
+        Entity target = player.serverLevel().getEntity(proposal.villagerId());
+        if (!(target instanceof Villager villager) || villager.isBaby()
+                || villager.getVillagerData().getProfession() != VillagerProfession.FARMER
+                || player.distanceToSqr(villager) > 36.0D) return;
+        villager.getCapability(McVillagerWorkInventoryCapability.CAPABILITY).ifPresent(inventory -> {
+            inventory.setFarmerCrop(proposal.crop());
+            sendFeedback(player, BedAssignmentFeedback.cropAssigned(proposal.crop()));
+        });
+    }
+
     public static void cancelSelection(ServerPlayer player) {
         FIELD_FIRST_CORNERS.remove(player.getUUID());
         if (clearSelection(player.server, player.getUUID())) {
@@ -212,6 +226,7 @@ public final class VillagerBedAssignmentEvents {
     public static void setAssignmentMode(ServerPlayer player, VillagerAssignmentMode mode) {
         ASSIGNMENT_MODES.setMode(player.getUUID(), mode);
         PROFESSION_PROPOSALS.remove(player.getUUID());
+        FARMER_CROP_PROPOSALS.remove(player.getUUID());
         FIELD_FIRST_CORNERS.remove(player.getUUID());
         SelectedVillager selected = SELECTED_VILLAGERS.get(player.getUUID());
         if (selected == null) {
@@ -237,8 +252,15 @@ public final class VillagerBedAssignmentEvents {
         if (!(entity instanceof Villager villager) || villager.isBaby() || player.distanceToSqr(villager) > 36.0D) return;
         Optional<McFarmerCrop> requestedCrop = McFarmerCrop.fromSeed(player.getMainHandItem().getItem());
         if (requestedCrop.isPresent() && villager.getVillagerData().getProfession() == VillagerProfession.FARMER) {
-            villager.getCapability(McVillagerWorkInventoryCapability.CAPABILITY).ifPresent(inventory -> inventory.setFarmerCrop(requestedCrop.orElseThrow()));
-            sendFeedback(player, BedAssignmentFeedback.cropAssigned(requestedCrop.orElseThrow()));
+            villager.getCapability(McVillagerWorkInventoryCapability.CAPABILITY).ifPresent(inventory -> {
+                McFarmerCrop requested = requestedCrop.orElseThrow();
+                McFarmerCrop current = inventory.farmerCrop().orElse(null);
+                if (current == requested) sendFeedback(player, BedAssignmentFeedback.alreadyAssigned("Культура"));
+                else if (McFarmerCropChangePolicy.requiresConfirmation(current == null ? null : McFarmerCropChoice.Kind.valueOf(current.name()), McFarmerCropChoice.Kind.valueOf(requested.name()))) {
+                    FARMER_CROP_PROPOSALS.put(player.getUUID(), new FarmerCropChangeProposal(villager.getUUID(), requested, player.serverLevel().getGameTime() + 200L));
+                    MoreVillagersNetwork.sendFarmerCropProposal(player, requested);
+                } else { inventory.setFarmerCrop(requested); sendFeedback(player, BedAssignmentFeedback.cropAssigned(requested)); }
+            });
             return;
         }
         Optional<UUID> selected = selectedVillager(player, player.serverLevel().getGameTime());
@@ -338,6 +360,7 @@ public final class VillagerBedAssignmentEvents {
         if (event.getEntity() instanceof ServerPlayer player) {
             clearSelection(player.server, player.getUUID());
             ASSIGNMENT_MODES.remove(player.getUUID());
+            FARMER_CROP_PROPOSALS.remove(player.getUUID());
             clearSelectedVillagerHud(player);
         }
     }

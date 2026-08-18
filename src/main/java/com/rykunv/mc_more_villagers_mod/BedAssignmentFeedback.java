@@ -20,7 +20,8 @@ public record BedAssignmentFeedback(String hotbarMessage, String detailedMessage
     }
 
     public static BedAssignmentFeedback alreadyAssigned(String target) {
-        String hotbarMessage = target.equals("Кровать") ? "Эта кровать уже назначена" : "Это рабочее место уже назначено";
+        String hotbarMessage = target.equals("Кровать") ? "Эта кровать уже назначена"
+                : target.equals("Культура") ? "Эта культура уже выбрана" : "Это рабочее место уже назначено";
         return new BedAssignmentFeedback(hotbarMessage, target + " уже назначено этому жителю. Выбор сохранён.", false);
     }
 

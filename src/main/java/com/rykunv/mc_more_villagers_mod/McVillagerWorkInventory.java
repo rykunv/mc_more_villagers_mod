@@ -12,6 +12,7 @@ public final class McVillagerWorkInventory extends ItemStackHandler {
     private final McVillagerSaleState saleState = new McVillagerSaleState();
     private McFarmerField farmerField;
     private McFarmerCrop farmerCrop;
+    private McFarmerCrop retiringFarmerCrop;
     private long revision;
 
     public McVillagerWorkInventory() {
@@ -60,7 +61,12 @@ public final class McVillagerWorkInventory extends ItemStackHandler {
         this.farmerField = farmerField;
     }
     public Optional<McFarmerCrop> farmerCrop() { return Optional.ofNullable(farmerCrop); }
-    public void setFarmerCrop(McFarmerCrop farmerCrop) { this.farmerCrop = farmerCrop; }
+    public void setFarmerCrop(McFarmerCrop farmerCrop) {
+        if (this.farmerCrop != null && this.farmerCrop != farmerCrop) retiringFarmerCrop = this.farmerCrop;
+        this.farmerCrop = farmerCrop;
+    }
+    public Optional<McFarmerCrop> retiringFarmerCrop() { return Optional.ofNullable(retiringFarmerCrop); }
+    public void clearRetiringFarmerCrop() { retiringFarmerCrop = null; }
 
     public long revision() {
         return revision;
@@ -86,6 +92,7 @@ public final class McVillagerWorkInventory extends ItemStackHandler {
             tag.put("McFarmerField", field);
         }
         if (farmerCrop != null) tag.putString("McFarmerCrop", farmerCrop.id().toString());
+        if (retiringFarmerCrop != null) tag.putString("McRetiringFarmerCrop", retiringFarmerCrop.id().toString());
         return tag;
     }
 
@@ -96,8 +103,14 @@ public final class McVillagerWorkInventory extends ItemStackHandler {
             saleState.deserializeNBT(tag.getCompound("McVillagerSaleState"));
         }
         farmerField = tag.contains("McFarmerField") ? readFarmerField(tag.getCompound("McFarmerField")) : null;
-        farmerCrop = tag.contains("McFarmerCrop") ? net.minecraft.resources.ResourceLocation.tryParse(tag.getString("McFarmerCrop")) == null ? null
-                : McFarmerCrop.fromId(net.minecraft.resources.ResourceLocation.tryParse(tag.getString("McFarmerCrop"))).orElse(null) : null;
+        farmerCrop = readCrop(tag, "McFarmerCrop");
+        retiringFarmerCrop = readCrop(tag, "McRetiringFarmerCrop");
+    }
+
+    private static McFarmerCrop readCrop(CompoundTag tag, String key) {
+        if (!tag.contains(key)) return null;
+        net.minecraft.resources.ResourceLocation id = net.minecraft.resources.ResourceLocation.tryParse(tag.getString(key));
+        return id == null ? null : McFarmerCrop.fromId(id).orElse(null);
     }
 
     private static McFarmerField readFarmerField(CompoundTag tag) {
