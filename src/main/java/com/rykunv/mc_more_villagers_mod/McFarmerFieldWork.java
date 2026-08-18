@@ -1,12 +1,12 @@
 package com.rykunv.mc_more_villagers_mod;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
+import net.minecraft.world.entity.ai.memory.WalkTarget;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.item.Item;
@@ -18,7 +18,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.core.particles.ParticleTypes;
@@ -51,6 +50,7 @@ public final class McFarmerFieldWork {
 
     public static void tick(Villager villager, McVillagerWorkInventory inventory) {
         if (!(villager.level() instanceof ServerLevel level) || !canWork(villager, level)) {
+            if (inventory.farmerWorkState().isPresent()) clearWorkWalkTarget(villager);
             inventory.clearFarmerWorkState();
             UNREACHABLE_THIS_WORK_PERIOD.remove(villager.getUUID());
             return;
@@ -61,45 +61,45 @@ public final class McFarmerFieldWork {
         if (crop == null) return;
         McFarmerWorkState state = inventory.farmerWorkState().orElse(null);
         Target pending = targetFromState(state);
-        if (state != null && pending == null) { inventory.clearFarmerWorkState(); return; }
+        if (state != null && pending == null) { inventory.clearFarmerWorkState(); clearWorkWalkTarget(villager); return; }
         if (pending != null) {
-            if (!isStillValid(level, pending, inventory, villager.getVillagerData().getLevel())) { inventory.clearFarmerWorkState(); return; }
+            if (!isStillValid(level, pending, inventory, villager.getVillagerData().getLevel())) {
+                inventory.clearFarmerWorkState();
+                clearWorkWalkTarget(villager);
+                return;
+            }
             if (villager.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(pending.position())) > ACTION_DISTANCE_SQUARED) {
                 if (state.isWalking() && level.getGameTime() - state.walkStartedAtGameTime() >= WALK_TIMEOUT_TICKS) {
                     markUnreachable(villager, pending.position());
                     inventory.clearFarmerWorkState();
-                    villager.getNavigation().stop();
+                    clearWorkWalkTarget(villager);
                     return;
                 }
-                if (villager.getNavigation().isDone()) {
-                    Optional<Path> path = pathToWorkTarget(villager, level, pending);
-                    if (path.isEmpty()) {
-                        markUnreachable(villager, pending.position());
-                        inventory.clearFarmerWorkState();
-                        return;
-                    }
-                    villager.getNavigation().moveTo(path.orElseThrow(), 0.55D);
-                }
+                ensureWorkWalkTarget(villager, pending);
                 return;
             }
             if (state.isWalking()) {
                 inventory.setFarmerWorkState(stateFor(pending, level.getGameTime() + delayFor(inventory, villager.getVillagerData().getLevel(), pending.action())));
                 return;
             }
-            if (level.getGameTime() >= state.completesAtGameTime()) { perform(level, villager, inventory, pending); inventory.clearFarmerWorkState(); }
+            if (level.getGameTime() >= state.completesAtGameTime()) {
+                perform(level, villager, inventory, pending);
+                inventory.clearFarmerWorkState();
+                clearWorkWalkTarget(villager);
+            }
             return;
         }
         if (villager.tickCount % 20 != 0) return;
         Set<Long> unreachable = UNREACHABLE_THIS_WORK_PERIOD.computeIfAbsent(villager.getUUID(), ignored -> new HashSet<>());
         Target target = findTarget(level, field.orElseThrow(), crop, inventory, villager.getVillagerData().getLevel(), unreachable).orElse(null);
         if (target == null) {
-            returnToComposterWhenIdle(villager, level);
+            setIdleComposterWalkTarget(villager, level);
             return;
         }
-        Optional<Path> path = pathToWorkTarget(villager, level, target);
-        if (path.isEmpty()) { markUnreachable(villager, target.position()); return; }
+        Optional<BlockPos> walkTarget = findReachableWorkWalkTarget(villager, level, target);
+        if (walkTarget.isEmpty()) { markUnreachable(villager, target.position()); return; }
         inventory.setFarmerWorkState(stateFor(target, -level.getGameTime() - 1L));
-        villager.getNavigation().moveTo(path.orElseThrow(), 0.55D);
+        setWorkWalkTarget(villager, walkTarget.orElseThrow());
     }
 
     private static boolean canWork(Villager villager, ServerLevel level) {
@@ -162,36 +162,48 @@ public final class McFarmerFieldWork {
         UNREACHABLE_THIS_WORK_PERIOD.computeIfAbsent(villager.getUUID(), ignored -> new HashSet<>()).add(pos.asLong());
     }
 
-    /** Chooses a standing cell next to the work block, never the block being tilled or harvested. */
-    private static Optional<Path> pathToWorkTarget(Villager villager, ServerLevel level, Target target) {
-        return pathToStandingPosition(villager, level,
+    /** Chooses a reachable standing cell next to the work block, never the block being tilled or harvested. */
+    private static Optional<BlockPos> findReachableWorkWalkTarget(Villager villager, ServerLevel level, Target target) {
+        return findReachableWalkTarget(villager, level,
                 McFarmerNavigationTargets.aroundWorkTarget(target.action(), target.position()));
     }
 
-    private static Optional<Path> pathToStandingPosition(Villager villager, ServerLevel level, List<BlockPos> candidates) {
+    private static Optional<BlockPos> findReachableWalkTarget(Villager villager, ServerLevel level, List<BlockPos> candidates) {
         for (BlockPos candidate : candidates) {
             if (!isSafeStandingPosition(level, candidate)) continue;
-            Path path = villager.getNavigation().createPath(candidate, 0);
-            if (path != null && path.canReach()) return Optional.of(path);
+            net.minecraft.world.level.pathfinder.Path path = villager.getNavigation().createPath(candidate, 0);
+            if (path != null && path.canReach()) return Optional.of(candidate);
         }
         return Optional.empty();
     }
 
     private static boolean isSafeStandingPosition(ServerLevel level, BlockPos position) {
-        return level.getBlockState(position).isAir()
-                && level.getBlockState(position.above()).isAir()
-                && level.getBlockState(position.below()).isFaceSturdy(level, position.below(), Direction.UP);
+        return level.getBlockState(position).isAir() && level.getBlockState(position.above()).isAir();
     }
 
-    private static void returnToComposterWhenIdle(Villager villager, ServerLevel level) {
+    private static void ensureWorkWalkTarget(Villager villager, Target target) {
+        if (villager.getBrain().getMemory(MemoryModuleType.WALK_TARGET).isPresent()) return;
+        findReachableWorkWalkTarget(villager, (ServerLevel) villager.level(), target)
+                .ifPresent(position -> setWorkWalkTarget(villager, position));
+    }
+
+    private static void setWorkWalkTarget(Villager villager, BlockPos position) {
+        villager.getBrain().setMemory(MemoryModuleType.WALK_TARGET, new WalkTarget(position, 0.55F, 1));
+    }
+
+    private static void clearWorkWalkTarget(Villager villager) {
+        villager.getBrain().eraseMemory(MemoryModuleType.WALK_TARGET);
+    }
+
+    /** Lets vanilla MoveToTargetSink take the farmer to the real composter while the assigned field is idle. */
+    private static void setIdleComposterWalkTarget(Villager villager, ServerLevel level) {
         Optional<GlobalPos> jobSite = villager.getBrain().getMemory(MemoryModuleType.JOB_SITE);
         if (jobSite.isEmpty() || !jobSite.orElseThrow().dimension().equals(level.dimension())) return;
         BlockPos composter = jobSite.orElseThrow().pos();
-        boolean currentWorldComposter = level.getBlockState(composter).is(Blocks.COMPOSTER);
-        boolean alreadyNear = villager.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(composter)) <= ACTION_DISTANCE_SQUARED;
-        if (!McFarmerIdleReturn.shouldReturnToComposter(false, currentWorldComposter, alreadyNear)) return;
-        pathToStandingPosition(villager, level, McFarmerNavigationTargets.aroundBlock(composter))
-                .ifPresent(path -> villager.getNavigation().moveTo(path, 0.55D));
+        if (!level.getBlockState(composter).is(Blocks.COMPOSTER)
+                || villager.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(composter)) <= ACTION_DISTANCE_SQUARED) return;
+        findReachableWalkTarget(villager, level, McFarmerNavigationTargets.aroundBlock(composter))
+                .ifPresent(position -> setWorkWalkTarget(villager, position));
     }
 
     private static boolean isStillValid(ServerLevel level, Target target, McVillagerWorkInventory inventory, int villagerLevel) {

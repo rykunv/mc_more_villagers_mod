@@ -10,6 +10,8 @@ import net.minecraftforge.event.AttachCapabilitiesEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.entity.player.TradeWithVillagerEvent;
 import net.minecraftforge.event.entity.living.LivingEvent;
+import net.minecraftforge.event.entity.EntityMobGriefingEvent;
+import net.minecraftforge.eventbus.api.Event;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
@@ -47,6 +49,20 @@ public final class McVillagerWorkInventoryEvents {
                 McVillagerActiveItem.refresh(villager, inventory);
             });
         }
+    }
+
+    /** Stops vanilla HarvestFarmland from altering arbitrary crops for a mod-controlled farmer. */
+    @SubscribeEvent
+    public static void suppressVanillaFarmerCropWork(EntityMobGriefingEvent event) {
+        if (!(event.getEntity() instanceof Villager villager)
+                || villager.getVillagerData().getProfession() != net.minecraft.world.entity.npc.VillagerProfession.FARMER) {
+            return;
+        }
+        villager.getCapability(McVillagerWorkInventoryCapability.CAPABILITY).ifPresent(inventory -> {
+            if (McFarmerVanillaWorkPolicy.suppressVanillaCropWork(inventory.farmerField().isPresent())) {
+                event.setResult(Event.Result.DENY);
+            }
+        });
     }
 
     /** Sends the same vanilla offer packet used when the trading screen opens, now with current XP. */
