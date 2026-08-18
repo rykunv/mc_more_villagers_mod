@@ -17,6 +17,11 @@ public record McFarmerField(int minX, int maxX, int minY, int maxY, int minZ, in
     public int width() { return maxX - minX + 1; }
     public int height() { return maxY - minY + 1; }
     public int length() { return maxZ - minZ + 1; }
+    public boolean contains(BlockPos pos) {
+        return pos.getX() >= minX && pos.getX() <= maxX
+                && pos.getY() >= minY && pos.getY() <= maxY
+                && pos.getZ() >= minZ && pos.getZ() <= maxZ;
+    }
     public AABB outlineBounds() { return new AABB(minX, minY, minZ, maxX + 1.0D, maxY + 1.0D, maxZ + 1.0D); }
     public boolean fitsMaximumSize() { return width() <= MAX_SIDE_LENGTH && length() <= MAX_SIDE_LENGTH; }
     public boolean intersects(McFarmerField other) {

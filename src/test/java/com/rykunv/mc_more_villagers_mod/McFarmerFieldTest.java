@@ -10,6 +10,14 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class McFarmerFieldTest {
     @Test
+    void containsOnlyPositionsInsideAllThreeSelectedDimensions() {
+        McFarmerField field = new McFarmerField(4, 6, 62, 63, -2, 1);
+
+        assertTrue(field.contains(new BlockPos(5, 63, 0)));
+        assertFalse(field.contains(new BlockPos(5, 64, 0)));
+        assertFalse(field.contains(new BlockPos(7, 63, 0)));
+    }
+    @Test
     void createsAThreeDimensionalFieldFromTwoCorners() {
         McFarmerField field = McFarmerField.between(new BlockPos(8, 64, 3), new BlockPos(5, 89, 6));
 

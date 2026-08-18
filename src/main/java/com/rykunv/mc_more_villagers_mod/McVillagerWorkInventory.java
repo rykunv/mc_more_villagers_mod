@@ -13,6 +13,7 @@ public final class McVillagerWorkInventory extends ItemStackHandler {
     private McFarmerField farmerField;
     private McFarmerCrop farmerCrop;
     private McFarmerCrop retiringFarmerCrop;
+    private McFarmerWorkState farmerWorkState;
     private long revision;
 
     public McVillagerWorkInventory() {
@@ -67,6 +68,9 @@ public final class McVillagerWorkInventory extends ItemStackHandler {
     }
     public Optional<McFarmerCrop> retiringFarmerCrop() { return Optional.ofNullable(retiringFarmerCrop); }
     public void clearRetiringFarmerCrop() { retiringFarmerCrop = null; }
+    public Optional<McFarmerWorkState> farmerWorkState() { return Optional.ofNullable(farmerWorkState); }
+    public void setFarmerWorkState(McFarmerWorkState state) { farmerWorkState = state; }
+    public void clearFarmerWorkState() { farmerWorkState = null; }
 
     public long revision() {
         return revision;
@@ -93,6 +97,7 @@ public final class McVillagerWorkInventory extends ItemStackHandler {
         }
         if (farmerCrop != null) tag.putString("McFarmerCrop", farmerCrop.id().toString());
         if (retiringFarmerCrop != null) tag.putString("McRetiringFarmerCrop", retiringFarmerCrop.id().toString());
+        if (farmerWorkState != null) tag.put("McFarmerWorkState", farmerWorkState.serializeNBT());
         return tag;
     }
 
@@ -105,6 +110,7 @@ public final class McVillagerWorkInventory extends ItemStackHandler {
         farmerField = tag.contains("McFarmerField") ? readFarmerField(tag.getCompound("McFarmerField")) : null;
         farmerCrop = readCrop(tag, "McFarmerCrop");
         retiringFarmerCrop = readCrop(tag, "McRetiringFarmerCrop");
+        farmerWorkState = tag.contains("McFarmerWorkState") ? McFarmerWorkState.fromNbt(tag.getCompound("McFarmerWorkState")).orElse(null) : null;
     }
 
     private static McFarmerCrop readCrop(CompoundTag tag, String key) {
