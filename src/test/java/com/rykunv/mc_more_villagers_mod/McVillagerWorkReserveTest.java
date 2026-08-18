@@ -12,9 +12,9 @@ class McVillagerWorkReserveTest {
     void reservesTheMostDurableHoeAndOnlyFieldSizedPartOfCropSeeds() {
         McFarmerWorkReservePolicy policy = new McFarmerWorkReservePolicy();
         McVillagerWorkReserve reserve = policy.reserve(List.of(
-                new McVillagerWorkReserve.Stack(ironHoe(), 1, 2, true),
-                new McVillagerWorkReserve.Stack(diamondHoe(), 1, 1561, true),
-                new McVillagerWorkReserve.Stack(beetrootSeeds(), 40, 0, false)), 24);
+                new McVillagerWorkReserve.Stack(ironHoe(), 1, 2),
+                new McVillagerWorkReserve.Stack(diamondHoe(), 1, 1561),
+                new McVillagerWorkReserve.Stack(beetrootSeeds(), 40, 0)), 24);
 
         assertEquals(0, reserve.reservedInSlot(0));
         assertEquals(1, reserve.reservedInSlot(1));
@@ -26,7 +26,7 @@ class McVillagerWorkReserveTest {
     void reservesNoMoreSeedsThanTheFarmerActuallyHas() {
         McFarmerWorkReservePolicy policy = new McFarmerWorkReservePolicy();
         McVillagerWorkReserve reserve = policy.reserve(List.of(
-                new McVillagerWorkReserve.Stack(carrot(), 7, 0, false)), 25);
+                new McVillagerWorkReserve.Stack(carrot(), 7, 0)), 25);
 
         assertEquals(7, reserve.reservedInSlot(0));
         assertEquals(0, reserve.sellableInSlot(0));

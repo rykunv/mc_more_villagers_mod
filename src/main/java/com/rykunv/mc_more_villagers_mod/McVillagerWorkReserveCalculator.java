@@ -2,8 +2,6 @@ package com.rykunv.mc_more_villagers_mod;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.npc.Villager;
-import net.minecraft.world.entity.npc.VillagerProfession;
-import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.ArrayList;
@@ -18,14 +16,12 @@ public final class McVillagerWorkReserveCalculator {
         List<McVillagerWorkReserve.Stack> stacks = new ArrayList<>(accessibleSlots);
         for (int slot = 0; slot < accessibleSlots; slot++) {
             ItemStack stack = inventory.getStackInSlot(slot);
-            boolean usableHoe = stack.getItem() instanceof HoeItem && stack.getDamageValue() < stack.getMaxDamage();
-            int durability = usableHoe ? stack.getMaxDamage() - stack.getDamageValue() : 0;
-            stacks.add(new McVillagerWorkReserve.Stack(BuiltInRegistries.ITEM.getKey(stack.getItem()), stack.getCount(), durability, usableHoe));
+            int durability = stack.isDamageableItem() ? Math.max(0, stack.getMaxDamage() - stack.getDamageValue()) : 0;
+            stacks.add(new McVillagerWorkReserve.Stack(BuiltInRegistries.ITEM.getKey(stack.getItem()), stack.getCount(), durability));
         }
-        if (villager.getVillagerData().getProfession() == VillagerProfession.FARMER) {
-            return inventory.farmerField().map(field -> new McFarmerWorkReservePolicy().reserve(stacks, field.width() * field.length()))
-                    .orElseGet(() -> new McVillagerWorkReserve(stacks, new int[stacks.size()]));
-        }
-        return new McVillagerWorkReserve(stacks, new int[stacks.size()]);
+        McVillagerWorkReserveContext context = new McVillagerWorkReserveContext(villager, inventory, List.copyOf(stacks));
+        return McVillagerWorkReservePolicies.forProfession(BuiltInRegistries.VILLAGER_PROFESSION.getKey(villager.getVillagerData().getProfession()))
+                .map(policy -> policy.reserve(context))
+                .orElseGet(() -> new McVillagerWorkReserve(stacks, new int[stacks.size()]));
     }
 }

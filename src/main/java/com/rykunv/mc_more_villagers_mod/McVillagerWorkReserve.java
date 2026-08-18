@@ -27,5 +27,5 @@ public final class McVillagerWorkReserve {
         return stacks.size();
     }
 
-    public record Stack(ResourceLocation itemId, int count, int remainingDurability, boolean usableHoe) {}
+    public record Stack(ResourceLocation itemId, int count, int remainingDurability) {}
 }
