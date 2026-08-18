@@ -1,6 +1,7 @@
 package com.rykunv.mc_more_villagers_mod;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
@@ -17,35 +18,66 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 
 import java.util.List;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Optional;
 
 /** Small server-side worker that tends only the farmer's explicitly assigned field. */
 public final class McFarmerFieldWork {
     private static final double ACTION_DISTANCE_SQUARED = 6.25D;
+    private static final Map<java.util.UUID, PendingAction> PENDING = new HashMap<>();
 
     private McFarmerFieldWork() {}
+
+    public static ItemStack activeItem(Villager villager, McVillagerWorkInventory inventory) {
+        if (villager.getVillagerData().getProfession() != net.minecraft.world.entity.npc.VillagerProfession.FARMER
+                || !villager.getBrain().isActive(net.minecraft.world.entity.schedule.Activity.WORK)
+                || villager.isSleeping() || villager.getTradingPlayer() != null) return ItemStack.EMPTY;
+        PendingAction pending = PENDING.get(villager.getUUID());
+        Crop crop = preferredCrop(villager, inventory).orElse(null);
+        if (pending != null && crop != null) {
+            if (pending.target().action() == McFarmerFieldAction.PLANT) return new ItemStack(crop.seed());
+            if (pending.target().action() == McFarmerFieldAction.HARVEST) return new ItemStack(crop.seed());
+        }
+        ItemStack hoe = firstHoe(inventory);
+        return hoe.isEmpty() ? ItemStack.EMPTY : hoe.copyWithCount(1);
+    }
 
     public static void tick(Villager villager, McVillagerWorkInventory inventory) {
         if (!(villager.level() instanceof ServerLevel level)
                 || villager.getVillagerData().getProfession() != net.minecraft.world.entity.npc.VillagerProfession.FARMER
                 || !level.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING)
                 || villager.isSleeping() || villager.getTradingPlayer() != null
-                || !villager.getBrain().isActive(net.minecraft.world.entity.schedule.Activity.WORK)) return;
-        Optional<McFarmerField> field = inventory.farmerField();
-        if (field.isEmpty() || villager.tickCount % 20 != 0) return;
-        Crop crop = preferredCrop(inventory).orElse(null);
-        if (crop == null) return;
-        Target target = findTarget(level, field.orElseThrow(), crop, inventory).orElse(null);
-        if (target == null) return;
-        if (villager.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(target.position())) > ACTION_DISTANCE_SQUARED) {
-            villager.getNavigation().moveTo(target.position().getX() + 0.5D, target.position().getY(), target.position().getZ() + 0.5D, 0.55D);
+                || !villager.getBrain().isActive(net.minecraft.world.entity.schedule.Activity.WORK)) {
+            PENDING.remove(villager.getUUID());
             return;
         }
-        perform(level, villager, inventory, crop, target);
+        Optional<McFarmerField> field = inventory.farmerField();
+        if (field.isEmpty()) return;
+        Crop crop = preferredCrop(villager, inventory).orElse(null);
+        if (crop == null) return;
+        PendingAction pending = PENDING.get(villager.getUUID());
+        if (pending != null) {
+            if (!isStillValid(level, pending.target(), crop, inventory)) { PENDING.remove(villager.getUUID()); return; }
+            if (villager.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(pending.target().position())) > ACTION_DISTANCE_SQUARED) {
+                villager.getNavigation().moveTo(pending.target().position().getX() + 0.5D, pending.target().position().getY(), pending.target().position().getZ() + 0.5D, 0.55D);
+                return;
+            }
+            if (pending.completesAt() == 0L) {
+                PENDING.put(villager.getUUID(), new PendingAction(pending.target(), level.getGameTime() + delayFor(inventory, pending.target().action())));
+                return;
+            }
+            if (level.getGameTime() >= pending.completesAt()) { perform(level, villager, inventory, crop, pending.target()); PENDING.remove(villager.getUUID()); }
+            return;
+        }
+        if (villager.tickCount % 20 != 0) return;
+        Target target = findTarget(level, field.orElseThrow(), crop, inventory).orElse(null);
+        if (target == null) return;
+        PENDING.put(villager.getUUID(), new PendingAction(target, 0L));
     }
 
     private static Optional<Target> findTarget(ServerLevel level, McFarmerField field, Crop crop, McVillagerWorkInventory inventory) {
-        for (McFarmerFieldAction action : List.of(McFarmerFieldAction.HARVEST, McFarmerFieldAction.PLANT, McFarmerFieldAction.TILL)) {
+        for (McFarmerFieldAction action : List.of(McFarmerFieldAction.TILL, McFarmerFieldAction.PLANT, McFarmerFieldAction.HARVEST)) {
             for (int x = field.minX(); x <= field.maxX(); x++) for (int z = field.minZ(); z <= field.maxZ(); z++) {
                 BlockPos ground = new BlockPos(x, level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) - 1, z);
                 Target candidate = targetAt(level, ground, crop, action, inventory);
@@ -53,6 +85,18 @@ public final class McFarmerFieldWork {
             }
         }
         return Optional.empty();
+    }
+
+    private static boolean isStillValid(ServerLevel level, Target target, Crop crop, McVillagerWorkInventory inventory) {
+        return targetAt(level, target.action() == McFarmerFieldAction.PLANT ? target.position().below() : target.position(), crop, target.action(), inventory) != null;
+    }
+
+    private static int delayFor(McVillagerWorkInventory inventory, McFarmerFieldAction action) {
+        if (action == McFarmerFieldAction.PLANT) return McFarmerHoeWorkTime.PLANT_TICKS;
+        if (action == McFarmerFieldAction.HARVEST) return McFarmerHoeWorkTime.HARVEST_TICKS;
+        ItemStack hoe = firstHoe(inventory);
+        return hoe.isEmpty() ? McFarmerHoeWorkTime.delayTicks(net.minecraft.resources.ResourceLocation.withDefaultNamespace("wooden_hoe"))
+                : McFarmerHoeWorkTime.delayTicks(BuiltInRegistries.ITEM.getKey(hoe.getItem()));
     }
 
     private static Target targetAt(ServerLevel level, BlockPos ground, Crop crop, McFarmerFieldAction action, McVillagerWorkInventory inventory) {
@@ -93,11 +137,15 @@ public final class McFarmerFieldWork {
         hoe.hurtAndBreak(1, villager, entity -> entity.broadcastBreakEvent(EquipmentSlot.MAINHAND));
     }
 
-    private static Optional<Crop> preferredCrop(McVillagerWorkInventory inventory) {
-        return List.of(new Crop(Items.WHEAT_SEEDS, Blocks.WHEAT), new Crop(Items.CARROT, Blocks.CARROTS),
-                        new Crop(Items.POTATO, Blocks.POTATOES), new Crop(Items.BEETROOT_SEEDS, Blocks.BEETROOTS))
-                .stream().filter(crop -> count(inventory, crop.seed()) > 0)
-                .max(java.util.Comparator.comparingInt(crop -> count(inventory, crop.seed())));
+    private static Optional<Crop> preferredCrop(Villager villager, McVillagerWorkInventory inventory) {
+        McFarmerCrop selected = inventory.farmerCrop().orElseGet(() -> {
+            McFarmerCrop best = McFarmerCrop.ordered().stream().filter(crop -> count(inventory, crop.seed()) > 0)
+                    .max(java.util.Comparator.comparingInt(crop -> count(inventory, crop.seed()))).orElse(null);
+            McFarmerCrop result = best == null ? McFarmerCrop.ordered().get(villager.getRandom().nextInt(McFarmerCrop.ordered().size())) : best;
+            inventory.setFarmerCrop(result);
+            return result;
+        });
+        return Optional.of(new Crop(selected.seed(), selected.block()));
     }
 
     private static boolean hasHoe(McVillagerWorkInventory inventory) { return !firstHoe(inventory).isEmpty(); }
@@ -112,4 +160,5 @@ public final class McFarmerFieldWork {
 
     private record Crop(Item seed, Block block) {}
     private record Target(McFarmerFieldAction action, BlockPos position) {}
+    private record PendingAction(Target target, long completesAt) {}
 }

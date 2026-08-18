@@ -55,6 +55,9 @@ public record BedAssignmentFeedback(String hotbarMessage, String detailedMessage
     public static BedAssignmentFeedback fieldOnlyForFarmer() {
         return new BedAssignmentFeedback("Поле доступно только фермеру", "Сначала назначьте жителю профессию фермера.", true);
     }
+    public static BedAssignmentFeedback cropAssigned(McFarmerCrop crop) {
+        return new BedAssignmentFeedback("Культура выбрана", "Фермер будет выращивать: " + crop.name().toLowerCase(java.util.Locale.ROOT) + ".", false);
+    }
 
     private static String coordinates(BlockPos pos) {
         return "x=" + pos.getX() + ", y=" + pos.getY() + ", z=" + pos.getZ();

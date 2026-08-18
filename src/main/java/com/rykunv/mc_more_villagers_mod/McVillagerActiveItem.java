@@ -6,27 +6,12 @@ import net.minecraft.world.item.ItemStack;
 
 /** Chooses and displays one cosmetic active item from a villager's career inventory. */
 public final class McVillagerActiveItem {
-    public static final int CHANGE_INTERVAL_TICKS = 200;
-
     private McVillagerActiveItem() {
     }
 
     public static void refresh(Villager villager, McVillagerWorkInventory inventory) {
-        int accessibleSlots = inventory.accessibleSlots(villager.getVillagerData().getLevel());
-        boolean[] occupied = new boolean[accessibleSlots];
-        int nonEmptySlots = 0;
-        for (int slot = 0; slot < accessibleSlots; slot++) {
-            occupied[slot] = !inventory.getStackInSlot(slot).isEmpty();
-            if (occupied[slot]) {
-                nonEmptySlots++;
-            }
-        }
-        if (nonEmptySlots == 0) {
-            villager.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
-            return;
-        }
-        int slot = chooseSlot(occupied, villager.getRandom().nextInt(nonEmptySlots));
-        villager.setItemSlot(EquipmentSlot.MAINHAND, inventory.getStackInSlot(slot).copyWithCount(1));
+        ItemStack active = McFarmerFieldWork.activeItem(villager, inventory);
+        villager.setItemSlot(EquipmentSlot.MAINHAND, active);
         villager.setDropChance(EquipmentSlot.MAINHAND, 0.0F);
     }
 

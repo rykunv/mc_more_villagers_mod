@@ -235,6 +235,12 @@ public final class VillagerBedAssignmentEvents {
     private static void handleVillagerContext(ServerPlayer player, int entityId) {
         Entity entity = player.serverLevel().getEntity(entityId);
         if (!(entity instanceof Villager villager) || villager.isBaby() || player.distanceToSqr(villager) > 36.0D) return;
+        Optional<McFarmerCrop> requestedCrop = McFarmerCrop.fromSeed(player.getMainHandItem().getItem());
+        if (requestedCrop.isPresent() && villager.getVillagerData().getProfession() == VillagerProfession.FARMER) {
+            villager.getCapability(McVillagerWorkInventoryCapability.CAPABILITY).ifPresent(inventory -> inventory.setFarmerCrop(requestedCrop.orElseThrow()));
+            sendFeedback(player, BedAssignmentFeedback.cropAssigned(requestedCrop.orElseThrow()));
+            return;
+        }
         Optional<UUID> selected = selectedVillager(player, player.serverLevel().getGameTime());
         if (selected.filter(villager.getUUID()::equals).isPresent()) {
             VillagerAssignmentMode next = ASSIGNMENT_MODES.modeFor(player.getUUID())

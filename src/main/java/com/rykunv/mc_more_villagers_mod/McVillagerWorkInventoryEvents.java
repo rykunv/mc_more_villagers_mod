@@ -37,15 +37,14 @@ public final class McVillagerWorkInventoryEvents {
     public static void refreshInventorySales(LivingEvent.LivingTickEvent event) {
         if (event.getEntity() instanceof Villager villager
                 && !villager.level().isClientSide()
-                && !villager.isBaby()
-                && villager.tickCount % 20 == 0) {
+                && !villager.isBaby()) {
             villager.getCapability(McVillagerWorkInventoryCapability.CAPABILITY).ifPresent(inventory -> {
-                inventory.compactForLevel(villager.getVillagerData().getLevel());
-                McVillagerInventorySales.prepareForTrading(villager);
                 McFarmerFieldWork.tick(villager, inventory);
-                if (villager.tickCount % McVillagerActiveItem.CHANGE_INTERVAL_TICKS == 0) {
-                    McVillagerActiveItem.refresh(villager, inventory);
+                if (villager.tickCount % 20 == 0) {
+                    inventory.compactForLevel(villager.getVillagerData().getLevel());
+                    McVillagerInventorySales.prepareForTrading(villager);
                 }
+                McVillagerActiveItem.refresh(villager, inventory);
             });
         }
     }

@@ -11,6 +11,7 @@ public final class McVillagerWorkInventory extends ItemStackHandler {
     public static final int MAX_SLOTS = 45;
     private final McVillagerSaleState saleState = new McVillagerSaleState();
     private McFarmerField farmerField;
+    private McFarmerCrop farmerCrop;
     private long revision;
 
     public McVillagerWorkInventory() {
@@ -58,6 +59,8 @@ public final class McVillagerWorkInventory extends ItemStackHandler {
     public void setFarmerField(McFarmerField farmerField) {
         this.farmerField = farmerField;
     }
+    public Optional<McFarmerCrop> farmerCrop() { return Optional.ofNullable(farmerCrop); }
+    public void setFarmerCrop(McFarmerCrop farmerCrop) { this.farmerCrop = farmerCrop; }
 
     public long revision() {
         return revision;
@@ -82,6 +85,7 @@ public final class McVillagerWorkInventory extends ItemStackHandler {
             field.putInt("MaxZ", farmerField.maxZ());
             tag.put("McFarmerField", field);
         }
+        if (farmerCrop != null) tag.putString("McFarmerCrop", farmerCrop.id().toString());
         return tag;
     }
 
@@ -92,6 +96,8 @@ public final class McVillagerWorkInventory extends ItemStackHandler {
             saleState.deserializeNBT(tag.getCompound("McVillagerSaleState"));
         }
         farmerField = tag.contains("McFarmerField") ? readFarmerField(tag.getCompound("McFarmerField")) : null;
+        farmerCrop = tag.contains("McFarmerCrop") ? net.minecraft.resources.ResourceLocation.tryParse(tag.getString("McFarmerCrop")) == null ? null
+                : McFarmerCrop.fromId(net.minecraft.resources.ResourceLocation.tryParse(tag.getString("McFarmerCrop"))).orElse(null) : null;
     }
 
     private static McFarmerField readFarmerField(CompoundTag tag) {
