@@ -178,7 +178,8 @@ public final class McFarmerFieldWork {
     }
 
     private static boolean isSafeStandingPosition(ServerLevel level, BlockPos position) {
-        return level.getBlockState(position).isAir() && level.getBlockState(position.above()).isAir();
+        return McFarmerWalkability.isPassable(level, position)
+                && McFarmerWalkability.isPassable(level, position.above());
     }
 
     private static void ensureWorkWalkTarget(Villager villager, Target target) {
