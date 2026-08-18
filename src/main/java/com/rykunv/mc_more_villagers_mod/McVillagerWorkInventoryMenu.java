@@ -6,24 +6,30 @@ import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.DataSlot;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.SlotItemHandler;
 
+import java.util.function.IntFunction;
+
 public final class McVillagerWorkInventoryMenu extends AbstractContainerMenu {
     private final boolean editable;
     private final int villagerLevel;
-    private final int[] reservedBySlot;
-    private final int[] bundleSizeBySlot;
+    private final DataSlot[] reservedBySlot = new DataSlot[McVillagerWorkInventory.MAX_SLOTS];
+    private final DataSlot[] bundleSizeBySlot = new DataSlot[McVillagerWorkInventory.MAX_SLOTS];
 
     public McVillagerWorkInventoryMenu(int id, Inventory playerInventory, IItemHandler villagerInventory, boolean editable, int villagerLevel,
-                                       int[] reservedBySlot, int[] bundleSizeBySlot) {
+                                       IntFunction<Integer> reservedProvider, IntFunction<Integer> bundleSizeProvider) {
         super(MoreVillagersMod.VILLAGER_WORK_INVENTORY_MENU.get(), id);
         this.editable = editable;
         this.villagerLevel = villagerLevel;
-        this.reservedBySlot = reservedBySlot.clone();
-        this.bundleSizeBySlot = bundleSizeBySlot.clone();
+        for (int slot = 0; slot < McVillagerWorkInventory.MAX_SLOTS; slot++) {
+            int trackedSlot = slot;
+            reservedBySlot[slot] = addDataSlot(reservedProvider == null ? DataSlot.standalone() : trackedValue(() -> reservedProvider.apply(trackedSlot)));
+            bundleSizeBySlot[slot] = addDataSlot(bundleSizeProvider == null ? DataSlot.standalone() : trackedValue(() -> bundleSizeProvider.apply(trackedSlot)));
+        }
         for (int row = 0; row < 5; row++) for (int column = 0; column < 9; column++) {
             int slot = row * 9 + column;
             addSlot(new SlotItemHandler(villagerInventory, slot, 8 + column * 18, 18 + row * 18) {
@@ -38,18 +44,19 @@ public final class McVillagerWorkInventoryMenu extends AbstractContainerMenu {
     public static McVillagerWorkInventoryMenu fromNetwork(int id, Inventory playerInventory, FriendlyByteBuf buffer) {
         boolean editable = buffer.readBoolean();
         int level = buffer.readVarInt();
-        int[] reserved = new int[McVillagerWorkInventory.MAX_SLOTS];
-        int[] bundles = new int[McVillagerWorkInventory.MAX_SLOTS];
-        for (int slot = 0; slot < McVillagerWorkInventory.MAX_SLOTS; slot++) {
-            reserved[slot] = buffer.readVarInt();
-            bundles[slot] = buffer.readVarInt();
-        }
-        return new McVillagerWorkInventoryMenu(id, playerInventory, new net.minecraftforge.items.ItemStackHandler(McVillagerWorkInventory.MAX_SLOTS), editable, level, reserved, bundles);
+        return new McVillagerWorkInventoryMenu(id, playerInventory, new net.minecraftforge.items.ItemStackHandler(McVillagerWorkInventory.MAX_SLOTS), editable, level, null, null);
     }
 
     public boolean isVillagerSlotAccessible(int slot) { return McVillagerWorkInventoryAccess.isSlotAccessible(villagerLevel, slot); }
-    public int reservedInSlot(int slot) { return slot >= 0 && slot < reservedBySlot.length ? reservedBySlot[slot] : 0; }
-    public int bundleSizeInSlot(int slot) { return slot >= 0 && slot < bundleSizeBySlot.length ? bundleSizeBySlot[slot] : 0; }
+    public int reservedInSlot(int slot) { return slot >= 0 && slot < reservedBySlot.length ? reservedBySlot[slot].get() : 0; }
+    public int bundleSizeInSlot(int slot) { return slot >= 0 && slot < bundleSizeBySlot.length ? bundleSizeBySlot[slot].get() : 0; }
+
+    private static DataSlot trackedValue(java.util.function.IntSupplier supplier) {
+        return new DataSlot() {
+            @Override public int get() { return supplier.getAsInt(); }
+            @Override public void set(int value) { }
+        };
+    }
 
     @Override public boolean stillValid(Player player) { return true; }
     @Override public ItemStack quickMoveStack(Player player, int index) {

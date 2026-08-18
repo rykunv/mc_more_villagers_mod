@@ -21,4 +21,14 @@ class McWorkInventorySlotStatusTest {
         assertEquals(McWorkInventorySlotStatus.SaleMark.INCOMPLETE, status.saleMark());
         assertEquals(8, status.itemsUntilBundle());
     }
+
+    @Test
+    void givesEveryHoveredSlotAnExplicitTradeStatus() {
+        assertEquals(McWorkInventorySlotStatus.TradeStatus.PROTECTED_ONLY,
+                McWorkInventorySlotStatus.of(24, 24, 8).tradeStatus());
+        assertEquals(McWorkInventorySlotStatus.TradeStatus.NO_CATALOG_PRICE,
+                McWorkInventorySlotStatus.of(16, 0, 0).tradeStatus());
+        assertEquals(McWorkInventorySlotStatus.TradeStatus.SELLABLE,
+                McWorkInventorySlotStatus.of(16, 0, 8).tradeStatus());
+    }
 }

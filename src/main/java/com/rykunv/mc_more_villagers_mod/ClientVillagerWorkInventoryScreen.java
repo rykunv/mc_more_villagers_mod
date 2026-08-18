@@ -42,45 +42,35 @@ public final class ClientVillagerWorkInventoryScreen extends AbstractContainerSc
         }
         List<Component> tooltip = new ArrayList<>(slot.getItem().getTooltipLines(minecraft.player, TooltipFlag.Default.NORMAL));
         McWorkInventorySlotStatus status = McWorkInventorySlotStatus.of(slot.getItem().getCount(), menu.reservedInSlot(slot.index), menu.bundleSizeInSlot(slot.index));
+        tooltip.add(Component.literal("Всего: " + status.total()));
         if (status.reserved() > 0) {
             tooltip.add(Component.literal("Для работы: " + status.reserved()));
         }
-        if (status.saleMark() == McWorkInventorySlotStatus.SaleMark.EMERALD) {
-            tooltip.add(Component.literal("Можно продать: " + status.sellable()));
-        } else if (status.saleMark() == McWorkInventorySlotStatus.SaleMark.INCOMPLETE) {
-            tooltip.add(Component.literal("Излишек: " + status.sellable()));
-            tooltip.add(Component.literal("До партии для продажи: ещё " + status.itemsUntilBundle()));
+        switch (status.tradeStatus()) {
+            case SELLABLE -> tooltip.add(Component.literal("Можно продать: " + status.sellable()));
+            case INCOMPLETE_BUNDLE -> {
+                tooltip.add(Component.literal("Излишек: " + status.sellable()));
+                tooltip.add(Component.literal("До партии для продажи: ещё " + status.itemsUntilBundle()));
+            }
+            case PROTECTED_ONLY -> tooltip.add(Component.literal("Вся стопка оставлена для работы"));
+            case NO_CATALOG_PRICE -> tooltip.add(Component.literal("Не продаётся: нет цены в каталоге"));
         }
         graphics.renderTooltip(font, tooltip.stream().map(Component::getVisualOrderText).toList(), mouseX, mouseY);
     }
 
     private void renderReserveMarkers(GuiGraphics graphics) {
+        graphics.pose().pushPose();
+        graphics.pose().translate(0.0F, 0.0F, 300.0F);
         for (int index = 0; index < McVillagerWorkInventory.MAX_SLOTS; index++) {
             Slot slot = menu.slots.get(index);
             if (!slot.hasItem() || !menu.isVillagerSlotAccessible(index)) continue;
             int x = leftPos + slot.x;
             int y = topPos + slot.y;
             McWorkInventorySlotStatus status = McWorkInventorySlotStatus.of(slot.getItem().getCount(), menu.reservedInSlot(index), menu.bundleSizeInSlot(index));
-            if (status.reserved() > 0) {
-                drawLock(graphics, x, y);
-                graphics.drawString(font, Integer.toString(status.reserved()), x + 1, y + 1, 0xFFFFFF, true);
-            }
-            if (status.saleMark() == McWorkInventorySlotStatus.SaleMark.EMERALD) drawDiamond(graphics, x + 2, y + 12, 0x00D878);
+            if (status.reserved() > 0) graphics.fill(x + 1, y + 1, x + 5, y + 5, 0xFFFFC84A);
+            if (status.saleMark() == McWorkInventorySlotStatus.SaleMark.EMERALD) graphics.fill(x + 1, y + 11, x + 5, y + 15, 0xFF00D878);
             if (status.saleMark() == McWorkInventorySlotStatus.SaleMark.INCOMPLETE) graphics.fill(x + 2, y + 12, x + 7, y + 17, 0xFF777777);
         }
-    }
-
-    private static void drawLock(GuiGraphics graphics, int x, int y) {
-        int color = 0xFFFFC84A;
-        graphics.fill(x + 3, y + 2, x + 7, y + 3, color);
-        graphics.fill(x + 2, y + 3, x + 3, y + 7, color);
-        graphics.fill(x + 7, y + 3, x + 8, y + 7, color);
-        graphics.fill(x + 2, y + 6, x + 8, y + 10, color);
-    }
-
-    private static void drawDiamond(GuiGraphics graphics, int x, int y, int color) {
-        graphics.fill(x + 2, y, x + 4, y + 1, 0xFF000000 | color);
-        graphics.fill(x + 1, y + 1, x + 5, y + 4, 0xFF000000 | color);
-        graphics.fill(x + 2, y + 4, x + 4, y + 5, 0xFF000000 | color);
+        graphics.pose().popPose();
     }
 }

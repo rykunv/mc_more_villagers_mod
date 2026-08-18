@@ -129,22 +129,15 @@ public final class MoreVillagersNetwork {
             context.enqueueWork(() -> { if (context.getSender() != null && context.getSender().serverLevel().getEntity(packet.villagerEntityId) instanceof net.minecraft.world.entity.npc.Villager villager && !villager.isBaby() && context.getSender().distanceToSqr(villager) <= 36.0D) villager.getCapability(McVillagerWorkInventoryCapability.CAPABILITY).ifPresent(inventory -> {
                 boolean editable = context.getSender().getAbilities().instabuild;
                 int villagerLevel = villager.getVillagerData().getLevel();
-                McVillagerWorkReserve reserve = McVillagerWorkReserveCalculator.forVillager(villager, inventory);
-                int[] reserved = new int[McVillagerWorkInventory.MAX_SLOTS];
-                int[] bundles = new int[McVillagerWorkInventory.MAX_SLOTS];
-                for (int slot = 0; slot < McVillagerWorkInventory.MAX_SLOTS; slot++) {
-                    reserved[slot] = reserve.reservedInSlot(slot);
-                    net.minecraft.world.item.ItemStack stack = inventory.getStackInSlot(slot);
-                    McTradePrice price = McTradePriceEditor.prices().get(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()));
-                    bundles[slot] = price == null ? 0 : price.bundleSize();
-                }
-                NetworkHooks.openScreen(context.getSender(), new SimpleMenuProvider((id, playerInventory, player) -> new McVillagerWorkInventoryMenu(id, playerInventory, inventory, editable, villagerLevel, reserved, bundles), Component.literal("Инвентарь: ").append(villager.getDisplayName())), buffer -> {
+                NetworkHooks.openScreen(context.getSender(), new SimpleMenuProvider((id, playerInventory, player) -> new McVillagerWorkInventoryMenu(id, playerInventory, inventory, editable, villagerLevel,
+                        slot -> McVillagerWorkReserveCalculator.forVillager(villager, inventory).reservedInSlot(slot),
+                        slot -> {
+                            net.minecraft.world.item.ItemStack stack = inventory.getStackInSlot(slot);
+                            McTradePrice price = McTradePriceEditor.prices().get(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()));
+                            return price == null ? 0 : price.bundleSize();
+                        }), Component.literal("Инвентарь: ").append(villager.getDisplayName())), buffer -> {
                     buffer.writeBoolean(editable);
                     buffer.writeVarInt(villagerLevel);
-                    for (int slot = 0; slot < McVillagerWorkInventory.MAX_SLOTS; slot++) {
-                        buffer.writeVarInt(reserved[slot]);
-                        buffer.writeVarInt(bundles[slot]);
-                    }
                 });
             }); });
             context.setPacketHandled(true);
