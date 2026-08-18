@@ -213,6 +213,7 @@ public final class VillagerBedAssignmentEvents {
             inventory.setFarmerCrop(proposal.crop());
             sendFeedback(player, BedAssignmentFeedback.cropAssigned(proposal.crop()));
         });
+        if (selectedVillager(player, player.serverLevel().getGameTime()).filter(villager.getUUID()::equals).isPresent()) showSelectedVillagerHud(player, villager);
     }
 
     public static void cancelSelection(ServerPlayer player) {
@@ -261,6 +262,7 @@ public final class VillagerBedAssignmentEvents {
                     MoreVillagersNetwork.sendFarmerCropProposal(player, requested);
                 } else { inventory.setFarmerCrop(requested); sendFeedback(player, BedAssignmentFeedback.cropAssigned(requested)); }
             });
+            if (selectedVillager(player, player.serverLevel().getGameTime()).filter(villager.getUUID()::equals).isPresent()) showSelectedVillagerHud(player, villager);
             return;
         }
         Optional<UUID> selected = selectedVillager(player, player.serverLevel().getGameTime());
@@ -466,28 +468,40 @@ public final class VillagerBedAssignmentEvents {
                     .map(bounds -> new BlockPos((bounds.minX() + bounds.maxX()) / 2, villager.getBlockY(),
                             (bounds.minZ() + bounds.maxZ()) / 2));
             MoreVillagersNetwork.sendFarmerFieldOutline(player, fieldBounds);
-            MoreVillagersNetwork.sendSelectedVillagerHud(player, true, true, fieldCenter, villagerTitle(villager));
+            MoreVillagersNetwork.sendSelectedVillagerHud(player, true, true, fieldCenter, villagerTitle(villager), farmerCropName(villager));
             return;
         }
         MoreVillagersNetwork.sendFarmerFieldOutline(player, Optional.empty());
         if (mode == VillagerAssignmentMode.PROFESSION) {
             Optional<net.minecraft.core.GlobalPos> job = villager.getBrain().getMemory(MemoryModuleType.JOB_SITE);
             boolean jobInCurrentDimension = job.map(current -> current.dimension().equals(player.serverLevel().dimension())).orElse(true);
-            MoreVillagersNetwork.sendSelectedVillagerHud(player, true, jobInCurrentDimension, job.map(net.minecraft.core.GlobalPos::pos), villagerTitle(villager));
+            MoreVillagersNetwork.sendSelectedVillagerHud(player, true, jobInCurrentDimension, job.map(net.minecraft.core.GlobalPos::pos), villagerTitle(villager), farmerCropName(villager));
             return;
         }
         Optional<net.minecraft.core.GlobalPos> home = villager.getBrain().getMemory(MemoryModuleType.HOME);
         boolean homeInCurrentDimension = home.map(currentHome -> currentHome.dimension().equals(player.serverLevel().dimension())).orElse(true);
-        MoreVillagersNetwork.sendSelectedVillagerHud(player, true, homeInCurrentDimension, home.map(net.minecraft.core.GlobalPos::pos), villagerTitle(villager));
+        MoreVillagersNetwork.sendSelectedVillagerHud(player, true, homeInCurrentDimension, home.map(net.minecraft.core.GlobalPos::pos), villagerTitle(villager), farmerCropName(villager));
     }
 
     private static void clearSelectedVillagerHud(ServerPlayer player) {
         MoreVillagersNetwork.sendFarmerFieldOutline(player, Optional.empty());
-        MoreVillagersNetwork.sendSelectedVillagerHud(player, false, true, Optional.empty(), "");
+        MoreVillagersNetwork.sendSelectedVillagerHud(player, false, true, Optional.empty(), "", "");
     }
 
     private static String villagerTitle(Villager villager) {
         return villager.hasCustomName() ? villager.getName().getString() : "";
+    }
+
+    private static String farmerCropName(Villager villager) {
+        if (villager.getVillagerData().getProfession() != VillagerProfession.FARMER) return "";
+        return villager.getCapability(McVillagerWorkInventoryCapability.CAPABILITY).resolve()
+                .flatMap(McVillagerWorkInventory::farmerCrop)
+                .map(crop -> switch (crop) {
+                    case WHEAT -> "Пшеница";
+                    case CARROT -> "Морковь";
+                    case POTATO -> "Картофель";
+                    case BEETROOT -> "Свёкла";
+                }).orElse("не выбрана");
     }
 
     private static Optional<Villager> findCurrentOwner(ServerLevel level, Villager selectedVillager, BlockPos bedPos) {

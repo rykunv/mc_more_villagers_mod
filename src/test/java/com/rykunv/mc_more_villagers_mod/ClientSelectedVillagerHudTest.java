@@ -23,6 +23,12 @@ class ClientSelectedVillagerHudTest {
     }
 
     @Test
+    void formatsCurrentFarmerCropForTheHud() {
+        assertEquals("Культура: пшеница", ClientSelectedVillagerHud.cropText("пшеница"));
+        assertEquals("Культура: не выбрана", ClientSelectedVillagerHud.cropText(""));
+    }
+
+    @Test
     void formatsOneLineTargetTextForEachAssignmentMode() {
         assertEquals("Кровать · 37 м. от вас", ClientSelectedVillagerHud.compactTargetText(VillagerAssignmentMode.BED, 37));
         assertEquals("Работа · 37 м. от вас", ClientSelectedVillagerHud.compactTargetText(VillagerAssignmentMode.PROFESSION, 37));

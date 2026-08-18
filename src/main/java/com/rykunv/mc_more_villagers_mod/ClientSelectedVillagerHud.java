@@ -29,7 +29,11 @@ public final class ClientSelectedVillagerHud {
     }
 
     public static void update(boolean selected, boolean homeInCurrentDimension, Optional<net.minecraft.core.BlockPos> home, String villagerName) {
-        state = selected ? Optional.of(new BedHudState(homeInCurrentDimension, home, villagerName)) : Optional.empty();
+        update(selected, homeInCurrentDimension, home, villagerName, "");
+    }
+
+    public static void update(boolean selected, boolean homeInCurrentDimension, Optional<net.minecraft.core.BlockPos> home, String villagerName, String cropName) {
+        state = selected ? Optional.of(new BedHudState(homeInCurrentDimension, home, villagerName, cropName)) : Optional.empty();
     }
 
     static Optional<net.minecraft.core.BlockPos> selectedBedForDirection() {
@@ -50,11 +54,13 @@ public final class ClientSelectedVillagerHud {
         BedHudState hudState = state.orElseThrow();
         VillagerAssignmentMode mode = ClientVillagerAssignmentModeEvents.mode();
         Optional<BlockState> workplace = workplaceAt(mode, hudState);
-        graphics.fill(8, 8, 196, 52, 0xA0101010);
+        graphics.fill(8, 8, 196, 64, 0xA0101010);
         graphics.drawString(Minecraft.getInstance().font, Component.literal(villagerTitle(hudState.villagerName())), 12, 12, 0xFFFFFF, true);
         graphics.renderItem(targetIcon(mode, workplace), 11, 31);
         graphics.drawString(Minecraft.getInstance().font, Component.literal(targetText(mode, hudState, workplace)), 33, 35,
                 mode == VillagerAssignmentMode.FIELD ? 0xFFFF55 : 0xE0E0E0, false);
+        if (!hudState.cropName().isBlank()) graphics.drawString(Minecraft.getInstance().font,
+                Component.literal(cropText(hudState.cropName())), 12, 52, 0xA0E0A0, false);
         renderDirectionArrow(graphics, hudState);
     }
 
@@ -69,6 +75,8 @@ public final class ClientSelectedVillagerHud {
     static String villagerTitle(String customName) {
         return customName.isBlank() ? "Житель" : customName;
     }
+
+    static String cropText(String cropName) { return "Культура: " + (cropName.isBlank() ? "не выбрана" : cropName); }
 
     static String compactTargetText(VillagerAssignmentMode mode, int distance) {
         return targetLabel(mode) + " · " + distanceText(distance);
@@ -147,6 +155,6 @@ public final class ClientSelectedVillagerHud {
         graphics.fill(-2, 1, 3, 8, color);
     }
 
-    private record BedHudState(boolean homeInCurrentDimension, Optional<net.minecraft.core.BlockPos> home, String villagerName) {
+    private record BedHudState(boolean homeInCurrentDimension, Optional<net.minecraft.core.BlockPos> home, String villagerName, String cropName) {
     }
 }
