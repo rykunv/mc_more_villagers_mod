@@ -34,7 +34,9 @@ public final class ClientSelectedVillagerOutlineRenderer {
             return;
         }
         if (ClientVillagerAssignmentModeEvents.mode() == VillagerAssignmentMode.FIELD) {
-            renderFieldPreview(event, minecraft);
+            ClientFarmerFieldPreview.currentPreview()
+                    .or(ClientFarmerFieldPreview::assignedField)
+                    .ifPresent(field -> renderFieldOutline(event, minecraft, field));
             return;
         }
         Optional<BlockPos> selectedBed = ClientSelectedVillagerHud.selectedBedForDirection();
@@ -92,20 +94,26 @@ public final class ClientSelectedVillagerOutlineRenderer {
         }
     }
 
-    private static void renderFieldPreview(RenderLevelStageEvent event, Minecraft minecraft) {
-        Optional<McFarmerField> preview = ClientFarmerFieldPreview.currentPreview();
-        if (preview.isEmpty()) return;
-        McFarmerField field = preview.orElseThrow();
-        net.minecraft.world.phys.BlockHitResult hit = (net.minecraft.world.phys.BlockHitResult) minecraft.hitResult;
-        double y = hit.getBlockPos().getY() + 1.002D;
+    private static void renderFieldOutline(RenderLevelStageEvent event, Minecraft minecraft, McFarmerField field) {
         Vec3 camera = event.getCamera().getPosition();
         MultiBufferSource.BufferSource buffers = minecraft.renderBuffers().bufferSource();
         VertexConsumer lines = buffers.getBuffer(RenderType.lines());
-        float red = field.fitsMaximumSize() ? 1.0F : 1.0F;
-        float green = field.fitsMaximumSize() ? 0.84F : 0.18F;
-        LevelRenderer.renderLineBox(event.getPoseStack(), lines,
-                new AABB(field.minX(), y, field.minZ(), field.maxX() + 1.0D, y + 0.02D, field.maxZ() + 1.0D)
-                        .move(-camera.x, -camera.y, -camera.z), red, green, 0.0F, 1.0F);
+        for (int x = field.minX(); x <= field.maxX(); x++) {
+            for (int y = field.minY(); y <= field.maxY(); y++) {
+                for (int z = field.minZ(); z <= field.maxZ(); z++) {
+                    BlockPos ground = new BlockPos(x, y, z);
+                    if (!minecraft.level.hasChunkAt(ground)
+                            || !McFarmerFieldBlockEligibility.isEligible(minecraft.level.getBlockState(ground),
+                            minecraft.level.getBlockState(ground.above()).isAir(),
+                            minecraft.level.getBlockState(ground.above(2)).isAir())) {
+                        continue;
+                    }
+                    LevelRenderer.renderLineBox(event.getPoseStack(), lines,
+                            new AABB(ground).inflate(0.002D).move(-camera.x, -camera.y, -camera.z),
+                            1.0F, 0.84F, 0.0F, 1.0F);
+                }
+            }
+        }
         buffers.endBatch(RenderType.lines());
     }
 }

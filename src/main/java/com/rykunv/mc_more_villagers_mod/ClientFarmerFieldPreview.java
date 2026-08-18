@@ -8,6 +8,7 @@ import java.util.Optional;
 /** Client-only first corner used solely to draw the field preview before the second click. */
 public final class ClientFarmerFieldPreview {
     private static Optional<BlockPos> firstCorner = Optional.empty();
+    private static Optional<McFarmerField> assignedField = Optional.empty();
 
     private ClientFarmerFieldPreview() {}
 
@@ -18,6 +19,14 @@ public final class ClientFarmerFieldPreview {
 
     public static void clear() {
         firstCorner = Optional.empty();
+    }
+
+    public static void updateAssignedField(Optional<McFarmerField> field) {
+        assignedField = field;
+    }
+
+    static Optional<McFarmerField> assignedField() {
+        return assignedField;
     }
 
     static Optional<McFarmerField> currentPreview() {

@@ -300,6 +300,7 @@ public final class VillagerBedAssignmentEvents {
         FIELD_FIRST_CORNERS.remove(player.getUUID());
         if (!field.fitsMaximumSize()) { sendFeedback(player, BedAssignmentFeedback.fieldTooLarge()); return; }
         villager.getCapability(McVillagerWorkInventoryCapability.CAPABILITY).ifPresent(inventory -> inventory.setFarmerField(field));
+        MoreVillagersNetwork.sendFarmerFieldOutline(player, Optional.of(field));
         sendFeedback(player, BedAssignmentFeedback.fieldAssigned(field));
     }
 
@@ -430,13 +431,16 @@ public final class VillagerBedAssignmentEvents {
     private static void showSelectedVillagerHud(ServerPlayer player, Villager villager) {
         VillagerAssignmentMode mode = ASSIGNMENT_MODES.modeFor(player.getUUID());
         if (mode == VillagerAssignmentMode.FIELD) {
-            Optional<BlockPos> fieldCenter = villager.getCapability(McVillagerWorkInventoryCapability.CAPABILITY).resolve()
-                    .flatMap(McVillagerWorkInventory::farmerField)
-                    .map(field -> new BlockPos((field.minX() + field.maxX()) / 2, villager.getBlockY(),
-                            (field.minZ() + field.maxZ()) / 2));
+            Optional<McFarmerField> fieldBounds = villager.getCapability(McVillagerWorkInventoryCapability.CAPABILITY).resolve()
+                    .flatMap(McVillagerWorkInventory::farmerField);
+            Optional<BlockPos> fieldCenter = fieldBounds
+                    .map(bounds -> new BlockPos((bounds.minX() + bounds.maxX()) / 2, villager.getBlockY(),
+                            (bounds.minZ() + bounds.maxZ()) / 2));
+            MoreVillagersNetwork.sendFarmerFieldOutline(player, fieldBounds);
             MoreVillagersNetwork.sendSelectedVillagerHud(player, true, true, fieldCenter, villagerTitle(villager));
             return;
         }
+        MoreVillagersNetwork.sendFarmerFieldOutline(player, Optional.empty());
         if (mode == VillagerAssignmentMode.PROFESSION) {
             Optional<net.minecraft.core.GlobalPos> job = villager.getBrain().getMemory(MemoryModuleType.JOB_SITE);
             boolean jobInCurrentDimension = job.map(current -> current.dimension().equals(player.serverLevel().dimension())).orElse(true);
@@ -449,6 +453,7 @@ public final class VillagerBedAssignmentEvents {
     }
 
     private static void clearSelectedVillagerHud(ServerPlayer player) {
+        MoreVillagersNetwork.sendFarmerFieldOutline(player, Optional.empty());
         MoreVillagersNetwork.sendSelectedVillagerHud(player, false, true, Optional.empty(), "");
     }
 

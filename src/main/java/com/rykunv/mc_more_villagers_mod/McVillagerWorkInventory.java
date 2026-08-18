@@ -76,6 +76,8 @@ public final class McVillagerWorkInventory extends ItemStackHandler {
             CompoundTag field = new CompoundTag();
             field.putInt("MinX", farmerField.minX());
             field.putInt("MaxX", farmerField.maxX());
+            field.putInt("MinY", farmerField.minY());
+            field.putInt("MaxY", farmerField.maxY());
             field.putInt("MinZ", farmerField.minZ());
             field.putInt("MaxZ", farmerField.maxZ());
             tag.put("McFarmerField", field);
@@ -93,6 +95,9 @@ public final class McVillagerWorkInventory extends ItemStackHandler {
     }
 
     private static McFarmerField readFarmerField(CompoundTag tag) {
-        return new McFarmerField(tag.getInt("MinX"), tag.getInt("MaxX"), tag.getInt("MinZ"), tag.getInt("MaxZ"));
+        int minY = tag.contains("MinY") ? tag.getInt("MinY") : 0;
+        int maxY = tag.contains("MaxY") ? tag.getInt("MaxY") : 255;
+        return new McFarmerField(tag.getInt("MinX"), tag.getInt("MaxX"), minY, maxY,
+                tag.getInt("MinZ"), tag.getInt("MaxZ"));
     }
 }

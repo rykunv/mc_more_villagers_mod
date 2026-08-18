@@ -16,7 +16,7 @@ import net.minecraft.network.chat.Component;
 import java.util.function.Supplier;
 
 public final class MoreVillagersNetwork {
-    private static final String PROTOCOL_VERSION = "3";
+    private static final String PROTOCOL_VERSION = "4";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             ResourceLocation.fromNamespaceAndPath(MoreVillagersMod.MOD_ID, "main"),
             () -> PROTOCOL_VERSION,
@@ -54,6 +54,9 @@ public final class MoreVillagersNetwork {
         CHANNEL.messageBuilder(OpenVillagerWorkInventoryPacket.class, nextPacketId++, NetworkDirection.PLAY_TO_SERVER).encoder(OpenVillagerWorkInventoryPacket::encode).decoder(OpenVillagerWorkInventoryPacket::decode).consumerMainThread(OpenVillagerWorkInventoryPacket::handle).add();
         CHANNEL.messageBuilder(ContextVillagerActionPacket.class, nextPacketId++, NetworkDirection.PLAY_TO_SERVER).encoder(ContextVillagerActionPacket::encode).decoder(ContextVillagerActionPacket::decode).consumerMainThread(ContextVillagerActionPacket::handle).add();
         CHANNEL.messageBuilder(AssignmentModeUpdatePacket.class, nextPacketId++, NetworkDirection.PLAY_TO_CLIENT).encoder(AssignmentModeUpdatePacket::encode).decoder(AssignmentModeUpdatePacket::decode).consumerMainThread(AssignmentModeUpdatePacket::handle).add();
+        CHANNEL.messageBuilder(FarmerFieldOutlinePacket.class, nextPacketId++, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(FarmerFieldOutlinePacket::encode).decoder(FarmerFieldOutlinePacket::decode)
+                .consumerMainThread(FarmerFieldOutlinePacket::handle).add();
     }
 
     public record CancelVillagerBedSelectionPacket() {
@@ -154,6 +157,32 @@ public final class MoreVillagersNetwork {
 
     public static void sendAssignmentMode(net.minecraft.server.level.ServerPlayer player, VillagerAssignmentMode mode) {
         CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new AssignmentModeUpdatePacket(mode));
+    }
+
+    public static void sendFarmerFieldOutline(net.minecraft.server.level.ServerPlayer player, java.util.Optional<McFarmerField> field) {
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new FarmerFieldOutlinePacket(field));
+    }
+
+    public record FarmerFieldOutlinePacket(java.util.Optional<McFarmerField> field) {
+        public static void encode(FarmerFieldOutlinePacket packet, FriendlyByteBuf buffer) {
+            buffer.writeBoolean(packet.field.isPresent());
+            packet.field.ifPresent(value -> {
+                buffer.writeInt(value.minX()); buffer.writeInt(value.maxX());
+                buffer.writeInt(value.minY()); buffer.writeInt(value.maxY());
+                buffer.writeInt(value.minZ()); buffer.writeInt(value.maxZ());
+            });
+        }
+        public static FarmerFieldOutlinePacket decode(FriendlyByteBuf buffer) {
+            if (!buffer.readBoolean()) return new FarmerFieldOutlinePacket(java.util.Optional.empty());
+            return new FarmerFieldOutlinePacket(java.util.Optional.of(new McFarmerField(
+                    buffer.readInt(), buffer.readInt(), buffer.readInt(), buffer.readInt(), buffer.readInt(), buffer.readInt())));
+        }
+        public static void handle(FarmerFieldOutlinePacket packet, Supplier<NetworkEvent.Context> contextSupplier) {
+            NetworkEvent.Context context = contextSupplier.get();
+            context.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
+                    () -> () -> ClientFarmerFieldPreview.updateAssignedField(packet.field)));
+            context.setPacketHandled(true);
+        }
     }
 
     public record BedAssignmentFeedbackPacket(BedAssignmentFeedback feedback) {
