@@ -99,7 +99,7 @@ public final class McFarmerFieldWork {
             if (!oldPlantsRemain) inventory.clearRetiringFarmerCrop();
             else return Optional.empty();
         }
-        for (McFarmerFieldAction action : List.of(McFarmerFieldAction.TILL, McFarmerFieldAction.PLANT, McFarmerFieldAction.HARVEST)) {
+        for (McFarmerFieldAction action : McFarmerFieldAction.workOrder()) {
             for (int x = field.minX(); x <= field.maxX(); x++) for (int z = field.minZ(); z <= field.maxZ(); z++) {
                 BlockPos ground = surface(level, x, z);
                 if (!field.contains(ground)) continue;

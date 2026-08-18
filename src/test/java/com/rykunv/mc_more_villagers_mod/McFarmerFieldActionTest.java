@@ -6,8 +6,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class McFarmerFieldActionTest {
     @Test
-    void harvestsBeforePlantingAndTillingWhenSeedsAndSpaceExist() {
-        assertEquals(McFarmerFieldAction.HARVEST, McFarmerFieldAction.choose(true, true, true, true, true));
+    void tillsBeforePlantingAndHarvestingWhenEverythingIsAvailable() {
+        assertEquals(McFarmerFieldAction.TILL, McFarmerFieldAction.choose(true, true, true, true, true));
     }
 
     @Test
@@ -16,8 +16,8 @@ class McFarmerFieldActionTest {
     }
 
     @Test
-    void plantsBeforeTilling() {
-        assertEquals(McFarmerFieldAction.PLANT, McFarmerFieldAction.choose(false, true, true, true, true));
+    void plantsBeforeHarvestingAfterTheFieldIsPrepared() {
+        assertEquals(McFarmerFieldAction.PLANT, McFarmerFieldAction.choose(true, true, true, false, true));
     }
 
     @Test
