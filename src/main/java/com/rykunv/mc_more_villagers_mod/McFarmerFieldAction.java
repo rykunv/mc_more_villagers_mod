@@ -14,7 +14,9 @@ public enum McFarmerFieldAction {
                                              boolean hasEmptyFarmland, boolean hasTillableGround, boolean hasHoe) {
         if (hasTillableGround && hasHoe) return TILL;
         if (hasEmptyFarmland && hasSeed) return PLANT;
-        if (hasMaturePreferredCrop && hasSeed) return HARVEST;
+        // The last seed may have been spent on the final empty cell. Harvesting must
+        // still happen, otherwise the farmer can never replenish its own stock.
+        if (hasMaturePreferredCrop) return HARVEST;
         return NONE;
     }
 }

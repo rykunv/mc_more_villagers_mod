@@ -11,8 +11,8 @@ class McFarmerFieldActionTest {
     }
 
     @Test
-    void leavesMatureCropUntouchedWhenItCannotBeReplanted() {
-        assertEquals(McFarmerFieldAction.NONE, McFarmerFieldAction.choose(true, false, false, false, true));
+    void harvestsMatureCropEvenWhenAllSeedsWereUsedForPlanting() {
+        assertEquals(McFarmerFieldAction.HARVEST, McFarmerFieldAction.choose(true, false, false, false, true));
     }
 
     @Test

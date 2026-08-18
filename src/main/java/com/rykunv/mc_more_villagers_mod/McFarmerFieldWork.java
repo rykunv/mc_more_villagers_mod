@@ -16,6 +16,9 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.core.particles.ParticleTypes;
 
 import java.util.EnumMap;
 import java.util.HashMap;
@@ -164,7 +167,7 @@ public final class McFarmerFieldWork {
 
     private static Target targetAt(ServerLevel level, BlockPos ground, Crop crop, McFarmerFieldAction action, McVillagerWorkInventory inventory, int villagerLevel) {
         BlockState state = level.getBlockState(ground);
-        if (action == McFarmerFieldAction.HARVEST) return harvestTarget(level, ground, crop, inventory, villagerLevel, true);
+        if (action == McFarmerFieldAction.HARVEST) return harvestTarget(level, ground, crop, inventory, villagerLevel, false);
         if (action == McFarmerFieldAction.PLANT && state.is(Blocks.FARMLAND) && level.getBlockState(ground.above()).isAir()
                 && count(inventory, crop.seed(), villagerLevel) > 0) return new Target(action, ground.above(), crop);
         if (action == McFarmerFieldAction.TILL && hasHoe(inventory, villagerLevel) && level.getBlockState(ground.above()).isAir()
@@ -183,17 +186,28 @@ public final class McFarmerFieldWork {
     private static void perform(ServerLevel level, Villager villager, McVillagerWorkInventory inventory, Target target) {
         switch (target.action()) {
             case HARVEST -> harvest(level, villager, inventory, target.position());
-            case PLANT -> { takeOne(inventory, target.crop().seed(), villager.getVillagerData().getLevel()); level.setBlockAndUpdate(target.position(), target.crop().block().defaultBlockState()); }
+            case PLANT -> plant(level, villager, inventory, target);
             case TILL -> till(level, villager, inventory, target.position());
             case NONE -> { }
         }
     }
 
     private static void harvest(ServerLevel level, Villager villager, McVillagerWorkInventory inventory, BlockPos pos) {
-        List<ItemStack> drops = Block.getDrops(level.getBlockState(pos), level, pos, null, villager, ItemStack.EMPTY);
+        BlockState harvested = level.getBlockState(pos);
+        List<ItemStack> drops = Block.getDrops(harvested, level, pos, null, villager, ItemStack.EMPTY);
         if (!canFitAll(inventory, villager.getVillagerData().getLevel(), drops)) return;
         level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
         drops.forEach(drop -> insert(inventory, villager.getVillagerData().getLevel(), drop));
+        level.levelEvent(2001, pos, Block.getId(harvested));
+        level.playSound(null, pos, SoundEvents.CROP_BREAK, SoundSource.BLOCKS, 0.8F, 1.0F);
+    }
+
+    private static void plant(ServerLevel level, Villager villager, McVillagerWorkInventory inventory, Target target) {
+        takeOne(inventory, target.crop().seed(), villager.getVillagerData().getLevel());
+        level.setBlockAndUpdate(target.position(), target.crop().block().defaultBlockState());
+        level.sendParticles(ParticleTypes.COMPOSTER, target.position().getX() + 0.5D, target.position().getY() + 0.2D,
+                target.position().getZ() + 0.5D, 4, 0.18D, 0.08D, 0.18D, 0.01D);
+        level.playSound(null, target.position(), SoundEvents.GRASS_PLACE, SoundSource.BLOCKS, 0.65F, 1.0F);
     }
 
     private static void till(ServerLevel level, Villager villager, McVillagerWorkInventory inventory, BlockPos pos) {
@@ -202,6 +216,8 @@ public final class McFarmerFieldWork {
         BlockState current = level.getBlockState(pos);
         level.setBlockAndUpdate(pos, current.is(Blocks.COARSE_DIRT) ? Blocks.DIRT.defaultBlockState() : Blocks.FARMLAND.defaultBlockState());
         hoe.hurtAndBreak(1, villager, entity -> entity.broadcastBreakEvent(EquipmentSlot.MAINHAND));
+        level.levelEvent(2001, pos, Block.getId(current));
+        level.playSound(null, pos, SoundEvents.HOE_TILL, SoundSource.BLOCKS, 0.9F, 1.0F);
     }
 
     private static Optional<Crop> preferredCrop(Villager villager, McVillagerWorkInventory inventory) {
