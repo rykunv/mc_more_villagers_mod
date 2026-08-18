@@ -13,13 +13,14 @@ public final class McVillagerInventorySaleOffer extends MerchantOffer {
     private final ItemStack saleItem;
     private final int bundleSize;
     private final int accessibleSlots;
+    private final McVillagerWorkReserve reserve;
     private final long gameTime;
     private final boolean projectedVillagerExperience;
     private boolean saleCompleted;
     private boolean grantedVillagerExperience;
 
     public McVillagerInventorySaleOffer(McVillagerWorkInventory inventory, ItemStack saleItem,
-                                       McTradePrice price, int availableBundles, int accessibleSlots, long gameTime,
+                                       McTradePrice price, int availableBundles, int accessibleSlots, McVillagerWorkReserve reserve, long gameTime,
                                        boolean projectedVillagerExperience) {
         super(new ItemStack(Items.EMERALD, price.emeraldPrice()), markedResult(saleItem, price.bundleSize()),
                 Math.max(1, availableBundles), 0, 0.0F);
@@ -28,6 +29,7 @@ public final class McVillagerInventorySaleOffer extends MerchantOffer {
         this.saleItem.setCount(1);
         this.bundleSize = price.bundleSize();
         this.accessibleSlots = accessibleSlots;
+        this.reserve = reserve;
         this.gameTime = gameTime;
         this.projectedVillagerExperience = projectedVillagerExperience;
     }
@@ -58,7 +60,8 @@ public final class McVillagerInventorySaleOffer extends MerchantOffer {
         for (int slot = 0; slot < accessibleSlots && remaining > 0; slot++) {
             ItemStack stack = inventory.getStackInSlot(slot);
             if (sameSaleItem(stack)) {
-                int extracted = inventory.extractItem(slot, remaining, false).getCount();
+                int allowed = Math.min(remaining, Math.max(0, stack.getCount() - reserve.reservedInSlot(slot)));
+                int extracted = allowed == 0 ? 0 : inventory.extractItem(slot, allowed, false).getCount();
                 remaining -= extracted;
             }
         }
@@ -87,7 +90,7 @@ public final class McVillagerInventorySaleOffer extends MerchantOffer {
         for (int slot = 0; slot < accessibleSlots; slot++) {
             ItemStack stack = inventory.getStackInSlot(slot);
             if (sameSaleItem(stack)) {
-                total += stack.getCount();
+                total += Math.max(0, stack.getCount() - reserve.reservedInSlot(slot));
             }
         }
         return total;

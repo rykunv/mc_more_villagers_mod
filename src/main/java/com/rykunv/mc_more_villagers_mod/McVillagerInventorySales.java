@@ -29,23 +29,22 @@ public final class McVillagerInventorySales {
             long gameTime = villager.level().getGameTime();
             McVillagerSaleState state = inventory.saleState();
             state.observeInventoryRevision(inventory.revision(), gameTime);
-            Map<ResourceLocation, Integer> stock = stock(villager, inventory);
+            McVillagerWorkReserve reserve = McVillagerWorkReserveCalculator.forVillager(villager, inventory);
+            Map<ResourceLocation, Integer> stock = sellableStock(villager, inventory, reserve);
             Map<ResourceLocation, McTradePrice> prices = McTradePriceEditor.prices();
             if (state.shouldRefresh(gameTime, Math.floorDiv(villager.level().getDayTime(), 24_000L))) {
-                state.setDisplayedItems(McVillagerSalePlanner.select(stock, prices, necessaryItems(villager, stock),
+                state.setDisplayedItems(McVillagerSalePlanner.select(stock, prices, Map.of(),
                         state.displayedItems(), MAX_OFFERS,
                         new Random(villager.getUUID().getLeastSignificantBits() ^ gameTime)));
                 state.markRefreshed(gameTime);
             }
-            Map<ResourceLocation, Integer> reserves = necessaryItems(villager, stock);
             for (ResourceLocation itemId : state.displayedItems()) {
                 McTradePrice price = prices.get(itemId);
-                int sellable = stock.getOrDefault(itemId, 0) - reserves.getOrDefault(itemId, 0);
-                ItemStack template = saleTemplate(villager, inventory, itemId);
-                int matchingStock = matchingStock(villager, inventory, template);
+                ItemStack template = saleTemplate(villager, inventory, reserve, itemId, price);
+                int matchingStock = matchingStock(villager, inventory, reserve, template);
                 if (McVillagerSaleEligibility.canSell(price != null, template.hasTag(), matchingStock, price)) {
                     offers.add(new McVillagerInventorySaleOffer(inventory, template, price,
-                            matchingStock / price.bundleSize(), inventory.accessibleSlots(villager.getVillagerData().getLevel()),
+                            matchingStock / price.bundleSize(), inventory.accessibleSlots(villager.getVillagerData().getLevel()), reserve,
                             gameTime, state.willAwardVillagerExperienceForNextSale()));
                 }
             }
@@ -64,28 +63,34 @@ public final class McVillagerInventorySales {
                 }).orElse(false);
     }
 
-    private static Map<ResourceLocation, Integer> stock(Villager villager, McVillagerWorkInventory inventory) {
+    private static Map<ResourceLocation, Integer> sellableStock(Villager villager, McVillagerWorkInventory inventory,
+                                                                 McVillagerWorkReserve reserve) {
         Map<ResourceLocation, Integer> result = new LinkedHashMap<>();
         for (int slot = 0; slot < inventory.accessibleSlots(villager.getVillagerData().getLevel()); slot++) {
             ItemStack stack = inventory.getStackInSlot(slot);
-            if (!stack.isEmpty()) {
-                result.merge(BuiltInRegistries.ITEM.getKey(stack.getItem()), stack.getCount(), Integer::sum);
+            int sellable = reserve.sellableInSlot(slot);
+            if (!stack.isEmpty() && sellable > 0) {
+                result.merge(BuiltInRegistries.ITEM.getKey(stack.getItem()), sellable, Integer::sum);
             }
         }
         return result;
     }
 
-    private static ItemStack saleTemplate(Villager villager, McVillagerWorkInventory inventory, ResourceLocation itemId) {
+    private static ItemStack saleTemplate(Villager villager, McVillagerWorkInventory inventory, McVillagerWorkReserve reserve,
+                                          ResourceLocation itemId, McTradePrice price) {
+        if (price == null) return ItemStack.EMPTY;
         for (int slot = 0; slot < inventory.accessibleSlots(villager.getVillagerData().getLevel()); slot++) {
             ItemStack stack = inventory.getStackInSlot(slot);
-            if (!stack.isEmpty() && BuiltInRegistries.ITEM.getKey(stack.getItem()).equals(itemId)) {
+            if (!stack.isEmpty() && reserve.sellableInSlot(slot) >= price.bundleSize()
+                    && BuiltInRegistries.ITEM.getKey(stack.getItem()).equals(itemId)) {
                 return stack.copy();
             }
         }
         return ItemStack.EMPTY;
     }
 
-    private static int matchingStock(Villager villager, McVillagerWorkInventory inventory, ItemStack template) {
+    private static int matchingStock(Villager villager, McVillagerWorkInventory inventory, McVillagerWorkReserve reserve,
+                                     ItemStack template) {
         if (template.isEmpty()) {
             return 0;
         }
@@ -93,14 +98,10 @@ public final class McVillagerInventorySales {
         for (int slot = 0; slot < inventory.accessibleSlots(villager.getVillagerData().getLevel()); slot++) {
             ItemStack stack = inventory.getStackInSlot(slot);
             if (ItemStack.isSameItemSameTags(stack, template)) {
-                total += stack.getCount();
+                total += reserve.sellableInSlot(slot);
             }
         }
         return total;
     }
 
-    private static Map<ResourceLocation, Integer> necessaryItems(Villager villager, Map<ResourceLocation, Integer> stock) {
-        // This deliberately starts empty. Farmer-specific, state-dependent reserves are added with field work.
-        return Map.of();
-    }
 }

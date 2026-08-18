@@ -14,11 +14,16 @@ import net.minecraftforge.items.SlotItemHandler;
 public final class McVillagerWorkInventoryMenu extends AbstractContainerMenu {
     private final boolean editable;
     private final int villagerLevel;
+    private final int[] reservedBySlot;
+    private final int[] bundleSizeBySlot;
 
-    public McVillagerWorkInventoryMenu(int id, Inventory playerInventory, IItemHandler villagerInventory, boolean editable, int villagerLevel) {
+    public McVillagerWorkInventoryMenu(int id, Inventory playerInventory, IItemHandler villagerInventory, boolean editable, int villagerLevel,
+                                       int[] reservedBySlot, int[] bundleSizeBySlot) {
         super(MoreVillagersMod.VILLAGER_WORK_INVENTORY_MENU.get(), id);
         this.editable = editable;
         this.villagerLevel = villagerLevel;
+        this.reservedBySlot = reservedBySlot.clone();
+        this.bundleSizeBySlot = bundleSizeBySlot.clone();
         for (int row = 0; row < 5; row++) for (int column = 0; column < 9; column++) {
             int slot = row * 9 + column;
             addSlot(new SlotItemHandler(villagerInventory, slot, 8 + column * 18, 18 + row * 18) {
@@ -31,10 +36,20 @@ public final class McVillagerWorkInventoryMenu extends AbstractContainerMenu {
     }
 
     public static McVillagerWorkInventoryMenu fromNetwork(int id, Inventory playerInventory, FriendlyByteBuf buffer) {
-        return new McVillagerWorkInventoryMenu(id, playerInventory, new net.minecraftforge.items.ItemStackHandler(McVillagerWorkInventory.MAX_SLOTS), buffer.readBoolean(), buffer.readVarInt());
+        boolean editable = buffer.readBoolean();
+        int level = buffer.readVarInt();
+        int[] reserved = new int[McVillagerWorkInventory.MAX_SLOTS];
+        int[] bundles = new int[McVillagerWorkInventory.MAX_SLOTS];
+        for (int slot = 0; slot < McVillagerWorkInventory.MAX_SLOTS; slot++) {
+            reserved[slot] = buffer.readVarInt();
+            bundles[slot] = buffer.readVarInt();
+        }
+        return new McVillagerWorkInventoryMenu(id, playerInventory, new net.minecraftforge.items.ItemStackHandler(McVillagerWorkInventory.MAX_SLOTS), editable, level, reserved, bundles);
     }
 
     public boolean isVillagerSlotAccessible(int slot) { return McVillagerWorkInventoryAccess.isSlotAccessible(villagerLevel, slot); }
+    public int reservedInSlot(int slot) { return slot >= 0 && slot < reservedBySlot.length ? reservedBySlot[slot] : 0; }
+    public int bundleSizeInSlot(int slot) { return slot >= 0 && slot < bundleSizeBySlot.length ? bundleSizeBySlot[slot] : 0; }
 
     @Override public boolean stillValid(Player player) { return true; }
     @Override public ItemStack quickMoveStack(Player player, int index) {
