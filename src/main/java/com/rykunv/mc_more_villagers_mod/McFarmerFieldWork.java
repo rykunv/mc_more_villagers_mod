@@ -18,12 +18,18 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 
 import java.util.EnumMap;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 
 /** Small server-side worker that tends only the farmer's explicitly assigned field. */
 public final class McFarmerFieldWork {
     private static final double ACTION_DISTANCE_SQUARED = 6.25D;
+    private static final long WALK_TIMEOUT_TICKS = 200L;
+    private static final Map<java.util.UUID, Set<Long>> UNREACHABLE_THIS_WORK_PERIOD = new HashMap<>();
     private McFarmerFieldWork() {}
 
     public static ItemStack activeItem(Villager villager, McVillagerWorkInventory inventory) {
@@ -40,6 +46,7 @@ public final class McFarmerFieldWork {
     public static void tick(Villager villager, McVillagerWorkInventory inventory) {
         if (!(villager.level() instanceof ServerLevel level) || !canWork(villager, level)) {
             inventory.clearFarmerWorkState();
+            UNREACHABLE_THIS_WORK_PERIOD.remove(villager.getUUID());
             return;
         }
         Optional<McFarmerField> field = inventory.farmerField();
@@ -52,10 +59,16 @@ public final class McFarmerFieldWork {
         if (pending != null) {
             if (!isStillValid(level, pending, inventory, villager.getVillagerData().getLevel())) { inventory.clearFarmerWorkState(); return; }
             if (villager.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(pending.position())) > ACTION_DISTANCE_SQUARED) {
+                if (state.isWalking() && level.getGameTime() - state.walkStartedAtGameTime() >= WALK_TIMEOUT_TICKS) {
+                    markUnreachable(villager, pending.position());
+                    inventory.clearFarmerWorkState();
+                    villager.getNavigation().stop();
+                    return;
+                }
                 villager.getNavigation().moveTo(pending.position().getX() + 0.5D, pending.position().getY(), pending.position().getZ() + 0.5D, 0.55D);
                 return;
             }
-            if (state.completesAtGameTime() == 0L) {
+            if (state.isWalking()) {
                 inventory.setFarmerWorkState(stateFor(pending, level.getGameTime() + delayFor(inventory, villager.getVillagerData().getLevel(), pending.action())));
                 return;
             }
@@ -63,9 +76,13 @@ public final class McFarmerFieldWork {
             return;
         }
         if (villager.tickCount % 20 != 0) return;
-        Target target = findTarget(level, field.orElseThrow(), crop, inventory, villager.getVillagerData().getLevel()).orElse(null);
+        Set<Long> unreachable = UNREACHABLE_THIS_WORK_PERIOD.computeIfAbsent(villager.getUUID(), ignored -> new HashSet<>());
+        Target target = findTarget(level, field.orElseThrow(), crop, inventory, villager.getVillagerData().getLevel(), unreachable).orElse(null);
         if (target == null) return;
-        inventory.setFarmerWorkState(stateFor(target, 0L));
+        net.minecraft.world.level.pathfinder.Path path = villager.getNavigation().createPath(target.position(), 0);
+        if (path == null || !path.canReach()) { markUnreachable(villager, target.position()); return; }
+        inventory.setFarmerWorkState(stateFor(target, -level.getGameTime() - 1L));
+        villager.getNavigation().moveTo(path, 0.55D);
     }
 
     private static boolean canWork(Villager villager, ServerLevel level) {
@@ -80,7 +97,7 @@ public final class McFarmerFieldWork {
                 && brain.getMemory(MemoryModuleType.JOB_SITE).isPresent();
     }
 
-    private static Optional<Target> findTarget(ServerLevel level, McFarmerField field, Crop crop, McVillagerWorkInventory inventory, int villagerLevel) {
+    private static Optional<Target> findTarget(ServerLevel level, McFarmerField field, Crop crop, McVillagerWorkInventory inventory, int villagerLevel, Set<Long> unreachable) {
         McFarmerCrop retiring = inventory.retiringFarmerCrop().orElse(null);
         if (retiring != null) {
             Crop retiringCrop = new Crop(retiring.seed(), retiring.produce(), retiring.block());
@@ -93,7 +110,7 @@ public final class McFarmerFieldWork {
                 if (state.is(retiringCrop.block())) {
                     oldPlantsRemain = true;
                     Target candidate = harvestTarget(level, cropPos, retiringCrop, inventory, villagerLevel, false);
-                    if (candidate != null) return Optional.of(candidate);
+                    if (candidate != null && !unreachable.contains(candidate.position().asLong())) return Optional.of(candidate);
                 }
             }
             if (!oldPlantsRemain) inventory.clearRetiringFarmerCrop();
@@ -105,7 +122,7 @@ public final class McFarmerFieldWork {
                 if (!field.contains(ground)) continue;
                 if (action == McFarmerFieldAction.HARVEST) ground = ground.above();
                 Target candidate = targetAt(level, ground, crop, action, inventory, villagerLevel);
-                if (candidate != null) return Optional.of(candidate);
+                if (candidate != null && !unreachable.contains(candidate.position().asLong())) return Optional.of(candidate);
             }
         }
         return Optional.empty();
@@ -114,6 +131,10 @@ public final class McFarmerFieldWork {
     /** Crops do not block the motion heightmap, therefore this intentionally returns the soil below them. */
     private static BlockPos surface(ServerLevel level, int x, int z) {
         return new BlockPos(x, level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) - 1, z);
+    }
+
+    private static void markUnreachable(Villager villager, BlockPos pos) {
+        UNREACHABLE_THIS_WORK_PERIOD.computeIfAbsent(villager.getUUID(), ignored -> new HashSet<>()).add(pos.asLong());
     }
 
     private static boolean isStillValid(ServerLevel level, Target target, McVillagerWorkInventory inventory, int villagerLevel) {

@@ -9,6 +9,9 @@ import java.util.Optional;
 /** Persisted server-side snapshot of the farmer's current target. */
 public record McFarmerWorkState(McFarmerFieldAction action, BlockPos target, long completesAtGameTime,
                                 ResourceLocation cropId) {
+    /** Negative value encodes the game time when a route towards the target began. */
+    public boolean isWalking() { return completesAtGameTime < 0L; }
+    public long walkStartedAtGameTime() { return -completesAtGameTime - 1L; }
     public CompoundTag serializeNBT() {
         CompoundTag tag = new CompoundTag();
         tag.putString("Action", action.name());
