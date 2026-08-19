@@ -23,13 +23,26 @@ public final class McShepherdPastureWork {
     }
 
     public static void tick(Villager villager, McVillagerWorkInventory inventory) {
-        if (!(villager.level() instanceof ServerLevel level) || !canWork(villager, level)) {
+        if (!(villager.level() instanceof ServerLevel level)
+                || villager.getVillagerData().getProfession() != net.minecraft.world.entity.npc.VillagerProfession.SHEPHERD) {
             inventory.clearShepherdWorkState();
             return;
         }
-        McShepherdPasture pasture = inventory.shepherdPasture().orElse(null);
-        if (pasture == null || !pastureChunksLoaded(level, pasture)) {
+        String workBlocker = workBlocker(villager, level);
+        if (workBlocker != null) {
             inventory.clearShepherdWorkState();
+            tracePeriodically(villager, "пастух не работает: " + workBlocker);
+            return;
+        }
+        McShepherdPasture pasture = inventory.shepherdPasture().orElse(null);
+        if (pasture == null) {
+            inventory.clearShepherdWorkState();
+            tracePeriodically(villager, "пастух не работает: пастбище не назначено");
+            return;
+        }
+        if (!pastureChunksLoaded(level, pasture)) {
+            inventory.clearShepherdWorkState();
+            tracePeriodically(villager, "пастух не работает: часть пастбища не загружена");
             return;
         }
 
@@ -53,6 +66,8 @@ public final class McShepherdPastureWork {
     private static void chooseNewWork(ServerLevel level, Villager villager, McVillagerWorkInventory inventory, McShepherdPasture pasture) {
         List<Sheep> sheep = sheepInPasture(level, pasture);
         ItemStack shears = first(inventory, villager.getVillagerData().getLevel(), Items.SHEARS);
+        tracePeriodically(villager, "проверка пастбища: овец=" + sheep.size() + ", вместимость=" + capacity(level, pasture)
+                + ", ножницы=" + !shears.isEmpty() + ", пшеница=" + first(inventory, villager.getVillagerData().getLevel(), Items.WHEAT).getCount());
         Sheep shearTarget = sheep.stream().filter(McShepherdPastureWork::isShearable)
                 .min(Comparator.comparingDouble(villager::distanceToSqr)).orElse(null);
         if (shearTarget != null && !shears.isEmpty() && canFit(inventory, villager.getVillagerData().getLevel(), 3)) {
@@ -187,11 +202,22 @@ public final class McShepherdPastureWork {
         return sheep != null && sheep.isAlive() && !sheep.isBaby() && (pasture == null || pasture.containsAnimalFeet(sheep.blockPosition()));
     }
 
+    private static String workBlocker(Villager villager, ServerLevel level) {
+        if (!level.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING)) return "mobGriefing выключен";
+        if (villager.isSleeping()) return "житель спит";
+        if (villager.getTradingPlayer() != null) return "идёт торговля";
+        if (villager.getBrain().isActive(net.minecraft.world.entity.schedule.Activity.PANIC)) return "житель в панике";
+        if (!villager.getBrain().isActive(net.minecraft.world.entity.schedule.Activity.WORK)) return "сейчас не рабочее время";
+        return null;
+    }
+
     private static boolean canWork(Villager villager, ServerLevel level) {
         return villager.getVillagerData().getProfession() == net.minecraft.world.entity.npc.VillagerProfession.SHEPHERD
-                && level.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING) && !villager.isSleeping()
-                && villager.getTradingPlayer() == null && villager.getBrain().isActive(net.minecraft.world.entity.schedule.Activity.WORK)
-                && !villager.getBrain().isActive(net.minecraft.world.entity.schedule.Activity.PANIC);
+                && workBlocker(villager, level) == null;
+    }
+
+    private static void tracePeriodically(Villager villager, String message) {
+        if (villager.tickCount % 100 == 0) McFarmerDiagnostics.trace(villager, message);
     }
 
     private static List<Sheep> sheepInPasture(ServerLevel level, McShepherdPasture pasture) {
