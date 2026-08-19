@@ -14,6 +14,7 @@
 - [Идея живой экономики профессий](mc_villager_profession_economy_idea.md)
 - [План живого фермера](mc_farmer_life_plan.md)
 - [План живого пастуха](mc_shepherd_life_plan.md)
+- [План мастерства пастуха по уровню](mc_shepherd_level_progression_plan.md)
 - [План каталога ценности предметов](mc_item_value_catalog_plan.md)
 - [Каталог ценности предметов](mc_item_value_catalog.md)
 - [Таблица баланса для Numbers / Excel](mc_item_value_catalog.xlsx)
