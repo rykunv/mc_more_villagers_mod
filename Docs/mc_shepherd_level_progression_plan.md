@@ -15,16 +15,15 @@
 
 | Уровень | Ранг | Стрижка | Кормление одной овцы |
 |---:|---|---:|---:|
-| 1 | Новичок | 28 тиков (1,4 с) | 18 тиков (0,9 с) |
-| 2 | Подмастерье | 25 тиков | 16 тиков |
-| 3 | Ремесленник | 22 тика | 14 тиков |
-| 4 | Эксперт | 19 тиков | 12 тиков |
-| 5 | Мастер | 16 тиков (0,8 с) | 10 тиков (0,5 с) |
+| 1 | Новичок | 40 тиков (2 с) | 40 тиков (2 с) |
+| 2 | Подмастерье | 35 тиков | 35 тиков |
+| 3 | Ремесленник | 30 тиков (1,5 с) | 30 тиков (1,5 с) |
+| 4 | Эксперт | 25 тиков | 25 тиков |
+| 5 | Мастер | 20 тиков (1 с) | 20 тиков (1 с) |
 
-- Стрижка использует ту же прогрессию, что сбор урожая фермера:
-  `31 − 3 × clamp(уровень, 1, 5)`.
-- Кормление использует ту же прогрессию, что посадка фермера:
-  `20 − 2 × clamp(уровень, 1, 5)`.
+- Обе задержки используют формулу `45 − 5 × clamp(уровень, 1, 5)`.
+  Это сохраняет простой и предсказуемый шаг в четверть секунды на уровень,
+  но делает работу заметной: от двух секунд у новичка до одной у мастера.
 - Разведение состоит из двух отдельных кормлений: пастух подходит к первой
   овце, выдерживает задержку, кормит её одной пшеницей, затем аналогично
   кормит вторую. Это делает процесс видимым и не тратит две пшеницы мгновенно.
@@ -74,12 +73,12 @@
 - [ ] Написать падающий тест со значениями уровней 1, 3, 5 и вне диапазона:
 
 ```java
-assertEquals(28, McShepherdActionTiming.shearTicks(1));
-assertEquals(22, McShepherdActionTiming.shearTicks(3));
-assertEquals(16, McShepherdActionTiming.shearTicks(5));
-assertEquals(18, McShepherdActionTiming.feedTicks(1));
-assertEquals(14, McShepherdActionTiming.feedTicks(3));
-assertEquals(10, McShepherdActionTiming.feedTicks(6));
+assertEquals(40, McShepherdActionTiming.shearTicks(1));
+assertEquals(30, McShepherdActionTiming.shearTicks(3));
+assertEquals(20, McShepherdActionTiming.shearTicks(5));
+assertEquals(40, McShepherdActionTiming.feedTicks(1));
+assertEquals(30, McShepherdActionTiming.feedTicks(3));
+assertEquals(20, McShepherdActionTiming.feedTicks(6));
 ```
 
 - [ ] Запустить: `./gradlew test --tests com.rykunv.mc_more_villagers_mod.McShepherdActionTimingTest`.
