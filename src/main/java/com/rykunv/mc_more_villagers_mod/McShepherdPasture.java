@@ -22,6 +22,10 @@ public record McShepherdPasture(int minX, int maxX, int minY, int maxY, int minZ
         return pos.getX() >= minX && pos.getX() <= maxX && pos.getY() >= minY && pos.getY() <= maxY
                 && pos.getZ() >= minZ && pos.getZ() <= maxZ;
     }
+    /** Animals stand in the air block above the selected pasture surface. */
+    public boolean containsAnimalFeet(BlockPos feetPosition) {
+        return contains(feetPosition) || contains(feetPosition.below());
+    }
     public boolean intersects(McShepherdPasture other) {
         return minX <= other.maxX && maxX >= other.minX && minY <= other.maxY && maxY >= other.minY
                 && minZ <= other.maxZ && maxZ >= other.minZ;

@@ -16,6 +16,14 @@ class McShepherdPastureTest {
     }
 
     @Test
+    void includesAnimalStandingAboveAnAssignedPastureBlock() {
+        McShepherdPasture pasture = McShepherdPasture.between(new BlockPos(4, 64, 8), new BlockPos(6, 64, 10));
+
+        assertTrue(pasture.containsAnimalFeet(new BlockPos(5, 65, 9)));
+        assertFalse(pasture.containsAnimalFeet(new BlockPos(5, 66, 9)));
+    }
+
+    @Test
     void capacityUsesEverySuitableSurfaceAndHasHardLimit() {
         assertEquals(0, McShepherdPasture.capacityForEligibleBlocks(3));
         assertEquals(1, McShepherdPasture.capacityForEligibleBlocks(4));

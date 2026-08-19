@@ -88,7 +88,7 @@ public final class McShepherdPastureWork {
 
     private static void walkOrWait(ServerLevel level, Villager villager, McVillagerWorkInventory inventory,
                                    McShepherdWorkState state, Sheep target, McShepherdPasture pasture, boolean shearing) {
-        if (target == null || !pasture.contains(target.blockPosition()) || (shearing ? !isShearable(target) : !canBreed(target))) {
+        if (target == null || !pasture.containsAnimalFeet(target.blockPosition()) || (shearing ? !isShearable(target) : !canBreed(target))) {
             cancel(villager, inventory, "цель больше не подходит");
             return;
         }
@@ -113,7 +113,7 @@ public final class McShepherdPastureWork {
                                        McShepherdPasture pasture, McShepherdWorkState state, Sheep sheep) {
         if (level.getGameTime() < state.completesAtGameTime()) return;
         ItemStack shears = first(inventory, villager.getVillagerData().getLevel(), Items.SHEARS);
-        if (sheep == null || !pasture.contains(sheep.blockPosition()) || !isShearable(sheep) || shears.isEmpty()
+        if (sheep == null || !pasture.containsAnimalFeet(sheep.blockPosition()) || !isShearable(sheep) || shears.isEmpty()
                 || !canFit(inventory, villager.getVillagerData().getLevel(), 3)) {
             cancel(villager, inventory, "стрижка отменена перед завершением");
             return;
@@ -150,7 +150,7 @@ public final class McShepherdPastureWork {
                                          McShepherdPasture pasture, McShepherdWorkState state, Sheep first, Sheep second) {
         if (level.getGameTime() < state.completesAtGameTime()) return;
         ItemStack wheat = first(inventory, villager.getVillagerData().getLevel(), Items.WHEAT);
-        if (!isAdultInside(first, pasture) || !canBreed(second) || !pasture.contains(second.blockPosition()) || wheat.isEmpty()) {
+        if (!isAdultInside(first, pasture) || !canBreed(second) || !pasture.containsAnimalFeet(second.blockPosition()) || wheat.isEmpty()) {
             cancel(villager, inventory, "вторая овца для разведения больше не подходит");
             return;
         }
@@ -161,7 +161,7 @@ public final class McShepherdPastureWork {
     }
 
     private static boolean canFeedFirst(Sheep first, Sheep second, McShepherdPasture pasture) {
-        return canBreed(first) && canBreed(second) && pasture.contains(first.blockPosition()) && pasture.contains(second.blockPosition());
+        return canBreed(first) && canBreed(second) && pasture.containsAnimalFeet(first.blockPosition()) && pasture.containsAnimalFeet(second.blockPosition());
     }
 
     private static void cancel(Villager villager, McVillagerWorkInventory inventory, String reason) {
@@ -184,7 +184,7 @@ public final class McShepherdPastureWork {
     }
 
     private static boolean isAdultInside(Sheep sheep, McShepherdPasture pasture) {
-        return sheep != null && sheep.isAlive() && !sheep.isBaby() && (pasture == null || pasture.contains(sheep.blockPosition()));
+        return sheep != null && sheep.isAlive() && !sheep.isBaby() && (pasture == null || pasture.containsAnimalFeet(sheep.blockPosition()));
     }
 
     private static boolean canWork(Villager villager, ServerLevel level) {
@@ -195,7 +195,7 @@ public final class McShepherdPastureWork {
     }
 
     private static List<Sheep> sheepInPasture(ServerLevel level, McShepherdPasture pasture) {
-        return level.getEntitiesOfClass(Sheep.class, pasture.outlineBounds(), candidate -> candidate.isAlive() && pasture.contains(candidate.blockPosition()));
+        return level.getEntitiesOfClass(Sheep.class, pasture.outlineBounds(), candidate -> candidate.isAlive() && pasture.containsAnimalFeet(candidate.blockPosition()));
     }
 
     private static boolean pastureChunksLoaded(ServerLevel level, McShepherdPasture pasture) {
