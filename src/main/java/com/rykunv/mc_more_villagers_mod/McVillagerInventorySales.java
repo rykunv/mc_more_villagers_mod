@@ -32,8 +32,9 @@ public final class McVillagerInventorySales {
             List<McVillagerPurchaseOrder> orders = McFarmerPurchaseDemandResolver.orders(villager, inventory, prices);
             for (McVillagerPurchaseOrder order : orders) {
                 if (offers.size() >= MAX_OFFERS) break;
-                McTradePrice price = prices.get(order.itemId());
-                if (price == null) continue;
+                McTradePrice configuredPrice = prices.get(order.itemId());
+                if (configuredPrice == null) continue;
+                McTradePrice price = McFarmerPurchasePrice.forOrder(order, configuredPrice);
                 offers.add(new McVillagerCareerPurchaseOffer(villager, inventory, order, price,
                         () -> McFarmerPurchaseDemandResolver.orders(villager, inventory, McTradePriceEditor.prices()).stream()
                                 .anyMatch(current -> current.itemId().equals(order.itemId()) && current.hoe() == order.hoe())));
