@@ -68,9 +68,10 @@ public final class McVillagerCareerPurchaseOffer extends MerchantOffer {
         return true;
     }
 
+    /** Must match vanilla MerchantOffer input matching exactly, otherwise the client and server desynchronise. */
     private boolean acceptsExactInput(ItemStack stack) {
         Item item = BuiltInRegistries.ITEM.get(order.itemId());
-        return stack.is(item) && stack.getCount() >= price.bundleSize() && !stack.hasTag() && stack.getDamageValue() == 0;
+        return stack.is(item) && stack.getCount() >= price.bundleSize();
     }
     private boolean canInsert() {
         if (order.hoe()) return inventory.canStoreFarmerTool();
