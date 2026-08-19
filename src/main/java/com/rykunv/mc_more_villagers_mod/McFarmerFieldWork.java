@@ -234,6 +234,9 @@ public final class McFarmerFieldWork {
         if (target.action() == McFarmerFieldAction.HARVEST) {
             BlockState state = level.getBlockState(target.position());
             if (!(state.getBlock() instanceof CropBlock cropBlock) || !cropBlock.isMaxAge(state)) return false;
+            if (!McFarmerHarvestValidation.isExpectedMatureCrop(
+                    BuiltInRegistries.BLOCK.getKey(target.crop().block()),
+                    BuiltInRegistries.BLOCK.getKey(state.getBlock()), true)) return false;
             return canFitAll(inventory, villagerLevel, Block.getDrops(state, level, target.position(), null));
         }
         return targetAt(level, target.action() == McFarmerFieldAction.PLANT ? target.position().below() : target.position(), target.crop(), target.action(), inventory, villagerLevel) != null;
@@ -323,7 +326,7 @@ public final class McFarmerFieldWork {
         for (int slot = 0; slot < inventory.accessibleSlots(villagerLevel); slot++) {
             ItemStack stack = inventory.getStackInSlot(slot);
             if (!McFarmerToolProgression.isUsableHoe(villagerLevel, stack)) continue;
-            int tier = McFarmerToolProgression.hoeTier(BuiltInRegistries.ITEM.getKey(stack.getItem()));
+            int tier = McFarmerToolProgression.selectionPriority(BuiltInRegistries.ITEM.getKey(stack.getItem()));
             if (tier <= bestTier) continue;
             best = stack;
             bestTier = tier;

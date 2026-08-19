@@ -34,4 +34,10 @@ class McFarmerToolProgressionTest {
     void rejectsUnknownHoeIds() {
         assertFalse(McFarmerToolProgression.isHoeAllowed(5, item("modded_hoe")));
     }
+
+    @Test
+    void prefersGoldenHoeToStoneHoeBecauseItTillsFaster() {
+        assertTrue(McFarmerToolProgression.selectionPriority(item("golden_hoe"))
+                > McFarmerToolProgression.selectionPriority(item("stone_hoe")));
+    }
 }

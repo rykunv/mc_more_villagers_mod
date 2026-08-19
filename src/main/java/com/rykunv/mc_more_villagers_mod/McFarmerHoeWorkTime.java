@@ -6,8 +6,6 @@ import java.util.Map;
 
 /** Visible preparation duration before a farmer tills one block. */
 public final class McFarmerHoeWorkTime {
-    public static final int PLANT_TICKS = 12;
-    public static final int HARVEST_TICKS = 16;
     private static final Map<ResourceLocation, Integer> TIERS = Map.of(
             ResourceLocation.withDefaultNamespace("stone_hoe"), 1,
             ResourceLocation.withDefaultNamespace("iron_hoe"), 2,

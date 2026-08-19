@@ -23,6 +23,17 @@ public final class McFarmerToolProgression {
                 && isHoeAllowed(villagerLevel, BuiltInRegistries.ITEM.getKey(stack.getItem()));
     }
 
+    /** Prefers the tool with the shortest visible tilling delay; equal values keep slot order. */
+    public static int selectionPriority(ResourceLocation hoeId) {
+        if (hoeId.equals(ResourceLocation.withDefaultNamespace("wooden_hoe"))) return 1;
+        if (hoeId.equals(ResourceLocation.withDefaultNamespace("stone_hoe"))) return 2;
+        if (hoeId.equals(ResourceLocation.withDefaultNamespace("iron_hoe"))) return 3;
+        if (hoeId.equals(ResourceLocation.withDefaultNamespace("golden_hoe"))
+                || hoeId.equals(ResourceLocation.withDefaultNamespace("diamond_hoe"))) return 4;
+        if (hoeId.equals(ResourceLocation.withDefaultNamespace("netherite_hoe"))) return 5;
+        return 0;
+    }
+
     public static int hoeTier(ResourceLocation hoeId) {
         if (hoeId.equals(ResourceLocation.withDefaultNamespace("wooden_hoe"))) return 1;
         if (hoeId.equals(ResourceLocation.withDefaultNamespace("stone_hoe"))
