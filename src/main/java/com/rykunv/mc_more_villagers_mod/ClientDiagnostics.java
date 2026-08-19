@@ -34,6 +34,11 @@ public final class ClientDiagnostics {
         writeToFile(feedback.detailedMessage());
     }
 
+    /** Detailed work trace deliberately stays in the file, rather than flooding the chat. */
+    public static void trace(String message) {
+        if (MoreVillagersConfig.DETAILED_DIAGNOSTICS.get()) writeToFile(message);
+    }
+
     private static void writeToFile(String message) {
         try {
             Files.createDirectories(LOG_FILE.getParent());

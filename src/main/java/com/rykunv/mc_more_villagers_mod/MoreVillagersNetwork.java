@@ -16,7 +16,7 @@ import net.minecraft.network.chat.Component;
 import java.util.function.Supplier;
 
 public final class MoreVillagersNetwork {
-    private static final String PROTOCOL_VERSION = "6";
+    private static final String PROTOCOL_VERSION = "7";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             ResourceLocation.fromNamespaceAndPath(MoreVillagersMod.MOD_ID, "main"),
             () -> PROTOCOL_VERSION,
@@ -63,6 +63,9 @@ public final class MoreVillagersNetwork {
         CHANNEL.messageBuilder(ResolveFarmerCropProposalPacket.class, nextPacketId++, NetworkDirection.PLAY_TO_SERVER)
                 .encoder(ResolveFarmerCropProposalPacket::encode).decoder(ResolveFarmerCropProposalPacket::decode)
                 .consumerMainThread(ResolveFarmerCropProposalPacket::handle).add();
+        CHANNEL.messageBuilder(FarmerDiagnosticsPacket.class, nextPacketId++, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(FarmerDiagnosticsPacket::encode).decoder(FarmerDiagnosticsPacket::decode)
+                .consumerMainThread(FarmerDiagnosticsPacket::handle).add();
     }
 
     public record CancelVillagerBedSelectionPacket() {
@@ -199,6 +202,20 @@ public final class MoreVillagersNetwork {
 
     public static void sendFarmerFieldOutline(net.minecraft.server.level.ServerPlayer player, java.util.Optional<McFarmerField> field) {
         CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new FarmerFieldOutlinePacket(field));
+    }
+
+    public static void sendFarmerDiagnostics(net.minecraft.world.entity.npc.Villager villager, String message) {
+        CHANNEL.send(PacketDistributor.TRACKING_ENTITY.with(() -> villager), new FarmerDiagnosticsPacket(message));
+    }
+
+    public record FarmerDiagnosticsPacket(String message) {
+        public static void encode(FarmerDiagnosticsPacket packet, FriendlyByteBuf buffer) { buffer.writeUtf(packet.message); }
+        public static FarmerDiagnosticsPacket decode(FriendlyByteBuf buffer) { return new FarmerDiagnosticsPacket(buffer.readUtf()); }
+        public static void handle(FarmerDiagnosticsPacket packet, Supplier<NetworkEvent.Context> contextSupplier) {
+            NetworkEvent.Context context = contextSupplier.get();
+            context.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientDiagnostics.trace(packet.message)));
+            context.setPacketHandled(true);
+        }
     }
 
     public record FarmerFieldOutlinePacket(java.util.Optional<McFarmerField> field) {

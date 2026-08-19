@@ -19,6 +19,11 @@ public final class McFarmerFieldBehavior extends Behavior<Villager> {
     }
 
     @Override
+    protected void start(ServerLevel level, Villager villager, long gameTime) {
+        McFarmerDiagnostics.trace(villager, "начало модовой задачи поля, время=" + gameTime);
+    }
+
+    @Override
     protected boolean canStillUse(ServerLevel level, Villager villager, long gameTime) {
         return checkExtraStartConditions(level, villager);
     }
@@ -32,6 +37,9 @@ public final class McFarmerFieldBehavior extends Behavior<Villager> {
     @Override
     protected void stop(ServerLevel level, Villager villager, long gameTime) {
         villager.getCapability(McVillagerWorkInventoryCapability.CAPABILITY)
-                .ifPresent(inventory -> McFarmerFieldWork.stopBehavior(villager, inventory));
+                .ifPresent(inventory -> {
+                    McFarmerDiagnostics.trace(villager, "остановка модовой задачи поля, время=" + gameTime);
+                    McFarmerFieldWork.stopBehavior(villager, inventory);
+                });
     }
 }

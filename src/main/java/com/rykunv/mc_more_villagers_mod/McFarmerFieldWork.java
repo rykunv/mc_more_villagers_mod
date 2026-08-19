@@ -63,12 +63,14 @@ public final class McFarmerFieldWork {
         if (state != null && pending == null) { inventory.clearFarmerWorkState(); clearWorkWalkTarget(villager); return; }
         if (pending != null) {
             if (!isStillValid(level, pending, inventory, villager.getVillagerData().getLevel())) {
+                McFarmerDiagnostics.trace(villager, "отмена " + pending.action() + " у " + McFarmerDiagnostics.pos(pending.position()) + ": цель больше не подходит");
                 inventory.clearFarmerWorkState();
                 clearWorkWalkTarget(villager);
                 return;
             }
             if (villager.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(pending.position())) > ACTION_DISTANCE_SQUARED) {
                 if (state.isWalking() && level.getGameTime() - state.walkStartedAtGameTime() >= WALK_TIMEOUT_TICKS) {
+                    McFarmerDiagnostics.trace(villager, "таймаут пути к " + McFarmerDiagnostics.pos(pending.position()));
                     markUnreachable(villager, pending.position());
                     inventory.clearFarmerWorkState();
                     clearWorkWalkTarget(villager);
@@ -78,10 +80,12 @@ public final class McFarmerFieldWork {
                 return;
             }
             if (state.isWalking()) {
+                McFarmerDiagnostics.trace(villager, "прибыл к " + pending.action() + " у " + McFarmerDiagnostics.pos(pending.position()) + "; начинаю действие");
                 inventory.setFarmerWorkState(stateFor(pending, level.getGameTime() + delayFor(inventory, villager.getVillagerData().getLevel(), pending.action())));
                 return;
             }
             if (level.getGameTime() >= state.completesAtGameTime()) {
+                McFarmerDiagnostics.trace(villager, "выполняю " + pending.action() + " у " + McFarmerDiagnostics.pos(pending.position()));
                 perform(level, villager, inventory, pending);
                 inventory.clearFarmerWorkState();
                 clearWorkWalkTarget(villager);
@@ -91,9 +95,18 @@ public final class McFarmerFieldWork {
         if (villager.tickCount % 20 != 0) return;
         Set<Long> unreachable = UNREACHABLE_THIS_WORK_PERIOD.computeIfAbsent(villager.getUUID(), ignored -> new HashSet<>());
         Target target = findTarget(level, field.orElseThrow(), crop, inventory, villager.getVillagerData().getLevel(), unreachable).orElse(null);
-        if (target == null) return;
+        if (target == null) {
+            McFarmerDiagnostics.trace(villager, "задач на поле нет; маршрут оставлен ванильному AI");
+            return;
+        }
         Optional<BlockPos> walkTarget = findReachableWorkWalkTarget(villager, level, target);
-        if (walkTarget.isEmpty()) { markUnreachable(villager, target.position()); return; }
+        if (walkTarget.isEmpty()) {
+            McFarmerDiagnostics.trace(villager, "нет пути для " + target.action() + " у " + McFarmerDiagnostics.pos(target.position()));
+            markUnreachable(villager, target.position());
+            return;
+        }
+        McFarmerDiagnostics.trace(villager, "выбрана задача " + target.action() + " у " + McFarmerDiagnostics.pos(target.position())
+                + "; точка пути " + McFarmerDiagnostics.pos(walkTarget.orElseThrow()));
         inventory.setFarmerWorkState(stateFor(target, -level.getGameTime() - 1L));
         setWorkWalkTarget(villager, walkTarget.orElseThrow());
     }
@@ -191,16 +204,22 @@ public final class McFarmerFieldWork {
     }
 
     private static void ensureWorkWalkTarget(Villager villager, Target target) {
-        if (villager.getBrain().getMemory(MemoryModuleType.WALK_TARGET).isPresent()) return;
         findReachableWorkWalkTarget(villager, (ServerLevel) villager.level(), target)
                 .ifPresent(position -> setWorkWalkTarget(villager, position));
     }
 
     private static void setWorkWalkTarget(Villager villager, BlockPos position) {
+        Optional<BlockPos> current = villager.getBrain().getMemory(MemoryModuleType.WALK_TARGET)
+                .map(WalkTarget::getTarget).map(tracker -> tracker.currentBlockPosition());
+        if (!McFarmerWalkTargetPolicy.shouldWrite(position, current)) return;
+        current.ifPresent(old -> McFarmerDiagnostics.trace(villager, "ванильная цель " + McFarmerDiagnostics.pos(old)
+                + " заменена целью поля " + McFarmerDiagnostics.pos(position)));
+        if (current.isEmpty()) McFarmerDiagnostics.trace(villager, "установлена цель поля " + McFarmerDiagnostics.pos(position));
         villager.getBrain().setMemory(MemoryModuleType.WALK_TARGET, new WalkTarget(position, 0.55F, 1));
     }
 
     private static void clearWorkWalkTarget(Villager villager) {
+        McFarmerDiagnostics.trace(villager, "очищена цель маршрута модовой работы");
         villager.getBrain().eraseMemory(MemoryModuleType.WALK_TARGET);
     }
 
