@@ -13,4 +13,10 @@ class McVillagerWorkReservePoliciesTest {
                 McVillagerWorkReservePolicies.forProfession(ResourceLocation.withDefaultNamespace("farmer")).orElseThrow());
         assertTrue(McVillagerWorkReservePolicies.forProfession(ResourceLocation.withDefaultNamespace("mason")).isEmpty());
     }
+
+    @Test
+    void registersFishermanPolicyByProfessionId() {
+        assertInstanceOf(McFisherWorkReservePolicy.class,
+                McVillagerWorkReservePolicies.forProfession(ResourceLocation.withDefaultNamespace("fisherman")).orElseThrow());
+    }
 }

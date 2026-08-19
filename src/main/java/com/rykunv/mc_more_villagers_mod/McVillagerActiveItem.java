@@ -11,7 +11,8 @@ public final class McVillagerActiveItem {
 
     public static void refresh(Villager villager, McVillagerWorkInventory inventory) {
         ItemStack active = villager.getVillagerData().getProfession() == net.minecraft.world.entity.npc.VillagerProfession.SHEPHERD
-                ? McShepherdPastureWork.activeItem(villager, inventory) : McFarmerFieldWork.activeItem(villager, inventory);
+                ? McShepherdPastureWork.activeItem(villager, inventory) : villager.getVillagerData().getProfession() == net.minecraft.world.entity.npc.VillagerProfession.FISHERMAN
+                ? McFisherFishingWork.activeItem(villager, inventory) : McFarmerFieldWork.activeItem(villager, inventory);
         villager.setItemSlot(EquipmentSlot.MAINHAND, active);
         villager.setDropChance(EquipmentSlot.MAINHAND, 0.0F);
     }

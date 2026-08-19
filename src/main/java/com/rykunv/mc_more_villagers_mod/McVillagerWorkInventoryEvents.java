@@ -49,6 +49,7 @@ public final class McVillagerWorkInventoryEvents {
                     McVillagerInventorySales.prepareForTrading(villager);
                 }
                 McShepherdPastureWork.tick(villager, inventory);
+                McFisherFishingWork.tick(villager, inventory);
                 McVillagerActiveItem.refresh(villager, inventory);
             });
         }

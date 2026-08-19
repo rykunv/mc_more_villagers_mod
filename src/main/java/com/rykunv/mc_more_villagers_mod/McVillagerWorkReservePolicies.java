@@ -9,7 +9,8 @@ import java.util.Optional;
 public final class McVillagerWorkReservePolicies {
     private static final Map<ResourceLocation, McVillagerWorkReservePolicy> POLICIES = Map.of(
             ResourceLocation.withDefaultNamespace("farmer"), new McFarmerWorkReservePolicy(),
-            ResourceLocation.withDefaultNamespace("shepherd"), new McShepherdWorkReservePolicy());
+            ResourceLocation.withDefaultNamespace("shepherd"), new McShepherdWorkReservePolicy(),
+            ResourceLocation.withDefaultNamespace("fisherman"), new McFisherWorkReservePolicy());
 
     private McVillagerWorkReservePolicies() {}
 
