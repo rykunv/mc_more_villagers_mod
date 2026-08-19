@@ -321,10 +321,8 @@ public final class McFarmerFieldWork {
 
     private static boolean hasHoe(McVillagerWorkInventory inventory, int villagerLevel) { return !firstHoe(inventory, villagerLevel).isEmpty(); }
     private static ItemStack firstHoe(McVillagerWorkInventory inventory, int villagerLevel) {
-        ItemStack best = inventory.farmerTool();
-        int bestTier = McFarmerToolProgression.isUsableHoe(villagerLevel, best)
-                ? McFarmerToolProgression.selectionPriority(BuiltInRegistries.ITEM.getKey(best.getItem())) : 0;
-        if (bestTier == 0) best = ItemStack.EMPTY;
+        ItemStack best = ItemStack.EMPTY;
+        int bestTier = 0;
         for (int slot = 0; slot < inventory.accessibleSlots(villagerLevel); slot++) {
             ItemStack stack = inventory.getStackInSlot(slot);
             if (!McFarmerToolProgression.isUsableHoe(villagerLevel, stack)) continue;

@@ -72,13 +72,17 @@ public final class McVillagerWorkInventory extends ItemStackHandler {
     public Optional<McFarmerWorkState> farmerWorkState() { return Optional.ofNullable(farmerWorkState); }
     public void setFarmerWorkState(McFarmerWorkState state) { farmerWorkState = state; }
     public void clearFarmerWorkState() { farmerWorkState = null; }
-    /** Reserved storage for the farmer's working hoe; it never competes with crop stock. */
-    public ItemStack farmerTool() { return farmerTool; }
-    public boolean canStoreFarmerTool() { return McFarmerToolSlotPolicy.canStore(farmerTool.isEmpty()); }
-    public void storeFarmerTool(ItemStack tool) {
-        if (!farmerTool.isEmpty()) throw new IllegalStateException("Farmer tool slot is occupied");
-        farmerTool = tool.copyWithCount(1);
-        revision++;
+    /** Moves a tool saved by versions with the temporary dedicated tool slot into the visible grid. */
+    public void migrateFarmerToolToInventory(int villagerLevel) {
+        if (farmerTool.isEmpty()) return;
+        ItemStack remaining = farmerTool;
+        for (int slot = 0; slot < accessibleSlots(villagerLevel) && !remaining.isEmpty(); slot++) {
+            remaining = insertItem(slot, remaining, false);
+        }
+        if (remaining.isEmpty()) {
+            farmerTool = ItemStack.EMPTY;
+            revision++;
+        }
     }
 
     public long revision() {

@@ -43,6 +43,7 @@ public final class McVillagerWorkInventoryEvents {
                 && !villager.isBaby()) {
             McFarmerBrainIntegration.ensureInstalled(villager);
             villager.getCapability(McVillagerWorkInventoryCapability.CAPABILITY).ifPresent(inventory -> {
+                inventory.migrateFarmerToolToInventory(villager.getVillagerData().getLevel());
                 if (villager.tickCount % 20 == 0) {
                     inventory.compactForLevel(villager.getVillagerData().getLevel());
                     McVillagerInventorySales.prepareForTrading(villager);

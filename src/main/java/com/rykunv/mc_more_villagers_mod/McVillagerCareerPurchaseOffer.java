@@ -49,10 +49,6 @@ public final class McVillagerCareerPurchaseOffer extends MerchantOffer {
             return false;
         }
         if (!super.take(first, second)) return false;
-        if (order.hoe()) {
-            inventory.storeFarmerTool(new ItemStack(BuiltInRegistries.ITEM.get(order.itemId())));
-            return completePurchase();
-        }
         ItemStack remaining = new ItemStack(BuiltInRegistries.ITEM.get(order.itemId()), price.bundleSize());
         int slots = inventory.accessibleSlots(villager.getVillagerData().getLevel());
         for (int slot = 0; slot < slots && !remaining.isEmpty(); slot++) remaining = inventory.insertItem(slot, remaining, false);
@@ -74,7 +70,6 @@ public final class McVillagerCareerPurchaseOffer extends MerchantOffer {
         return stack.is(item) && stack.getCount() >= price.bundleSize();
     }
     private boolean canInsert() {
-        if (order.hoe()) return inventory.canStoreFarmerTool();
         ItemStack remaining = new ItemStack(BuiltInRegistries.ITEM.get(order.itemId()), price.bundleSize());
         int slots = inventory.accessibleSlots(villager.getVillagerData().getLevel());
         for (int slot = 0; slot < slots && !remaining.isEmpty(); slot++) remaining = inventory.insertItem(slot, remaining, true);
