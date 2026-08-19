@@ -21,7 +21,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  */
 @Mixin(WalkNodeEvaluator.class)
 public final class McWalkNodeEvaluatorMixin {
-    @Inject(method = "getCachedBlockType", at = @At("RETURN"), cancellable = true)
+    // Forge 47.4.20 loads Minecraft with SRG member names. This project does not
+    // generate a refmap, therefore the runtime name must be stated explicitly.
+    @Inject(method = "m_77567_", at = @At("RETURN"), cancellable = true, remap = false)
     private void mc_more_villagers_mod$makeAccessBlocksWalkableForVillagers(
             Mob mob, int x, int y, int z, CallbackInfoReturnable<BlockPathTypes> callback) {
         if (!(mob instanceof Villager)) return;
