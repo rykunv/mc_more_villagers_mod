@@ -20,7 +20,8 @@ public record BedAssignmentFeedback(String hotbarMessage, String detailedMessage
     }
 
     public static BedAssignmentFeedback alreadyAssigned(String target) {
-        String hotbarMessage = target.equals("Кровать") ? "Эта кровать уже назначена" : "Это рабочее место уже назначено";
+        String hotbarMessage = target.equals("Кровать") ? "Эта кровать уже назначена"
+                : target.equals("Культура") ? "Эта культура уже выбрана" : "Это рабочее место уже назначено";
         return new BedAssignmentFeedback(hotbarMessage, target + " уже назначено этому жителю. Выбор сохранён.", false);
     }
 
@@ -38,6 +39,25 @@ public record BedAssignmentFeedback(String hotbarMessage, String detailedMessage
 
     public static BedAssignmentFeedback notABed() {
         return new BedAssignmentFeedback("Это не кровать жителя", "Выберите целую кровать, которую Minecraft распознаёт как домашний POI.", true);
+    }
+
+    public static BedAssignmentFeedback fieldFirstCorner() {
+        return new BedAssignmentFeedback("Первый угол поля выбран", "Выберите второй угол поля.", false);
+    }
+
+    public static BedAssignmentFeedback fieldAssigned(McFarmerField field) {
+        return new BedAssignmentFeedback("Поле назначено", "Размер поля: " + field.width() + "×" + field.length() + ".", false);
+    }
+
+    public static BedAssignmentFeedback fieldTooLarge() {
+        return new BedAssignmentFeedback("Поле слишком большое", "Размер поля не может превышать 32×32 клетки.", true);
+    }
+
+    public static BedAssignmentFeedback fieldOnlyForFarmer() {
+        return new BedAssignmentFeedback("Поле доступно только фермеру", "Сначала назначьте жителю профессию фермера.", true);
+    }
+    public static BedAssignmentFeedback cropAssigned(McFarmerCrop crop) {
+        return new BedAssignmentFeedback("Культура выбрана", "Фермер будет выращивать: " + crop.name().toLowerCase(java.util.Locale.ROOT) + ".", false);
     }
 
     private static String coordinates(BlockPos pos) {

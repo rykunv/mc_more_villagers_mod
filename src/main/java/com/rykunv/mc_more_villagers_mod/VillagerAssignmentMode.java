@@ -2,7 +2,8 @@ package com.rykunv.mc_more_villagers_mod;
 
 public enum VillagerAssignmentMode {
     BED("Кровать"),
-    PROFESSION("Профессия");
+    PROFESSION("Профессия"),
+    FIELD("Поле");
 
     private final String displayName;
 
@@ -11,6 +12,17 @@ public enum VillagerAssignmentMode {
     }
 
     public VillagerAssignmentMode next() {
+        return switch (this) {
+            case BED -> PROFESSION;
+            case PROFESSION -> FIELD;
+            case FIELD -> BED;
+        };
+    }
+
+    public VillagerAssignmentMode nextFor(boolean farmer) {
+        if (farmer) {
+            return next();
+        }
         return this == BED ? PROFESSION : BED;
     }
 

@@ -33,6 +33,12 @@ public final class ClientSelectedVillagerOutlineRenderer {
         if (minecraft.level == null) {
             return;
         }
+        if (ClientVillagerAssignmentModeEvents.mode() == VillagerAssignmentMode.FIELD) {
+            ClientFarmerFieldPreview.currentPreview()
+                    .or(ClientFarmerFieldPreview::assignedField)
+                    .ifPresent(field -> renderFieldOutline(event, minecraft, field));
+            return;
+        }
         Optional<BlockPos> selectedBed = ClientSelectedVillagerHud.selectedBedForDirection();
         if (selectedBed.isEmpty()) {
             return;
@@ -86,5 +92,28 @@ public final class ClientSelectedVillagerOutlineRenderer {
         } finally {
             event.getPoseStack().popPose();
         }
+    }
+
+    private static void renderFieldOutline(RenderLevelStageEvent event, Minecraft minecraft, McFarmerField field) {
+        Vec3 camera = event.getCamera().getPosition();
+        MultiBufferSource.BufferSource buffers = minecraft.renderBuffers().bufferSource();
+        VertexConsumer lines = buffers.getBuffer(RenderType.lines());
+        for (int x = field.minX(); x <= field.maxX(); x++) {
+            for (int y = field.minY(); y <= field.maxY(); y++) {
+                for (int z = field.minZ(); z <= field.maxZ(); z++) {
+                    BlockPos ground = new BlockPos(x, y, z);
+                    if (!minecraft.level.hasChunkAt(ground)
+                            || !McFarmerFieldBlockEligibility.isEligible(minecraft.level.getBlockState(ground),
+                            minecraft.level.getBlockState(ground.above()).isAir(),
+                            minecraft.level.getBlockState(ground.above(2)).isAir())) {
+                        continue;
+                    }
+                    LevelRenderer.renderLineBox(event.getPoseStack(), lines,
+                            new AABB(ground).inflate(0.002D).move(-camera.x, -camera.y, -camera.z),
+                            1.0F, 0.84F, 0.0F, 1.0F);
+                }
+            }
+        }
+        buffers.endBatch(RenderType.lines());
     }
 }
