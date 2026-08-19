@@ -7,7 +7,6 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.ai.memory.WalkTarget;
 import net.minecraft.world.entity.npc.Villager;
-import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -241,8 +240,8 @@ public final class McFarmerFieldWork {
     }
 
     private static int delayFor(McVillagerWorkInventory inventory, int villagerLevel, McFarmerFieldAction action) {
-        if (action == McFarmerFieldAction.PLANT) return McFarmerHoeWorkTime.PLANT_TICKS;
-        if (action == McFarmerFieldAction.HARVEST) return McFarmerHoeWorkTime.HARVEST_TICKS;
+        if (action == McFarmerFieldAction.PLANT) return McFarmerActionTiming.plantTicks(villagerLevel);
+        if (action == McFarmerFieldAction.HARVEST) return McFarmerActionTiming.harvestTicks(villagerLevel);
         ItemStack hoe = firstHoe(inventory, villagerLevel);
         return hoe.isEmpty() ? McFarmerHoeWorkTime.delayTicks(net.minecraft.resources.ResourceLocation.withDefaultNamespace("wooden_hoe"))
                 : McFarmerHoeWorkTime.delayTicks(BuiltInRegistries.ITEM.getKey(hoe.getItem()));
@@ -295,7 +294,10 @@ public final class McFarmerFieldWork {
 
     private static void till(ServerLevel level, Villager villager, McVillagerWorkInventory inventory, BlockPos pos) {
         ItemStack hoe = firstHoe(inventory, villager.getVillagerData().getLevel());
-        if (hoe.isEmpty()) return;
+        if (hoe.isEmpty()) {
+            McFarmerDiagnostics.trace(villager, "вспашка отменена: допустимая мотыга больше недоступна");
+            return;
+        }
         BlockState current = level.getBlockState(pos);
         level.setBlockAndUpdate(pos, current.is(Blocks.COARSE_DIRT) ? Blocks.DIRT.defaultBlockState() : Blocks.FARMLAND.defaultBlockState());
         hoe.hurtAndBreak(1, villager, entity -> entity.broadcastBreakEvent(EquipmentSlot.MAINHAND));
@@ -316,8 +318,17 @@ public final class McFarmerFieldWork {
 
     private static boolean hasHoe(McVillagerWorkInventory inventory, int villagerLevel) { return !firstHoe(inventory, villagerLevel).isEmpty(); }
     private static ItemStack firstHoe(McVillagerWorkInventory inventory, int villagerLevel) {
-        for (int slot = 0; slot < inventory.accessibleSlots(villagerLevel); slot++) { ItemStack stack = inventory.getStackInSlot(slot); if (stack.getItem() instanceof HoeItem && stack.getDamageValue() < stack.getMaxDamage()) return stack; }
-        return ItemStack.EMPTY;
+        ItemStack best = ItemStack.EMPTY;
+        int bestTier = 0;
+        for (int slot = 0; slot < inventory.accessibleSlots(villagerLevel); slot++) {
+            ItemStack stack = inventory.getStackInSlot(slot);
+            if (!McFarmerToolProgression.isUsableHoe(villagerLevel, stack)) continue;
+            int tier = McFarmerToolProgression.hoeTier(BuiltInRegistries.ITEM.getKey(stack.getItem()));
+            if (tier <= bestTier) continue;
+            best = stack;
+            bestTier = tier;
+        }
+        return best;
     }
     private static int count(McVillagerWorkInventory inventory, Item item, int villagerLevel) { int total = 0; for (int slot = 0; slot < inventory.accessibleSlots(villagerLevel); slot++) { ItemStack stack = inventory.getStackInSlot(slot); if (stack.is(item)) total += stack.getCount(); } return total; }
     private static void takeOne(McVillagerWorkInventory inventory, Item item, int villagerLevel) { for (int slot = 0; slot < inventory.accessibleSlots(villagerLevel); slot++) if (inventory.getStackInSlot(slot).is(item)) { inventory.extractItem(slot, 1, false); return; } }
