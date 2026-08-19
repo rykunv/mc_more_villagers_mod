@@ -39,6 +39,7 @@ public final class ClientVillagerAssignmentModeEvents {
     public static void updateMode(VillagerAssignmentMode updatedMode) {
         mode = updatedMode;
         ClientFarmerFieldPreview.clear();
+        ClientShepherdPasturePreview.clear();
     }
 
     private static void sendContextAction() {
@@ -47,9 +48,11 @@ public final class ClientVillagerAssignmentModeEvents {
             MoreVillagersNetwork.CHANNEL.sendToServer(MoreVillagersNetwork.ContextVillagerActionPacket.entity(entityHit.getEntity().getId()));
         } else if (hit instanceof BlockHitResult blockHit && hit.getType() == HitResult.Type.BLOCK) {
             ClientFarmerFieldPreview.handleContextBlock(blockHit.getBlockPos());
+            ClientShepherdPasturePreview.handleContextBlock(blockHit.getBlockPos());
             MoreVillagersNetwork.CHANNEL.sendToServer(MoreVillagersNetwork.ContextVillagerActionPacket.block(blockHit.getBlockPos()));
         } else {
             ClientFarmerFieldPreview.clear();
+            ClientShepherdPasturePreview.clear();
             MoreVillagersNetwork.CHANNEL.sendToServer(MoreVillagersNetwork.ContextVillagerActionPacket.empty());
         }
     }

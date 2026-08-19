@@ -39,6 +39,12 @@ public final class ClientSelectedVillagerOutlineRenderer {
                     .ifPresent(field -> renderFieldOutline(event, minecraft, field));
             return;
         }
+        if (ClientVillagerAssignmentModeEvents.mode() == VillagerAssignmentMode.PASTURE) {
+            ClientShepherdPasturePreview.currentPreview().or(ClientShepherdPasturePreview::current)
+                    .filter(McShepherdPasture::fitsMaximumSize)
+                    .ifPresent(pasture -> renderPastureOutline(event, minecraft, pasture));
+            return;
+        }
         Optional<BlockPos> selectedBed = ClientSelectedVillagerHud.selectedBedForDirection();
         if (selectedBed.isEmpty()) {
             return;
@@ -113,6 +119,18 @@ public final class ClientSelectedVillagerOutlineRenderer {
                             1.0F, 0.84F, 0.0F, 1.0F);
                 }
             }
+        }
+        buffers.endBatch(RenderType.lines());
+    }
+
+    private static void renderPastureOutline(RenderLevelStageEvent event, Minecraft minecraft, McShepherdPasture pasture) {
+        Vec3 camera = event.getCamera().getPosition();
+        MultiBufferSource.BufferSource buffers = minecraft.renderBuffers().bufferSource();
+        VertexConsumer lines = buffers.getBuffer(RenderType.lines());
+        for (int x = pasture.minX(); x <= pasture.maxX(); x++) for (int y = pasture.minY(); y <= pasture.maxY(); y++) for (int z = pasture.minZ(); z <= pasture.maxZ(); z++) {
+            BlockPos position = new BlockPos(x, y, z);
+            if (!minecraft.level.hasChunkAt(position) || !McShepherdPastureBlockEligibility.isEligible(minecraft.level.getBlockState(position), minecraft.level.getBlockState(position.above()).isAir(), minecraft.level.getBlockState(position.above(2)).isAir())) continue;
+            LevelRenderer.renderLineBox(event.getPoseStack(), lines, new AABB(position).inflate(.002D).move(-camera.x, -camera.y, -camera.z), .35F, .95F, .35F, 1F);
         }
         buffers.endBatch(RenderType.lines());
     }

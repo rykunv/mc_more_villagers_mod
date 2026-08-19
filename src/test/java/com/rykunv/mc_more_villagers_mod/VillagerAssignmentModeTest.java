@@ -17,4 +17,11 @@ class VillagerAssignmentModeTest {
         assertEquals(VillagerAssignmentMode.PROFESSION, VillagerAssignmentMode.BED.nextFor(false));
         assertEquals(VillagerAssignmentMode.BED, VillagerAssignmentMode.PROFESSION.nextFor(false));
     }
+
+    @Test
+    void cyclesPastureOnlyForShepherds() {
+        assertEquals(VillagerAssignmentMode.PASTURE, VillagerAssignmentMode.PROFESSION.nextFor(false, true));
+        assertEquals(VillagerAssignmentMode.BED, VillagerAssignmentMode.PASTURE.nextFor(false, true));
+        assertEquals(VillagerAssignmentMode.BED, VillagerAssignmentMode.PROFESSION.nextFor(false, false));
+    }
 }

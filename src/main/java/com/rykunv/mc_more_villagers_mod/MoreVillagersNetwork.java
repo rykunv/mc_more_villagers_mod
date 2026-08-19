@@ -66,6 +66,9 @@ public final class MoreVillagersNetwork {
         CHANNEL.messageBuilder(FarmerDiagnosticsPacket.class, nextPacketId++, NetworkDirection.PLAY_TO_CLIENT)
                 .encoder(FarmerDiagnosticsPacket::encode).decoder(FarmerDiagnosticsPacket::decode)
                 .consumerMainThread(FarmerDiagnosticsPacket::handle).add();
+        CHANNEL.messageBuilder(ShepherdPastureOutlinePacket.class, nextPacketId++, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(ShepherdPastureOutlinePacket::encode).decoder(ShepherdPastureOutlinePacket::decode)
+                .consumerMainThread(ShepherdPastureOutlinePacket::handle).add();
     }
 
     public record CancelVillagerBedSelectionPacket() {
@@ -203,6 +206,9 @@ public final class MoreVillagersNetwork {
     public static void sendFarmerFieldOutline(net.minecraft.server.level.ServerPlayer player, java.util.Optional<McFarmerField> field) {
         CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new FarmerFieldOutlinePacket(field));
     }
+    public static void sendShepherdPastureOutline(net.minecraft.server.level.ServerPlayer player, java.util.Optional<McShepherdPasture> pasture) {
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new ShepherdPastureOutlinePacket(pasture));
+    }
 
     public static void sendFarmerDiagnostics(net.minecraft.world.entity.npc.Villager villager, String message) {
         CHANNEL.send(PacketDistributor.TRACKING_ENTITY.with(() -> villager), new FarmerDiagnosticsPacket(message));
@@ -236,6 +242,22 @@ public final class MoreVillagersNetwork {
             NetworkEvent.Context context = contextSupplier.get();
             context.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
                     () -> () -> ClientFarmerFieldPreview.updateAssignedField(packet.field)));
+            context.setPacketHandled(true);
+        }
+    }
+
+    public record ShepherdPastureOutlinePacket(java.util.Optional<McShepherdPasture> pasture) {
+        public static void encode(ShepherdPastureOutlinePacket packet, FriendlyByteBuf buffer) {
+            buffer.writeBoolean(packet.pasture.isPresent());
+            packet.pasture.ifPresent(value -> { buffer.writeInt(value.minX()); buffer.writeInt(value.maxX()); buffer.writeInt(value.minY()); buffer.writeInt(value.maxY()); buffer.writeInt(value.minZ()); buffer.writeInt(value.maxZ()); });
+        }
+        public static ShepherdPastureOutlinePacket decode(FriendlyByteBuf buffer) {
+            if (!buffer.readBoolean()) return new ShepherdPastureOutlinePacket(java.util.Optional.empty());
+            return new ShepherdPastureOutlinePacket(java.util.Optional.of(new McShepherdPasture(buffer.readInt(), buffer.readInt(), buffer.readInt(), buffer.readInt(), buffer.readInt(), buffer.readInt())));
+        }
+        public static void handle(ShepherdPastureOutlinePacket packet, Supplier<NetworkEvent.Context> contextSupplier) {
+            NetworkEvent.Context context = contextSupplier.get();
+            context.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientShepherdPasturePreview.update(packet.pasture)));
             context.setPacketHandled(true);
         }
     }

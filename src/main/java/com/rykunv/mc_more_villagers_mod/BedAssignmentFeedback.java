@@ -56,6 +56,10 @@ public record BedAssignmentFeedback(String hotbarMessage, String detailedMessage
     public static BedAssignmentFeedback fieldOnlyForFarmer() {
         return new BedAssignmentFeedback("Поле доступно только фермеру", "Сначала назначьте жителю профессию фермера.", true);
     }
+    public static BedAssignmentFeedback pastureFirstCorner() { return new BedAssignmentFeedback("Первый угол пастбища выбран", "Выберите второй угол пастбища.", false); }
+    public static BedAssignmentFeedback pastureAssigned(McShepherdPasture pasture) { return new BedAssignmentFeedback("Пастбище назначено", "Размер пастбища: " + pasture.width() + "×" + pasture.length() + ".", false); }
+    public static BedAssignmentFeedback pastureTooLarge() { return new BedAssignmentFeedback("Пастбище слишком большое", "Размер пастбища не может превышать 32×32 клетки.", true); }
+    public static BedAssignmentFeedback pastureOnlyForShepherd() { return new BedAssignmentFeedback("Пастбище доступно только пастуху", "Сначала назначьте жителю профессию пастуха.", true); }
     public static BedAssignmentFeedback cropAssigned(McFarmerCrop crop) {
         return new BedAssignmentFeedback("Культура выбрана", "Фермер будет выращивать: " + crop.name().toLowerCase(java.util.Locale.ROOT) + ".", false);
     }

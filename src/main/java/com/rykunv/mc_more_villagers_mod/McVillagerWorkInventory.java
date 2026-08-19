@@ -14,6 +14,8 @@ public final class McVillagerWorkInventory extends ItemStackHandler {
     private McFarmerCrop farmerCrop;
     private McFarmerCrop retiringFarmerCrop;
     private McFarmerWorkState farmerWorkState;
+    private McShepherdPasture shepherdPasture;
+    private McShepherdWorkState shepherdWorkState;
     private ItemStack farmerTool = ItemStack.EMPTY;
     private long revision;
 
@@ -72,6 +74,11 @@ public final class McVillagerWorkInventory extends ItemStackHandler {
     public Optional<McFarmerWorkState> farmerWorkState() { return Optional.ofNullable(farmerWorkState); }
     public void setFarmerWorkState(McFarmerWorkState state) { farmerWorkState = state; }
     public void clearFarmerWorkState() { farmerWorkState = null; }
+    public Optional<McShepherdPasture> shepherdPasture() { return Optional.ofNullable(shepherdPasture); }
+    public void setShepherdPasture(McShepherdPasture pasture) { shepherdPasture = pasture; revision++; }
+    public Optional<McShepherdWorkState> shepherdWorkState() { return Optional.ofNullable(shepherdWorkState); }
+    public void setShepherdWorkState(McShepherdWorkState state) { shepherdWorkState = state; }
+    public void clearShepherdWorkState() { shepherdWorkState = null; }
     /** Moves a tool saved by versions with the temporary dedicated tool slot into the visible grid. */
     public void migrateFarmerToolToInventory(int villagerLevel) {
         if (farmerTool.isEmpty()) return;
@@ -111,6 +118,13 @@ public final class McVillagerWorkInventory extends ItemStackHandler {
         if (farmerCrop != null) tag.putString("McFarmerCrop", farmerCrop.id().toString());
         if (retiringFarmerCrop != null) tag.putString("McRetiringFarmerCrop", retiringFarmerCrop.id().toString());
         if (farmerWorkState != null) tag.put("McFarmerWorkState", farmerWorkState.serializeNBT());
+        if (shepherdPasture != null) {
+            CompoundTag pasture = new CompoundTag();
+            pasture.putInt("MinX", shepherdPasture.minX()); pasture.putInt("MaxX", shepherdPasture.maxX());
+            pasture.putInt("MinY", shepherdPasture.minY()); pasture.putInt("MaxY", shepherdPasture.maxY());
+            pasture.putInt("MinZ", shepherdPasture.minZ()); pasture.putInt("MaxZ", shepherdPasture.maxZ());
+            tag.put("McShepherdPasture", pasture);
+        }
         if (!farmerTool.isEmpty()) tag.put("McFarmerTool", farmerTool.save(new CompoundTag()));
         return tag;
     }
@@ -125,6 +139,9 @@ public final class McVillagerWorkInventory extends ItemStackHandler {
         farmerCrop = readCrop(tag, "McFarmerCrop");
         retiringFarmerCrop = readCrop(tag, "McRetiringFarmerCrop");
         farmerWorkState = tag.contains("McFarmerWorkState") ? McFarmerWorkState.fromNbt(tag.getCompound("McFarmerWorkState")).orElse(null) : null;
+        shepherdPasture = tag.contains("McShepherdPasture") ? readShepherdPasture(tag.getCompound("McShepherdPasture")) : null;
+        // Work actions are transient. Rechecking the world after a load prevents duplicate effects.
+        shepherdWorkState = null;
         farmerTool = tag.contains("McFarmerTool") ? ItemStack.of(tag.getCompound("McFarmerTool")) : ItemStack.EMPTY;
     }
 
@@ -139,5 +156,8 @@ public final class McVillagerWorkInventory extends ItemStackHandler {
         int maxY = tag.contains("MaxY") ? tag.getInt("MaxY") : 255;
         return new McFarmerField(tag.getInt("MinX"), tag.getInt("MaxX"), minY, maxY,
                 tag.getInt("MinZ"), tag.getInt("MaxZ"));
+    }
+    private static McShepherdPasture readShepherdPasture(CompoundTag tag) {
+        return new McShepherdPasture(tag.getInt("MinX"), tag.getInt("MaxX"), tag.getInt("MinY"), tag.getInt("MaxY"), tag.getInt("MinZ"), tag.getInt("MaxZ"));
     }
 }
