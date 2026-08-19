@@ -89,12 +89,20 @@ public final class McFarmerFieldWork {
                 perform(level, villager, inventory, pending);
                 inventory.clearFarmerWorkState();
                 clearWorkWalkTarget(villager);
+                if (McFarmerWorkContinuationPolicy.shouldSelectNextImmediately(pending.action())) {
+                    startNextWork(villager, level, inventory, field.orElseThrow(), crop);
+                }
             }
             return;
         }
         if (villager.tickCount % 20 != 0) return;
+        startNextWork(villager, level, inventory, field.orElseThrow(), crop);
+    }
+
+    /** Selects the next task immediately after an action, or during the regular idle scan. */
+    private static void startNextWork(Villager villager, ServerLevel level, McVillagerWorkInventory inventory, McFarmerField field, Crop crop) {
         Set<Long> unreachable = UNREACHABLE_THIS_WORK_PERIOD.computeIfAbsent(villager.getUUID(), ignored -> new HashSet<>());
-        Target target = findTarget(level, field.orElseThrow(), crop, inventory, villager.getVillagerData().getLevel(), unreachable).orElse(null);
+        Target target = findTarget(level, field, crop, inventory, villager.getVillagerData().getLevel(), unreachable).orElse(null);
         if (target == null) {
             McFarmerDiagnostics.trace(villager, "задач на поле нет; маршрут оставлен ванильному AI");
             return;
