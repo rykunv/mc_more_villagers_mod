@@ -28,13 +28,22 @@ public final class McVillagerInventorySales {
         villager.getCapability(McVillagerWorkInventoryCapability.CAPABILITY).ifPresent(inventory -> {
             long gameTime = villager.level().getGameTime();
             McVillagerSaleState state = inventory.saleState();
+            Map<ResourceLocation, McTradePrice> prices = McTradePriceEditor.prices();
+            List<McVillagerPurchaseOrder> orders = McFarmerPurchaseDemandResolver.orders(villager, inventory, prices);
+            for (McVillagerPurchaseOrder order : orders) {
+                if (offers.size() >= MAX_OFFERS) break;
+                McTradePrice price = prices.get(order.itemId());
+                if (price == null) continue;
+                offers.add(new McVillagerCareerPurchaseOffer(villager, inventory, order, price,
+                        () -> McFarmerPurchaseDemandResolver.orders(villager, inventory, McTradePriceEditor.prices()).stream()
+                                .anyMatch(current -> current.itemId().equals(order.itemId()) && current.hoe() == order.hoe())));
+            }
             state.observeInventoryRevision(inventory.revision(), gameTime);
             McVillagerWorkReserve reserve = McVillagerWorkReserveCalculator.forVillager(villager, inventory);
             Map<ResourceLocation, Integer> stock = sellableStock(villager, inventory, reserve);
-            Map<ResourceLocation, McTradePrice> prices = McTradePriceEditor.prices();
             if (state.shouldRefresh(gameTime, Math.floorDiv(villager.level().getDayTime(), 24_000L))) {
                 state.setDisplayedItems(McVillagerSalePlanner.select(stock, prices, Map.of(),
-                        state.displayedItems(), MAX_OFFERS,
+                        state.displayedItems(), MAX_OFFERS - offers.size(),
                         new Random(villager.getUUID().getLeastSignificantBits() ^ gameTime)));
                 state.markRefreshed(gameTime);
             }

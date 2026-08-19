@@ -14,11 +14,11 @@ public final class McItemValueDefaults {
             "structure_void", "knowledge_book"
     );
     private static final Map<String, Integer> FARMER_VALUES = Map.ofEntries(
-            Map.entry("wheat_seeds", 63), Map.entry("beetroot_seeds", 63),
+            Map.entry("wheat_seeds", 63), Map.entry("beetroot_seeds", 63), Map.entry("carrot", 63), Map.entry("potato", 63),
             Map.entry("melon_seeds", 94), Map.entry("pumpkin_seeds", 94),
             Map.entry("bone_meal", 250), Map.entry("wooden_hoe", 375),
             Map.entry("stone_hoe", 625), Map.entry("iron_hoe", 2_250),
-            Map.entry("golden_hoe", 2_750), Map.entry("diamond_hoe", 8_250)
+            Map.entry("golden_hoe", 2_750), Map.entry("diamond_hoe", 8_250), Map.entry("netherite_hoe", 256_032)
     );
 
     private McItemValueDefaults() {

@@ -1246,11 +1246,13 @@
       "trade_status": "REFERENCE_ONLY"
     },
     "minecraft:carrot": {
-      "buyer_professions": [],
-      "category": "FOOD",
-      "milli_emeralds": 45,
-      "price_source": "VANILLA_VILLAGER_TRADE",
-      "trade_status": "REFERENCE_ONLY"
+      "buyer_professions": [
+        "farmer"
+      ],
+      "category": "FARM_INPUT",
+      "milli_emeralds": 63,
+      "price_source": "FARMER_STARTER",
+      "trade_status": "BUYABLE_BY_VILLAGER"
     },
     "minecraft:carrot_on_a_stick": {
       "buyer_professions": [],
@@ -5377,11 +5379,13 @@
       "trade_status": "REFERENCE_ONLY"
     },
     "minecraft:netherite_hoe": {
-      "buyer_professions": [],
+      "buyer_professions": [
+        "farmer"
+      ],
       "category": "TOOL",
       "milli_emeralds": 256032,
-      "price_source": "DERIVED",
-      "trade_status": "REFERENCE_ONLY"
+      "price_source": "FARMER_STARTER",
+      "trade_status": "BUYABLE_BY_VILLAGER"
     },
     "minecraft:netherite_ingot": {
       "buyer_professions": [],
@@ -6203,11 +6207,13 @@
       "trade_status": "REFERENCE_ONLY"
     },
     "minecraft:potato": {
-      "buyer_professions": [],
-      "category": "FOOD",
-      "milli_emeralds": 38,
-      "price_source": "VANILLA_VILLAGER_TRADE",
-      "trade_status": "REFERENCE_ONLY"
+      "buyer_professions": [
+        "farmer"
+      ],
+      "category": "FARM_INPUT",
+      "milli_emeralds": 63,
+      "price_source": "FARMER_STARTER",
+      "trade_status": "BUYABLE_BY_VILLAGER"
     },
     "minecraft:potion": {
       "buyer_professions": [],

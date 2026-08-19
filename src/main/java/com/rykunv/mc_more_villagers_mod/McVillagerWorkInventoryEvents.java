@@ -79,7 +79,8 @@ public final class McVillagerWorkInventoryEvents {
     public static void refreshTradingScreenExperience(TradeWithVillagerEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer player)
                 || !(event.getAbstractVillager() instanceof Villager villager)
-                || !(event.getMerchantOffer() instanceof McVillagerInventorySaleOffer)
+                || (!(event.getMerchantOffer() instanceof McVillagerInventorySaleOffer)
+                    && !(event.getMerchantOffer() instanceof McVillagerCareerPurchaseOffer))
                 || !(player.containerMenu instanceof MerchantMenu)) {
             return;
         }
