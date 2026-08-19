@@ -43,17 +43,19 @@ public final class McShepherdPastureWork {
     }
 
     private static void approachOrShear(ServerLevel level, Villager villager, McVillagerWorkInventory inventory, Sheep sheep, ItemStack shears) {
-        if (villager.distanceToSqr(sheep) > ACTION_DISTANCE_SQR) { villager.getNavigation().moveTo(sheep, .55D); return; }
+        if (villager.distanceToSqr(sheep) > ACTION_DISTANCE_SQR) { McFarmerDiagnostics.trace(villager, "пастух идёт стричь овцу"); villager.getNavigation().moveTo(sheep, .55D); return; }
         sheep.setSheared(true); sheep.playSound(SoundEvents.SHEEP_SHEAR, 1F, 1F);
         int wool = 1 + villager.getRandom().nextInt(3); ItemStack stack = new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.withDefaultNamespace(sheep.getColor().getName() + "_wool")), wool);
         insert(inventory, villager.getVillagerData().getLevel(), stack); shears.hurtAndBreak(1, villager, ignored -> {});
         level.sendParticles(ParticleTypes.HAPPY_VILLAGER, sheep.getX(), sheep.getY() + .6D, sheep.getZ(), 4, .25D, .25D, .25D, .01D);
+        McFarmerDiagnostics.trace(villager, "пастух постриг овцу: " + wool + " шерсти");
     }
     private static void breedOrApproach(Villager villager, McVillagerWorkInventory inventory, List<Sheep> pair, ItemStack wheat) {
         Sheep first = pair.get(0), second = pair.get(1);
-        if (villager.distanceToSqr(first) > ACTION_DISTANCE_SQR) { villager.getNavigation().moveTo(first, .55D); return; }
-        if (villager.distanceToSqr(second) > ACTION_DISTANCE_SQR) { villager.getNavigation().moveTo(second, .55D); return; }
+        if (villager.distanceToSqr(first) > ACTION_DISTANCE_SQR) { McFarmerDiagnostics.trace(villager, "пастух идёт к первой овце для разведения"); villager.getNavigation().moveTo(first, .55D); return; }
+        if (villager.distanceToSqr(second) > ACTION_DISTANCE_SQR) { McFarmerDiagnostics.trace(villager, "пастух идёт ко второй овце для разведения"); villager.getNavigation().moveTo(second, .55D); return; }
         first.setInLoveTime(600); second.setInLoveTime(600); wheat.shrink(2);
+        McFarmerDiagnostics.trace(villager, "пастух накормил пару овец пшеницей");
     }
     private static boolean canWork(Villager villager, ServerLevel level) { return villager.getVillagerData().getProfession() == net.minecraft.world.entity.npc.VillagerProfession.SHEPHERD && level.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING) && !villager.isSleeping() && villager.getTradingPlayer() == null && villager.getBrain().isActive(net.minecraft.world.entity.schedule.Activity.WORK) && !villager.getBrain().isActive(net.minecraft.world.entity.schedule.Activity.PANIC); }
     private static int capacity(ServerLevel level, McShepherdPasture pasture) { int n=0; for(int x=pasture.minX();x<=pasture.maxX();x++) for(int y=pasture.minY();y<=pasture.maxY();y++) for(int z=pasture.minZ();z<=pasture.maxZ();z++) { BlockPos p=new BlockPos(x,y,z); if(McShepherdPastureBlockEligibility.isEligible(level.getBlockState(p), level.getBlockState(p.above()).isAir(), level.getBlockState(p.above(2)).isAir())) n++; } return McShepherdPasture.capacityForEligibleBlocks(n); }
