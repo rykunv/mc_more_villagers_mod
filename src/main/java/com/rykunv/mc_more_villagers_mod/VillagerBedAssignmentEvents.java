@@ -39,6 +39,7 @@ public final class VillagerBedAssignmentEvents {
     private static final Map<UUID, ProfessionChangeProposal> PROFESSION_PROPOSALS = new HashMap<>();
     private static final Map<UUID, FarmerCropChangeProposal> FARMER_CROP_PROPOSALS = new HashMap<>();
     private static final Map<UUID, BlockPos> FIELD_FIRST_CORNERS = new HashMap<>();
+    private static final Map<UUID, BlockPos> PASTURE_FIRST_CORNERS = new HashMap<>();
 
     private VillagerBedAssignmentEvents() {
     }
@@ -268,7 +269,8 @@ public final class VillagerBedAssignmentEvents {
         Optional<UUID> selected = selectedVillager(player, player.serverLevel().getGameTime());
         if (selected.filter(villager.getUUID()::equals).isPresent()) {
             VillagerAssignmentMode next = ASSIGNMENT_MODES.modeFor(player.getUUID())
-                    .nextFor(villager.getVillagerData().getProfession() == VillagerProfession.FARMER);
+                    .nextFor(villager.getVillagerData().getProfession() == VillagerProfession.FARMER,
+                            villager.getVillagerData().getProfession() == VillagerProfession.SHEPHERD);
             setAssignmentMode(player, next);
             MoreVillagersNetwork.sendAssignmentMode(player, next);
             return;
@@ -291,6 +293,7 @@ public final class VillagerBedAssignmentEvents {
             case BED -> assignBedAt(player, blockPos);
             case PROFESSION -> proposeProfessionAt(player, blockPos);
             case FIELD -> assignFarmerFieldAt(player, blockPos);
+            case PASTURE -> assignShepherdPastureAt(player, blockPos);
         }
     }
 
@@ -332,6 +335,20 @@ public final class VillagerBedAssignmentEvents {
         villager.getCapability(McVillagerWorkInventoryCapability.CAPABILITY).ifPresent(inventory -> inventory.setFarmerField(field));
         MoreVillagersNetwork.sendFarmerFieldOutline(player, Optional.of(field));
         sendFeedback(player, BedAssignmentFeedback.fieldAssigned(field));
+    }
+
+    private static void assignShepherdPastureAt(ServerPlayer player, BlockPos pos) {
+        Villager villager = selectedVillagerFor(player).orElse(null);
+        if (villager == null) return;
+        if (villager.getVillagerData().getProfession() != VillagerProfession.SHEPHERD) { sendFeedback(player, BedAssignmentFeedback.pastureOnlyForShepherd()); return; }
+        BlockPos first = PASTURE_FIRST_CORNERS.putIfAbsent(player.getUUID(), pos);
+        if (first == null) { sendFeedback(player, BedAssignmentFeedback.pastureFirstCorner()); return; }
+        McShepherdPasture pasture = McShepherdPasture.between(first, pos);
+        PASTURE_FIRST_CORNERS.remove(player.getUUID());
+        if (!pasture.fitsMaximumSize()) { sendFeedback(player, BedAssignmentFeedback.pastureTooLarge()); return; }
+        villager.getCapability(McVillagerWorkInventoryCapability.CAPABILITY).ifPresent(inventory -> inventory.setShepherdPasture(pasture));
+        showSelectedVillagerHud(player, villager);
+        sendFeedback(player, BedAssignmentFeedback.pastureAssigned(pasture));
     }
 
     @SubscribeEvent
@@ -471,6 +488,13 @@ public final class VillagerBedAssignmentEvents {
             MoreVillagersNetwork.sendSelectedVillagerHud(player, true, true, fieldCenter, villagerTitle(villager), farmerCropName(villager));
             return;
         }
+        if (mode == VillagerAssignmentMode.PASTURE) {
+            Optional<McShepherdPasture> pasture = villager.getCapability(McVillagerWorkInventoryCapability.CAPABILITY).resolve().flatMap(McVillagerWorkInventory::shepherdPasture);
+            Optional<BlockPos> center = pasture.map(bounds -> new BlockPos((bounds.minX() + bounds.maxX()) / 2, (bounds.minY() + bounds.maxY()) / 2, (bounds.minZ() + bounds.maxZ()) / 2));
+            MoreVillagersNetwork.sendFarmerFieldOutline(player, Optional.empty());
+            MoreVillagersNetwork.sendSelectedVillagerHud(player, true, true, center, villagerTitle(villager), "");
+            return;
+        }
         MoreVillagersNetwork.sendFarmerFieldOutline(player, Optional.empty());
         if (mode == VillagerAssignmentMode.PROFESSION) {
             Optional<net.minecraft.core.GlobalPos> job = villager.getBrain().getMemory(MemoryModuleType.JOB_SITE);
@@ -572,8 +596,8 @@ public final class VillagerBedAssignmentEvents {
     }
 
     private static PlayerTeam selectionTeam(ServerPlayer player, VillagerAssignmentMode mode) {
-        String teamName = mode == VillagerAssignmentMode.FIELD ? "mc_field_selection" : "mc_profession_selection";
-        ChatFormatting color = mode == VillagerAssignmentMode.FIELD ? ChatFormatting.YELLOW : ChatFormatting.AQUA;
+        String teamName = mode == VillagerAssignmentMode.FIELD ? "mc_field_selection" : mode == VillagerAssignmentMode.PASTURE ? "mc_pasture_selection" : "mc_profession_selection";
+        ChatFormatting color = mode == VillagerAssignmentMode.FIELD ? ChatFormatting.YELLOW : mode == VillagerAssignmentMode.PASTURE ? ChatFormatting.GREEN : ChatFormatting.AQUA;
         PlayerTeam team = player.server.getScoreboard().getPlayerTeam(teamName);
         if (team == null) {
             team = player.server.getScoreboard().addPlayerTeam(teamName);

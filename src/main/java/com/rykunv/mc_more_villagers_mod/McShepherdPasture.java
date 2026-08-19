@@ -15,6 +15,7 @@ public record McShepherdPasture(int minX, int maxX, int minY, int maxY, int minZ
     }
 
     public int width() { return maxX - minX + 1; }
+    public int height() { return maxY - minY + 1; }
     public int length() { return maxZ - minZ + 1; }
     public boolean fitsMaximumSize() { return width() <= MAX_SIDE_LENGTH && length() <= MAX_SIDE_LENGTH; }
     public boolean contains(BlockPos pos) {
