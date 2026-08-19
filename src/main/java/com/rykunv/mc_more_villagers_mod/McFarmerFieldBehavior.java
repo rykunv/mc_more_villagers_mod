@@ -31,7 +31,11 @@ public final class McFarmerFieldBehavior extends Behavior<Villager> {
     @Override
     protected void tick(ServerLevel level, Villager villager, long gameTime) {
         villager.getCapability(McVillagerWorkInventoryCapability.CAPABILITY)
-                .ifPresent(inventory -> McFarmerFieldWork.tick(villager, inventory));
+                .ifPresent(inventory -> {
+                    McFarmerBrainIntegration.syncVanillaWork(villager, inventory.farmerWorkState().isPresent());
+                    McFarmerFieldWork.tick(villager, inventory);
+                    McFarmerBrainIntegration.syncVanillaWork(villager, inventory.farmerWorkState().isPresent());
+                });
     }
 
     @Override
@@ -40,6 +44,7 @@ public final class McFarmerFieldBehavior extends Behavior<Villager> {
                 .ifPresent(inventory -> {
                     McFarmerDiagnostics.trace(villager, "остановка модовой задачи поля, время=" + gameTime);
                     McFarmerFieldWork.stopBehavior(villager, inventory);
+                    McFarmerBrainIntegration.syncVanillaWork(villager, false);
                 });
     }
 }

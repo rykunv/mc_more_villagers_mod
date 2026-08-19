@@ -17,4 +17,5 @@ class McFarmerWalkTargetPolicyTest {
         assertTrue(McFarmerWalkTargetPolicy.shouldWrite(FIELD, Optional.of(new BlockPos(2, 64, 2))));
         assertFalse(McFarmerWalkTargetPolicy.shouldWrite(FIELD, Optional.of(FIELD)));
     }
+
 }

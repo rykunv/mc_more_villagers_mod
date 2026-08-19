@@ -7,4 +7,9 @@ public final class McFarmerVanillaWorkPolicy {
     public static boolean suppressVanillaCropWork(boolean hasAssignedField) {
         return hasAssignedField;
     }
+
+    /** Vanilla WORK tasks are paused only while a concrete mod field action is in progress. */
+    public static boolean suppressVanillaWork(boolean hasPendingFieldAction) {
+        return hasPendingFieldAction;
+    }
 }

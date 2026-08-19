@@ -11,4 +11,10 @@ class McFarmerVanillaWorkPolicyTest {
         assertTrue(McFarmerVanillaWorkPolicy.suppressVanillaCropWork(true));
         assertFalse(McFarmerVanillaWorkPolicy.suppressVanillaCropWork(false));
     }
+
+    @Test
+    void suppressesVanillaWorkOnlyWhileFieldActionIsPending() {
+        assertTrue(McFarmerVanillaWorkPolicy.suppressVanillaWork(true));
+        assertFalse(McFarmerVanillaWorkPolicy.suppressVanillaWork(false));
+    }
 }
