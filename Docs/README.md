@@ -20,3 +20,4 @@
 - [План пересборки цен по ванильным сделкам](mc_item_value_rebalance_plan.md)
 - [План редактора торговых цен](mc_item_trade_price_editor_plan.md)
 - [Совместимость с Forge 47.4.20](mc_forge_47_4_20_compatibility.md)
+- [Калитки и люки в маршрутах жителей](mc_villager_access_blocks.md)
