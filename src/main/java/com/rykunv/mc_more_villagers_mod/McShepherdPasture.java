@@ -31,6 +31,8 @@ public record McShepherdPasture(int minX, int maxX, int minY, int maxY, int minZ
                 && minZ <= other.maxZ && maxZ >= other.minZ;
     }
     public AABB outlineBounds() { return new AABB(minX, minY, minZ, maxX + 1D, maxY + 1D, maxZ + 1D); }
+    /** Includes the air block immediately above every selected pasture surface. */
+    public AABB animalSearchBounds() { return new AABB(minX, minY, minZ, maxX + 1D, maxY + 2D, maxZ + 1D); }
     public static int capacityForEligibleBlocks(int eligibleBlocks) {
         return Math.min(MAX_SHEEP, Math.max(0, eligibleBlocks) / 4);
     }

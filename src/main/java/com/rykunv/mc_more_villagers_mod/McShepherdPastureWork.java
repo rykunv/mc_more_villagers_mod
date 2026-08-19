@@ -221,7 +221,7 @@ public final class McShepherdPastureWork {
     }
 
     private static List<Sheep> sheepInPasture(ServerLevel level, McShepherdPasture pasture) {
-        return level.getEntitiesOfClass(Sheep.class, pasture.outlineBounds(), candidate -> candidate.isAlive() && pasture.containsAnimalFeet(candidate.blockPosition()));
+        return level.getEntitiesOfClass(Sheep.class, pasture.animalSearchBounds(), candidate -> candidate.isAlive() && pasture.containsAnimalFeet(candidate.blockPosition()));
     }
 
     private static boolean pastureChunksLoaded(ServerLevel level, McShepherdPasture pasture) {

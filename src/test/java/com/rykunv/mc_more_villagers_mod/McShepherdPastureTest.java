@@ -1,6 +1,7 @@
 package com.rykunv.mc_more_villagers_mod;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.phys.AABB;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -21,6 +22,7 @@ class McShepherdPastureTest {
 
         assertTrue(pasture.containsAnimalFeet(new BlockPos(5, 65, 9)));
         assertFalse(pasture.containsAnimalFeet(new BlockPos(5, 66, 9)));
+        assertEquals(new AABB(4, 64, 8, 7, 66, 11), pasture.animalSearchBounds());
     }
 
     @Test
