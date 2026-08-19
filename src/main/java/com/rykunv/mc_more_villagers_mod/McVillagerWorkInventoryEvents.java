@@ -48,8 +48,8 @@ public final class McVillagerWorkInventoryEvents {
                     inventory.compactForLevel(villager.getVillagerData().getLevel());
                     McVillagerInventorySales.prepareForTrading(villager);
                 }
-                McVillagerActiveItem.refresh(villager, inventory);
                 McShepherdPastureWork.tick(villager, inventory);
+                McVillagerActiveItem.refresh(villager, inventory);
             });
         }
     }
