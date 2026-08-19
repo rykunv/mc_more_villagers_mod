@@ -11,6 +11,7 @@ import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.entity.player.TradeWithVillagerEvent;
 import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.event.entity.EntityMobGriefingEvent;
+import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.eventbus.api.Event;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -40,14 +41,22 @@ public final class McVillagerWorkInventoryEvents {
         if (event.getEntity() instanceof Villager villager
                 && !villager.level().isClientSide()
                 && !villager.isBaby()) {
+            McFarmerBrainIntegration.ensureInstalled(villager);
             villager.getCapability(McVillagerWorkInventoryCapability.CAPABILITY).ifPresent(inventory -> {
-                McFarmerFieldWork.tick(villager, inventory);
                 if (villager.tickCount % 20 == 0) {
                     inventory.compactForLevel(villager.getVillagerData().getLevel());
                     McVillagerInventorySales.prepareForTrading(villager);
                 }
                 McVillagerActiveItem.refresh(villager, inventory);
             });
+        }
+    }
+
+    /** Installs before the next brain tick for villagers that enter a server level. */
+    @SubscribeEvent
+    public static void installFarmerBrainBehavior(EntityJoinLevelEvent event) {
+        if (!event.getLevel().isClientSide() && event.getEntity() instanceof Villager villager && !villager.isBaby()) {
+            McFarmerBrainIntegration.ensureInstalled(villager);
         }
     }
 

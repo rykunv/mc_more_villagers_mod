@@ -1,7 +1,6 @@
 package com.rykunv.mc_more_villagers_mod;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.GlobalPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -92,14 +91,23 @@ public final class McFarmerFieldWork {
         if (villager.tickCount % 20 != 0) return;
         Set<Long> unreachable = UNREACHABLE_THIS_WORK_PERIOD.computeIfAbsent(villager.getUUID(), ignored -> new HashSet<>());
         Target target = findTarget(level, field.orElseThrow(), crop, inventory, villager.getVillagerData().getLevel(), unreachable).orElse(null);
-        if (target == null) {
-            setIdleComposterWalkTarget(villager, level);
-            return;
-        }
+        if (target == null) return;
         Optional<BlockPos> walkTarget = findReachableWorkWalkTarget(villager, level, target);
         if (walkTarget.isEmpty()) { markUnreachable(villager, target.position()); return; }
         inventory.setFarmerWorkState(stateFor(target, -level.getGameTime() - 1L));
         setWorkWalkTarget(villager, walkTarget.orElseThrow());
+    }
+
+    /** True only while the villager's own WORK activity may run an assigned mod field. */
+    public static boolean canRunBehavior(Villager villager, ServerLevel level, McVillagerWorkInventory inventory) {
+        return inventory.farmerField().isPresent() && canWork(villager, level);
+    }
+
+    /** Stops only a route that belongs to an unfinished mod field action. */
+    public static void stopBehavior(Villager villager, McVillagerWorkInventory inventory) {
+        if (inventory.farmerWorkState().isPresent()) clearWorkWalkTarget(villager);
+        inventory.clearFarmerWorkState();
+        UNREACHABLE_THIS_WORK_PERIOD.remove(villager.getUUID());
     }
 
     private static boolean canWork(Villager villager, ServerLevel level) {
@@ -194,17 +202,6 @@ public final class McFarmerFieldWork {
 
     private static void clearWorkWalkTarget(Villager villager) {
         villager.getBrain().eraseMemory(MemoryModuleType.WALK_TARGET);
-    }
-
-    /** Lets vanilla MoveToTargetSink take the farmer to the real composter while the assigned field is idle. */
-    private static void setIdleComposterWalkTarget(Villager villager, ServerLevel level) {
-        Optional<GlobalPos> jobSite = villager.getBrain().getMemory(MemoryModuleType.JOB_SITE);
-        if (jobSite.isEmpty() || !jobSite.orElseThrow().dimension().equals(level.dimension())) return;
-        BlockPos composter = jobSite.orElseThrow().pos();
-        if (!level.getBlockState(composter).is(Blocks.COMPOSTER)
-                || villager.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(composter)) <= ACTION_DISTANCE_SQUARED) return;
-        findReachableWalkTarget(villager, level, McFarmerNavigationTargets.aroundBlock(composter))
-                .ifPresent(position -> setWorkWalkTarget(villager, position));
     }
 
     private static boolean isStillValid(ServerLevel level, Target target, McVillagerWorkInventory inventory, int villagerLevel) {
