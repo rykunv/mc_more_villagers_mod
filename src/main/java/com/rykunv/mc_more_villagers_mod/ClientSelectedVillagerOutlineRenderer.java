@@ -40,7 +40,9 @@ public final class ClientSelectedVillagerOutlineRenderer {
             return;
         }
         if (ClientVillagerAssignmentModeEvents.mode() == VillagerAssignmentMode.PASTURE) {
-            ClientShepherdPasturePreview.current().ifPresent(pasture -> renderPastureOutline(event, minecraft, pasture));
+            ClientShepherdPasturePreview.currentPreview().or(ClientShepherdPasturePreview::current)
+                    .filter(McShepherdPasture::fitsMaximumSize)
+                    .ifPresent(pasture -> renderPastureOutline(event, minecraft, pasture));
             return;
         }
         Optional<BlockPos> selectedBed = ClientSelectedVillagerHud.selectedBedForDirection();
