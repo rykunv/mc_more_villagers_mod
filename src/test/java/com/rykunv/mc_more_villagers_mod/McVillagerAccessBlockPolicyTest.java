@@ -6,18 +6,17 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class McVillagerAccessBlockPolicyTest {
     @Test
-    void opensOnlyClosedWoodenAccessBlocksOnTheWay() {
-        assertTrue(McVillagerAccessBlockPolicy.shouldOpen(true, true, true, true));
-        assertFalse(McVillagerAccessBlockPolicy.shouldOpen(false, true, true, true));
-        assertFalse(McVillagerAccessBlockPolicy.shouldOpen(true, false, true, true));
-        assertFalse(McVillagerAccessBlockPolicy.shouldOpen(true, true, false, true));
+    void opensOnlyClosedAccessBlocksThatAreActualPathNodes() {
+        assertTrue(McVillagerAccessBlockPolicy.shouldOpen(true, true));
+        assertFalse(McVillagerAccessBlockPolicy.shouldOpen(false, true));
+        assertFalse(McVillagerAccessBlockPolicy.shouldOpen(true, false));
     }
 
     @Test
-    void closesOnlyAfterTheOwnerAndFollowersHavePassed() {
-        assertTrue(McVillagerAccessBlockPolicy.shouldClose(true, true, true));
-        assertFalse(McVillagerAccessBlockPolicy.shouldClose(false, true, true));
-        assertFalse(McVillagerAccessBlockPolicy.shouldClose(true, false, true));
+    void closesOnlyAfterPassageLeavesBothCurrentPathNodesAndNoOneElseUsesIt() {
+        assertTrue(McVillagerAccessBlockPolicy.shouldClose(true, false, false));
+        assertFalse(McVillagerAccessBlockPolicy.shouldClose(false, false, false));
         assertFalse(McVillagerAccessBlockPolicy.shouldClose(true, true, false));
+        assertFalse(McVillagerAccessBlockPolicy.shouldClose(true, false, true));
     }
 }
