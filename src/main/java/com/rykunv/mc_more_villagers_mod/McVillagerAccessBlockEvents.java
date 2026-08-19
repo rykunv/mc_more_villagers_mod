@@ -11,6 +11,8 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.level.pathfinder.Path;
+import net.minecraft.world.level.pathfinder.Node;
 import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -29,29 +31,26 @@ public final class McVillagerAccessBlockEvents {
         if (!(event.getEntity() instanceof Villager villager) || villager.level().isClientSide() || villager.isBaby() || !(villager.level() instanceof ServerLevel level)) return;
         closeWhenSafe(level, villager);
         if (villager.tickCount % 5 != 0 || OPENED.containsKey(villager.getUUID())) return;
-        BlockPos target = villager.getBrain().getMemory(MemoryModuleType.WALK_TARGET).map(WalkTarget::getTarget).map(t -> t.currentBlockPosition()).orElse(null);
-        if (target == null) return;
-        BlockPos block = nearestClosedAccessBlock(level, villager, target);
+        Path path = villager.getBrain().getMemory(MemoryModuleType.PATH).orElse(null);
+        if (path == null || path.isDone()) return;
+        BlockPos block = closedAccessBlockOnPath(level, path);
         if (block == null) return;
         BlockState state = level.getBlockState(block);
-        level.setBlock(block, state.setValue(BlockStateProperties.OPEN, true), 10);
+        setOpen(level, block, state, true);
         OPENED.put(villager.getUUID(), new OpenedBlock(block, level.getGameTime()));
         McFarmerDiagnostics.trace(villager, "открыл " + (state.getBlock() instanceof FenceGateBlock ? "калитку" : "люк") + " для маршрута");
     }
 
-    private static BlockPos nearestClosedAccessBlock(ServerLevel level, Villager villager, BlockPos target) {
-        BlockPos origin = villager.blockPosition(); BlockPos best = null; double bestDistance = Double.MAX_VALUE;
-        Vec3 movement = Vec3.atCenterOf(target).subtract(villager.position());
-        for (BlockPos pos : BlockPos.betweenClosed(origin.offset(-2, -1, -2), origin.offset(2, 2, 2))) {
+    private static BlockPos closedAccessBlockOnPath(ServerLevel level, Path path) {
+        for (Node node : new Node[]{path.getPreviousNode(), path.getNextNode()}) {
+            if (node == null) continue;
+            BlockPos pos = node.asBlockPos();
             BlockState state = level.getBlockState(pos);
             boolean wooden = state.getBlock() instanceof FenceGateBlock || (state.getBlock() instanceof TrapDoorBlock && !state.is(Blocks.IRON_TRAPDOOR));
             boolean closed = state.hasProperty(BlockStateProperties.OPEN) && !state.getValue(BlockStateProperties.OPEN);
-            Vec3 direction = Vec3.atCenterOf(pos).subtract(villager.position());
-            boolean toward = direction.dot(movement) > 0;
-            double distance = direction.lengthSqr();
-            if (McVillagerAccessBlockPolicy.shouldOpen(wooden, closed, toward, distance <= 9D) && distance < bestDistance) { best = pos.immutable(); bestDistance = distance; }
+            if (McVillagerAccessBlockPolicy.shouldOpen(wooden, closed, true, true)) return pos.immutable();
         }
-        return best;
+        return null;
     }
 
     private static void closeWhenSafe(ServerLevel level, Villager owner) {
@@ -60,9 +59,15 @@ public final class McVillagerAccessBlockEvents {
         boolean ownerPassed = owner.distanceToSqr(Vec3.atCenterOf(opened.position)) > 9D;
         boolean noFollowers = level.getEntitiesOfClass(Villager.class, new net.minecraft.world.phys.AABB(opened.position).inflate(2.5D), v -> !v.getUUID().equals(owner.getUUID())).isEmpty();
         if (McVillagerAccessBlockPolicy.shouldClose(true, ownerPassed, noFollowers)) {
-            if (state.hasProperty(BlockStateProperties.OPEN) && state.getValue(BlockStateProperties.OPEN)) level.setBlock(opened.position, state.setValue(BlockStateProperties.OPEN, false), 10);
+            if (state.hasProperty(BlockStateProperties.OPEN) && state.getValue(BlockStateProperties.OPEN)) setOpen(level, opened.position, state, false);
             OPENED.remove(owner.getUUID()); McFarmerDiagnostics.trace(owner, "закрыл проход после маршрута");
         }
+    }
+    private static void setOpen(ServerLevel level, BlockPos position, BlockState state, boolean open) {
+        level.setBlock(position, state.setValue(BlockStateProperties.OPEN, open), 10);
+        boolean gate = state.getBlock() instanceof FenceGateBlock;
+        level.playSound(null, position, gate ? (open ? net.minecraft.sounds.SoundEvents.FENCE_GATE_OPEN : net.minecraft.sounds.SoundEvents.FENCE_GATE_CLOSE)
+                : (open ? net.minecraft.sounds.SoundEvents.WOODEN_TRAPDOOR_OPEN : net.minecraft.sounds.SoundEvents.WOODEN_TRAPDOOR_CLOSE), net.minecraft.sounds.SoundSource.BLOCKS, 1.0F, 1.0F);
     }
     private record OpenedBlock(BlockPos position, long openedAt) {}
 }
