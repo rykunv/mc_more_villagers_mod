@@ -14,6 +14,7 @@ public final class McVillagerWorkInventory extends ItemStackHandler {
     private McFarmerCrop farmerCrop;
     private McFarmerCrop retiringFarmerCrop;
     private McFarmerWorkState farmerWorkState;
+    private ItemStack farmerTool = ItemStack.EMPTY;
     private long revision;
 
     public McVillagerWorkInventory() {
@@ -71,6 +72,14 @@ public final class McVillagerWorkInventory extends ItemStackHandler {
     public Optional<McFarmerWorkState> farmerWorkState() { return Optional.ofNullable(farmerWorkState); }
     public void setFarmerWorkState(McFarmerWorkState state) { farmerWorkState = state; }
     public void clearFarmerWorkState() { farmerWorkState = null; }
+    /** Reserved storage for the farmer's working hoe; it never competes with crop stock. */
+    public ItemStack farmerTool() { return farmerTool; }
+    public boolean canStoreFarmerTool() { return McFarmerToolSlotPolicy.canStore(farmerTool.isEmpty()); }
+    public void storeFarmerTool(ItemStack tool) {
+        if (!farmerTool.isEmpty()) throw new IllegalStateException("Farmer tool slot is occupied");
+        farmerTool = tool.copyWithCount(1);
+        revision++;
+    }
 
     public long revision() {
         return revision;
@@ -98,6 +107,7 @@ public final class McVillagerWorkInventory extends ItemStackHandler {
         if (farmerCrop != null) tag.putString("McFarmerCrop", farmerCrop.id().toString());
         if (retiringFarmerCrop != null) tag.putString("McRetiringFarmerCrop", retiringFarmerCrop.id().toString());
         if (farmerWorkState != null) tag.put("McFarmerWorkState", farmerWorkState.serializeNBT());
+        if (!farmerTool.isEmpty()) tag.put("McFarmerTool", farmerTool.save(new CompoundTag()));
         return tag;
     }
 
@@ -111,6 +121,7 @@ public final class McVillagerWorkInventory extends ItemStackHandler {
         farmerCrop = readCrop(tag, "McFarmerCrop");
         retiringFarmerCrop = readCrop(tag, "McRetiringFarmerCrop");
         farmerWorkState = tag.contains("McFarmerWorkState") ? McFarmerWorkState.fromNbt(tag.getCompound("McFarmerWorkState")).orElse(null) : null;
+        farmerTool = tag.contains("McFarmerTool") ? ItemStack.of(tag.getCompound("McFarmerTool")) : ItemStack.EMPTY;
     }
 
     private static McFarmerCrop readCrop(CompoundTag tag, String key) {

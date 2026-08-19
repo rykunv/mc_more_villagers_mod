@@ -31,7 +31,7 @@ public final class McFarmerPurchaseDemandResolver {
         if (demand.needsHoe()) {
             for (ResourceLocation hoeId : McFarmerPurchasePlanner.hoeChoices(level)) {
                 McTradePrice price = prices.get(hoeId);
-                if (isBuyable(hoeId) && price != null && canInsert(inventory, level, hoeId, price.bundleSize()))
+                if (isBuyable(hoeId) && price != null)
                     result.add(new McVillagerPurchaseOrder(hoeId, 1, true));
             }
         }
@@ -52,6 +52,7 @@ public final class McFarmerPurchaseDemandResolver {
         return value.tradeStatus() == McItemTradeStatus.BUYABLE_BY_VILLAGER && value.buyerProfessions().contains("farmer");
     }
     private static boolean hasUsableHoe(McVillagerWorkInventory inventory, int level) {
+        if (McFarmerToolProgression.isUsableHoe(level, inventory.farmerTool())) return true;
         for (int slot = 0; slot < inventory.accessibleSlots(level); slot++) if (McFarmerToolProgression.isUsableHoe(level, inventory.getStackInSlot(slot))) return true;
         return false;
     }
