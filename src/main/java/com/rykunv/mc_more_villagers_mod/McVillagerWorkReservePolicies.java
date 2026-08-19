@@ -8,7 +8,8 @@ import java.util.Optional;
 /** Central registry of profession-specific reserve rules. */
 public final class McVillagerWorkReservePolicies {
     private static final Map<ResourceLocation, McVillagerWorkReservePolicy> POLICIES = Map.of(
-            ResourceLocation.withDefaultNamespace("farmer"), new McFarmerWorkReservePolicy());
+            ResourceLocation.withDefaultNamespace("farmer"), new McFarmerWorkReservePolicy(),
+            ResourceLocation.withDefaultNamespace("shepherd"), new McShepherdWorkReservePolicy());
 
     private McVillagerWorkReservePolicies() {}
 

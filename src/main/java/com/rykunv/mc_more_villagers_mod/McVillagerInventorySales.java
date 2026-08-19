@@ -29,7 +29,7 @@ public final class McVillagerInventorySales {
             long gameTime = villager.level().getGameTime();
             McVillagerSaleState state = inventory.saleState();
             Map<ResourceLocation, McTradePrice> prices = McTradePriceEditor.prices();
-            List<McVillagerPurchaseOrder> orders = McFarmerPurchaseDemandResolver.orders(villager, inventory, prices);
+            List<McVillagerPurchaseOrder> orders = McVillagerPurchaseDemandResolver.orders(villager, inventory, prices);
             for (McVillagerPurchaseOrder order : orders) {
                 if (offers.size() >= MAX_OFFERS) break;
                 McTradePrice configuredPrice = prices.get(order.itemId());
