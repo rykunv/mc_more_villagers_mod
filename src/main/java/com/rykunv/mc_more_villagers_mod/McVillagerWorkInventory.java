@@ -1,6 +1,7 @@
 package com.rykunv.mc_more_villagers_mod;
 
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.items.ItemStackHandler;
 
@@ -16,6 +17,8 @@ public final class McVillagerWorkInventory extends ItemStackHandler {
     private McFarmerWorkState farmerWorkState;
     private McShepherdPasture shepherdPasture;
     private McShepherdWorkState shepherdWorkState;
+    private McFisherFishingSpot fisherFishingSpot;
+    private McFisherWorkState fisherWorkState;
     private ItemStack farmerTool = ItemStack.EMPTY;
     private long revision;
 
@@ -79,6 +82,11 @@ public final class McVillagerWorkInventory extends ItemStackHandler {
     public Optional<McShepherdWorkState> shepherdWorkState() { return Optional.ofNullable(shepherdWorkState); }
     public void setShepherdWorkState(McShepherdWorkState state) { shepherdWorkState = state; }
     public void clearShepherdWorkState() { shepherdWorkState = null; }
+    public Optional<McFisherFishingSpot> fisherFishingSpot() { return Optional.ofNullable(fisherFishingSpot); }
+    public void setFisherFishingSpot(McFisherFishingSpot spot) { fisherFishingSpot = spot; fisherWorkState = null; revision++; }
+    public Optional<McFisherWorkState> fisherWorkState() { return Optional.ofNullable(fisherWorkState); }
+    public void setFisherWorkState(McFisherWorkState state) { fisherWorkState = state; }
+    public void clearFisherWorkState() { fisherWorkState = null; }
     /** Moves a tool saved by versions with the temporary dedicated tool slot into the visible grid. */
     public void migrateFarmerToolToInventory(int villagerLevel) {
         if (farmerTool.isEmpty()) return;
@@ -125,6 +133,12 @@ public final class McVillagerWorkInventory extends ItemStackHandler {
             pasture.putInt("MinZ", shepherdPasture.minZ()); pasture.putInt("MaxZ", shepherdPasture.maxZ());
             tag.put("McShepherdPasture", pasture);
         }
+        if (fisherFishingSpot != null) {
+            CompoundTag spot = new CompoundTag();
+            spot.putString("Dimension", fisherFishingSpot.dimensionId());
+            spot.putLong("Water", fisherFishingSpot.water().asLong());
+            tag.put("McFisherFishingSpot", spot);
+        }
         if (!farmerTool.isEmpty()) tag.put("McFarmerTool", farmerTool.save(new CompoundTag()));
         return tag;
     }
@@ -140,8 +154,10 @@ public final class McVillagerWorkInventory extends ItemStackHandler {
         retiringFarmerCrop = readCrop(tag, "McRetiringFarmerCrop");
         farmerWorkState = tag.contains("McFarmerWorkState") ? McFarmerWorkState.fromNbt(tag.getCompound("McFarmerWorkState")).orElse(null) : null;
         shepherdPasture = tag.contains("McShepherdPasture") ? readShepherdPasture(tag.getCompound("McShepherdPasture")) : null;
+        fisherFishingSpot = tag.contains("McFisherFishingSpot") ? readFisherFishingSpot(tag.getCompound("McFisherFishingSpot")) : null;
         // Work actions are transient. Rechecking the world after a load prevents duplicate effects.
         shepherdWorkState = null;
+        fisherWorkState = null;
         farmerTool = tag.contains("McFarmerTool") ? ItemStack.of(tag.getCompound("McFarmerTool")) : ItemStack.EMPTY;
     }
 
@@ -159,5 +175,8 @@ public final class McVillagerWorkInventory extends ItemStackHandler {
     }
     private static McShepherdPasture readShepherdPasture(CompoundTag tag) {
         return new McShepherdPasture(tag.getInt("MinX"), tag.getInt("MaxX"), tag.getInt("MinY"), tag.getInt("MaxY"), tag.getInt("MinZ"), tag.getInt("MaxZ"));
+    }
+    private static McFisherFishingSpot readFisherFishingSpot(CompoundTag tag) {
+        return tag.contains("Dimension") && tag.contains("Water") ? new McFisherFishingSpot(tag.getString("Dimension"), BlockPos.of(tag.getLong("Water"))) : null;
     }
 }

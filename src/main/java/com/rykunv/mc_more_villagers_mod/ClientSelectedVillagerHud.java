@@ -58,7 +58,7 @@ public final class ClientSelectedVillagerHud {
         graphics.drawString(Minecraft.getInstance().font, Component.literal(villagerTitle(hudState.villagerName())), 12, 12, 0xFFFFFF, true);
         graphics.renderItem(targetIcon(mode, workplace), 11, 31);
         graphics.drawString(Minecraft.getInstance().font, Component.literal(targetText(mode, hudState, workplace)), 33, 35,
-                mode == VillagerAssignmentMode.FIELD ? 0xFFFF55 : mode == VillagerAssignmentMode.PASTURE ? 0x70E070 : 0xE0E0E0, false);
+                mode == VillagerAssignmentMode.FIELD ? 0xFFFF55 : mode == VillagerAssignmentMode.PASTURE ? 0x70E070 : mode == VillagerAssignmentMode.FISHING ? 0x55DDEE : 0xE0E0E0, false);
         if (!hudState.cropName().isBlank()) graphics.drawString(Minecraft.getInstance().font,
                 Component.literal(cropText(hudState.cropName())), 12, 52, 0xA0E0A0, false);
         renderDirectionArrow(graphics, hudState);
@@ -90,6 +90,7 @@ public final class ClientSelectedVillagerHud {
             return new ItemStack(Blocks.FARMLAND);
         }
         if (mode == VillagerAssignmentMode.PASTURE) return new ItemStack(Blocks.GRASS_BLOCK);
+        if (mode == VillagerAssignmentMode.FISHING) return new ItemStack(Items.FISHING_ROD);
         return workplace.filter(state -> !state.isAir())
                 .map(state -> new ItemStack(state.getBlock().asItem()))
                 .orElseGet(() -> new ItemStack(Items.LECTERN));
@@ -108,7 +109,7 @@ public final class ClientSelectedVillagerHud {
                 .map(state -> state.getBlock().getName().getString())
                 .orElse("Работа") : targetLabel(mode);
         if (hudState.home().isEmpty()) {
-            return targetName + ((mode == VillagerAssignmentMode.FIELD || mode == VillagerAssignmentMode.PASTURE) ? ": не назначено" : ": не назначена");
+            return targetName + ((mode == VillagerAssignmentMode.FIELD || mode == VillagerAssignmentMode.PASTURE || mode == VillagerAssignmentMode.FISHING) ? ": не назначено" : ": не назначена");
         }
         if (!hudState.homeInCurrentDimension()) {
             return targetName + ": другое измерение";
@@ -124,6 +125,7 @@ public final class ClientSelectedVillagerHud {
             case PROFESSION -> "Работа";
             case FIELD -> "Поле";
             case PASTURE -> "Пастбище";
+            case FISHING -> "Рыбалка";
         };
     }
 

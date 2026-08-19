@@ -60,6 +60,9 @@ public record BedAssignmentFeedback(String hotbarMessage, String detailedMessage
     public static BedAssignmentFeedback pastureAssigned(McShepherdPasture pasture) { return new BedAssignmentFeedback("Пастбище назначено", "Размер пастбища: " + pasture.width() + "×" + pasture.length() + ".", false); }
     public static BedAssignmentFeedback pastureTooLarge() { return new BedAssignmentFeedback("Пастбище слишком большое", "Размер пастбища не может превышать 32×32 клетки.", true); }
     public static BedAssignmentFeedback pastureOnlyForShepherd() { return new BedAssignmentFeedback("Пастбище доступно только пастуху", "Сначала назначьте жителю профессию пастуха.", true); }
+    public static BedAssignmentFeedback fishingAssigned(BlockPos pos) { return new BedAssignmentFeedback("Место рыбалки назначено", "Рыбак будет ловить у воды: " + coordinates(pos) + ".", false); }
+    public static BedAssignmentFeedback fishingOnlyForFisherman() { return new BedAssignmentFeedback("Рыбалка доступна только рыбаку", "Сначала назначьте жителю профессию рыбака.", true); }
+    public static BedAssignmentFeedback fishingNeedsOpenWater() { return new BedAssignmentFeedback("Здесь нельзя рыбачить", "Выберите блок-источник открытой воды: с глубиной и свободным местом над водой.", true); }
     public static BedAssignmentFeedback cropAssigned(McFarmerCrop crop) {
         return new BedAssignmentFeedback("Культура выбрана", "Фермер будет выращивать: " + crop.name().toLowerCase(java.util.Locale.ROOT) + ".", false);
     }

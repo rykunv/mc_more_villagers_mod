@@ -270,7 +270,8 @@ public final class VillagerBedAssignmentEvents {
         if (selected.filter(villager.getUUID()::equals).isPresent()) {
             VillagerAssignmentMode next = ASSIGNMENT_MODES.modeFor(player.getUUID())
                     .nextFor(villager.getVillagerData().getProfession() == VillagerProfession.FARMER,
-                            villager.getVillagerData().getProfession() == VillagerProfession.SHEPHERD);
+                            villager.getVillagerData().getProfession() == VillagerProfession.SHEPHERD,
+                            villager.getVillagerData().getProfession() == VillagerProfession.FISHERMAN);
             setAssignmentMode(player, next);
             MoreVillagersNetwork.sendAssignmentMode(player, next);
             return;
@@ -294,6 +295,7 @@ public final class VillagerBedAssignmentEvents {
             case PROFESSION -> proposeProfessionAt(player, blockPos);
             case FIELD -> assignFarmerFieldAt(player, blockPos);
             case PASTURE -> assignShepherdPastureAt(player, blockPos);
+            case FISHING -> assignFisherFishingSpotAt(player, blockPos);
         }
     }
 
@@ -349,6 +351,16 @@ public final class VillagerBedAssignmentEvents {
         villager.getCapability(McVillagerWorkInventoryCapability.CAPABILITY).ifPresent(inventory -> inventory.setShepherdPasture(pasture));
         showSelectedVillagerHud(player, villager);
         sendFeedback(player, BedAssignmentFeedback.pastureAssigned(pasture));
+    }
+
+    private static void assignFisherFishingSpotAt(ServerPlayer player, BlockPos pos) {
+        Villager villager = selectedVillagerFor(player).orElse(null);
+        if (villager == null) return;
+        if (villager.getVillagerData().getProfession() != VillagerProfession.FISHERMAN) { sendFeedback(player, BedAssignmentFeedback.fishingOnlyForFisherman()); return; }
+        if (!McFisherOpenWaterValidator.isOpenWater(player.serverLevel(), pos)) { sendFeedback(player, BedAssignmentFeedback.fishingNeedsOpenWater()); return; }
+        villager.getCapability(McVillagerWorkInventoryCapability.CAPABILITY).ifPresent(inventory -> inventory.setFisherFishingSpot(new McFisherFishingSpot(player.serverLevel().dimension(), pos)));
+        showSelectedVillagerHud(player, villager);
+        sendFeedback(player, BedAssignmentFeedback.fishingAssigned(pos));
     }
 
     @SubscribeEvent
@@ -494,6 +506,14 @@ public final class VillagerBedAssignmentEvents {
             MoreVillagersNetwork.sendFarmerFieldOutline(player, Optional.empty());
             MoreVillagersNetwork.sendShepherdPastureOutline(player, pasture);
             MoreVillagersNetwork.sendSelectedVillagerHud(player, true, true, center, villagerTitle(villager), "");
+            return;
+        }
+        if (mode == VillagerAssignmentMode.FISHING) {
+            Optional<McFisherFishingSpot> spot = villager.getCapability(McVillagerWorkInventoryCapability.CAPABILITY).resolve().flatMap(McVillagerWorkInventory::fisherFishingSpot);
+            Optional<BlockPos> water = spot.filter(value -> value.isIn(player.serverLevel().dimension())).map(McFisherFishingSpot::water);
+            MoreVillagersNetwork.sendFarmerFieldOutline(player, Optional.empty());
+            MoreVillagersNetwork.sendShepherdPastureOutline(player, Optional.empty());
+            MoreVillagersNetwork.sendSelectedVillagerHud(player, true, true, water, villagerTitle(villager), "");
             return;
         }
         MoreVillagersNetwork.sendFarmerFieldOutline(player, Optional.empty());
