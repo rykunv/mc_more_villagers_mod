@@ -492,10 +492,12 @@ public final class VillagerBedAssignmentEvents {
             Optional<McShepherdPasture> pasture = villager.getCapability(McVillagerWorkInventoryCapability.CAPABILITY).resolve().flatMap(McVillagerWorkInventory::shepherdPasture);
             Optional<BlockPos> center = pasture.map(bounds -> new BlockPos((bounds.minX() + bounds.maxX()) / 2, (bounds.minY() + bounds.maxY()) / 2, (bounds.minZ() + bounds.maxZ()) / 2));
             MoreVillagersNetwork.sendFarmerFieldOutline(player, Optional.empty());
+            MoreVillagersNetwork.sendShepherdPastureOutline(player, pasture);
             MoreVillagersNetwork.sendSelectedVillagerHud(player, true, true, center, villagerTitle(villager), "");
             return;
         }
         MoreVillagersNetwork.sendFarmerFieldOutline(player, Optional.empty());
+        MoreVillagersNetwork.sendShepherdPastureOutline(player, Optional.empty());
         if (mode == VillagerAssignmentMode.PROFESSION) {
             Optional<net.minecraft.core.GlobalPos> job = villager.getBrain().getMemory(MemoryModuleType.JOB_SITE);
             boolean jobInCurrentDimension = job.map(current -> current.dimension().equals(player.serverLevel().dimension())).orElse(true);
@@ -509,6 +511,7 @@ public final class VillagerBedAssignmentEvents {
 
     private static void clearSelectedVillagerHud(ServerPlayer player) {
         MoreVillagersNetwork.sendFarmerFieldOutline(player, Optional.empty());
+        MoreVillagersNetwork.sendShepherdPastureOutline(player, Optional.empty());
         MoreVillagersNetwork.sendSelectedVillagerHud(player, false, true, Optional.empty(), "", "");
     }
 
