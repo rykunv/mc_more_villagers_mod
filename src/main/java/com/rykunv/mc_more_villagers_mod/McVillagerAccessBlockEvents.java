@@ -1,6 +1,7 @@
 package com.rykunv.mc_more_villagers_mod;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.ai.memory.WalkTarget;
@@ -32,8 +33,9 @@ public final class McVillagerAccessBlockEvents {
         closeWhenSafe(level, villager);
         if (villager.tickCount % 5 != 0 || OPENED.containsKey(villager.getUUID())) return;
         Path path = villager.getBrain().getMemory(MemoryModuleType.PATH).orElse(null);
-        if (path == null || path.isDone()) return;
-        BlockPos block = closedAccessBlockOnPath(level, path);
+        BlockPos target = villager.getBrain().getMemory(MemoryModuleType.WALK_TARGET).map(WalkTarget::getTarget).map(t -> t.currentBlockPosition()).orElse(null);
+        BlockPos block = path == null || path.isDone() ? null : closedAccessBlockOnPath(level, path);
+        if (block == null && target != null) block = closedAccessBlockDirectlyAhead(level, villager, target);
         if (block == null) return;
         BlockState state = level.getBlockState(block);
         setOpen(level, block, state, true);
@@ -49,6 +51,18 @@ public final class McVillagerAccessBlockEvents {
             boolean wooden = state.getBlock() instanceof FenceGateBlock || (state.getBlock() instanceof TrapDoorBlock && !state.is(Blocks.IRON_TRAPDOOR));
             boolean closed = state.hasProperty(BlockStateProperties.OPEN) && !state.getValue(BlockStateProperties.OPEN);
             if (McVillagerAccessBlockPolicy.shouldOpen(wooden, closed, true, true)) return pos.immutable();
+        }
+        return null;
+    }
+    /** Pathfinding stops before a closed gate; then inspect only the adjacent block toward its target. */
+    private static BlockPos closedAccessBlockDirectlyAhead(ServerLevel level, Villager villager, BlockPos target) {
+        Direction direction = Direction.getNearest(target.getX() - villager.getX(), 0.0D, target.getZ() - villager.getZ());
+        BlockPos base = villager.blockPosition().relative(direction);
+        for (BlockPos candidate : new BlockPos[]{base, base.above()}) {
+            BlockState state = level.getBlockState(candidate);
+            boolean wooden = state.getBlock() instanceof FenceGateBlock || (state.getBlock() instanceof TrapDoorBlock && !state.is(Blocks.IRON_TRAPDOOR));
+            boolean closed = state.hasProperty(BlockStateProperties.OPEN) && !state.getValue(BlockStateProperties.OPEN);
+            if (McVillagerAccessBlockPolicy.shouldOpen(wooden, closed, true, true)) return candidate;
         }
         return null;
     }
