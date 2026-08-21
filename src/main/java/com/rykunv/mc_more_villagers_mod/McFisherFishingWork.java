@@ -28,13 +28,15 @@ public final class McFisherFishingWork {
     private McFisherFishingWork() {}
     public static void tick(Villager villager, McVillagerWorkInventory inventory) {
         if (!McFisherWorkTickPolicy.shouldRun(net.minecraft.core.registries.BuiltInRegistries.VILLAGER_PROFESSION.getKey(villager.getVillagerData().getProfession()))) return;
-        if (!(villager.level() instanceof ServerLevel level) || !canWork(villager, level)) { cancel(villager, inventory); return; }
+        if (!(villager.level() instanceof ServerLevel level)) return;
+        String blocker = workBlocker(villager, level);
+        if (blocker != null) { cancel(villager, inventory); tracePeriodically(villager, "рыбак не работает: " + blocker); return; }
         McFisherFishingSpot spot = inventory.fisherFishingSpot().orElse(null);
-        if (spot == null || !spot.isIn(level.dimension()) || !McFisherOpenWaterValidator.isOpenWater(level, spot.water())) { cancel(villager, inventory); return; }
+        if (spot == null || !spot.isIn(level.dimension()) || !McFisherOpenWaterValidator.isOpenWater(level, spot.water())) { cancel(villager, inventory); tracePeriodically(villager, "рыбак не работает: место рыбалки не назначено или изменено"); return; }
         McFisherWorkState state = inventory.fisherWorkState().orElse(null);
         if (state == null) { if (villager.tickCount % 20 == 0) start(villager, level, inventory, spot); return; }
         ItemStack rod = firstRod(inventory, villager.getVillagerData().getLevel());
-        if (rod.isEmpty()) { cancel(villager, inventory); return; }
+        if (rod.isEmpty()) { cancel(villager, inventory); tracePeriodically(villager, "рыбак не работает: нет исправной удочки"); return; }
         long now = level.getGameTime();
         if (state.phase() == McFisherWorkState.Phase.WALKING) {
             if (villager.distanceToSqr(Vec3.atCenterOf(spot.water())) > SHORE_DISTANCE_SQR) return;
@@ -57,8 +59,10 @@ public final class McFisherFishingWork {
     }
     public static ItemStack activeItem(Villager villager, McVillagerWorkInventory inventory) { return inventory.fisherWorkState().filter(state -> state.phase().usesRod()).map(state -> firstRod(inventory, villager.getVillagerData().getLevel()).copyWithCount(1)).orElse(ItemStack.EMPTY); }
     private static void start(Villager villager, ServerLevel level, McVillagerWorkInventory inventory, McFisherFishingSpot spot) {
-        if (firstRod(inventory, villager.getVillagerData().getLevel()).isEmpty() || !hasSpace(inventory, villager.getVillagerData().getLevel())) return;
-        BlockPos shore = shore(villager, level, spot.water()); if (shore == null) return;
+        if (firstRod(inventory, villager.getVillagerData().getLevel()).isEmpty()) { tracePeriodically(villager, "рыбак не начинает ловлю: нет исправной удочки"); return; }
+        if (!hasSpace(inventory, villager.getVillagerData().getLevel())) { tracePeriodically(villager, "рыбак не начинает ловлю: инвентарь заполнен"); return; }
+        BlockPos shore = shore(villager, level, spot.water());
+        if (shore == null) { tracePeriodically(villager, "рыбак не начинает ловлю: нет достижимого берега рядом с водой"); return; }
         villager.getBrain().setMemory(MemoryModuleType.WALK_TARGET, new WalkTarget(shore, .55F, 1)); inventory.setFisherWorkState(new McFisherWorkState(McFisherWorkState.Phase.WALKING, 0));
         McFarmerDiagnostics.trace(villager, "рыбак идёт к месту рыбалки");
     }
@@ -77,7 +81,16 @@ public final class McFisherFishingWork {
         LootParams params = new LootParams.Builder(level).withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(water)).withParameter(LootContextParams.TOOL, rod.copy()).withParameter(LootContextParams.THIS_ENTITY, hook).withLuck(EnchantmentHelper.getFishingLuckBonus(rod)).create(LootContextParamSets.FISHING);
         return level.getServer().getLootData().getLootTable(BuiltInLootTables.FISHING).getRandomItems(params);
     }
-    private static boolean canWork(Villager v, ServerLevel l) { return v.getVillagerData().getProfession()==net.minecraft.world.entity.npc.VillagerProfession.FISHERMAN && l.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING) && !v.isSleeping() && v.getTradingPlayer()==null && v.getBrain().isActive(net.minecraft.world.entity.schedule.Activity.WORK) && !v.getBrain().isActive(net.minecraft.world.entity.schedule.Activity.PANIC); }
+    private static String workBlocker(Villager v, ServerLevel l) {
+        if (v.getVillagerData().getProfession() != net.minecraft.world.entity.npc.VillagerProfession.FISHERMAN) return "не рыбак";
+        if (!l.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING)) return "mobGriefing выключен";
+        if (v.isSleeping()) return "житель спит";
+        if (v.getTradingPlayer() != null) return "идёт торговля";
+        if (v.getBrain().isActive(net.minecraft.world.entity.schedule.Activity.PANIC)) return "житель в панике";
+        if (!v.getBrain().isActive(net.minecraft.world.entity.schedule.Activity.WORK)) return "сейчас не рабочее время";
+        return null;
+    }
+    private static void tracePeriodically(Villager villager, String message) { if (villager.tickCount % 100 == 0) McFarmerDiagnostics.trace(villager, message); }
     private static ItemStack firstRod(McVillagerWorkInventory i,int level){for(int s=0;s<i.accessibleSlots(level);s++){ItemStack v=i.getStackInSlot(s);if(v.is(Items.FISHING_ROD)&&v.getDamageValue()<v.getMaxDamage()-1)return v;}return ItemStack.EMPTY;}
     private static boolean hasSpace(McVillagerWorkInventory i,int level){for(int s=0;s<i.accessibleSlots(level);s++){ItemStack v=i.getStackInSlot(s);if(v.isEmpty()||v.getCount()<v.getMaxStackSize())return true;}return false;}
     private static boolean insertAll(McVillagerWorkInventory i,int level,List<ItemStack> stacks){for(ItemStack a:stacks){ItemStack r=a.copy();for(int s=0;s<i.accessibleSlots(level)&&!r.isEmpty();s++)r=i.insertItem(s,r,true);if(!r.isEmpty())return false;}for(ItemStack a:stacks){ItemStack r=a.copy();for(int s=0;s<i.accessibleSlots(level)&&!r.isEmpty();s++)r=i.insertItem(s,r,false);}return true;}

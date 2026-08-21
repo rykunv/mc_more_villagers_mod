@@ -50,6 +50,11 @@ public final class McVillagerWorkInventoryEvents {
                 }
                 McShepherdPastureWork.tick(villager, inventory);
                 McFisherFishingWork.tick(villager, inventory);
+                McFarmerBrainIntegration.syncVanillaWork(villager,
+                        McVillagerWorkSuppressionPolicy.shouldSuppress(
+                                inventory.farmerWorkState().isPresent(),
+                                inventory.shepherdWorkState().isPresent(),
+                                inventory.fisherWorkState().isPresent()));
                 McVillagerActiveItem.refresh(villager, inventory);
             });
         }
