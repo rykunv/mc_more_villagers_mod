@@ -2,10 +2,12 @@ package com.rykunv.mc_more_villagers_mod;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.tags.FluidTags;
@@ -65,19 +67,40 @@ public final class ClientFisherFishingRenderer {
         VertexConsumer lines = buffers.getBuffer(RenderType.lines());
         PoseStack poseStack = event.getPoseStack();
         PoseStack.Pose pose = poseStack.last();
-        for (int segment = 0; segment < 12; segment++) {
-            double t0 = segment / 12.0D;
-            double t1 = (segment + 1) / 12.0D;
+        for (int segment = 0; segment < 16; segment++) {
+            double t0 = segment / 16.0D;
+            double t1 = (segment + 1) / 16.0D;
             Vec3 from = fishingLinePoint(hand, bobber, t0).subtract(camera);
             Vec3 to = fishingLinePoint(hand, bobber, t1).subtract(camera);
-            lines.vertex(pose.pose(), (float) from.x, (float) from.y, (float) from.z).color(.92F, .92F, .92F, 1.0F).normal(pose.normal(), 0.0F, 1.0F, 0.0F).endVertex();
-            lines.vertex(pose.pose(), (float) to.x, (float) to.y, (float) to.z).color(.92F, .92F, .92F, 1.0F).normal(pose.normal(), 0.0F, 1.0F, 0.0F).endVertex();
+            lines.vertex(pose.pose(), (float) from.x, (float) from.y, (float) from.z).color(.45F, .45F, .45F, 1.0F).normal(pose.normal(), 0.0F, 1.0F, 0.0F).endVertex();
+            lines.vertex(pose.pose(), (float) to.x, (float) to.y, (float) to.z).color(.45F, .45F, .45F, 1.0F).normal(pose.normal(), 0.0F, 1.0F, 0.0F).endVertex();
         }
-        AABB redTop = new AABB(bobber.x - .075D, bobber.y, bobber.z - .075D, bobber.x + .075D, bobber.y + .09D, bobber.z + .075D).move(-camera.x, -camera.y, -camera.z);
-        AABB whiteBottom = new AABB(bobber.x - .075D, bobber.y - .09D, bobber.z - .075D, bobber.x + .075D, bobber.y, bobber.z + .075D).move(-camera.x, -camera.y, -camera.z);
-        LevelRenderer.renderLineBox(poseStack, lines, redTop, 1.0F, .16F, .16F, 1.0F);
-        LevelRenderer.renderLineBox(poseStack, lines, whiteBottom, 1.0F, 1.0F, 1.0F, 1.0F);
+        renderVanillaBobber(poseStack, buffers, minecraft, bobber.subtract(camera));
         buffers.endBatch(RenderType.lines());
+    }
+
+    private static void renderVanillaBobber(PoseStack poseStack, MultiBufferSource.BufferSource buffers, Minecraft minecraft, Vec3 position) {
+        RenderType renderType = RenderType.entityCutoutNoCull(McFisherFishingVisualPolicy.bobberTexture());
+        VertexConsumer texture = buffers.getBuffer(renderType);
+        poseStack.pushPose();
+        try {
+            poseStack.translate(position.x, position.y, position.z);
+            poseStack.mulPose(minecraft.getEntityRenderDispatcher().cameraOrientation());
+            poseStack.mulPose(Axis.YP.rotationDegrees(180.0F));
+            PoseStack.Pose pose = poseStack.last();
+            texturedVertex(texture, pose, -.25F, -.25F, 0.0F, 0.0F, 1.0F);
+            texturedVertex(texture, pose, .25F, -.25F, 0.0F, 1.0F, 1.0F);
+            texturedVertex(texture, pose, .25F, .25F, 0.0F, 1.0F, 0.0F);
+            texturedVertex(texture, pose, -.25F, .25F, 0.0F, 0.0F, 0.0F);
+        } finally {
+            poseStack.popPose();
+        }
+        buffers.endBatch(renderType);
+    }
+
+    private static void texturedVertex(VertexConsumer consumer, PoseStack.Pose pose, float x, float y, float z, float u, float v) {
+        consumer.vertex(pose.pose(), x, y, z).color(255, 255, 255, 255).uv(u, v)
+                .overlayCoords(OverlayTexture.NO_OVERLAY).uv2(0xF000F0).normal(pose.normal(), 0.0F, 1.0F, 0.0F).endVertex();
     }
 
     private static Vec3 fishingLinePoint(Vec3 hand, Vec3 bobber, double progress) {

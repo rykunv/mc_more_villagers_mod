@@ -9,4 +9,8 @@ public final class McFisherFishingVisualPolicy {
     public static boolean shouldRender(ResourceLocation mainHandItemId) {
         return ResourceLocation.withDefaultNamespace("fishing_rod").equals(mainHandItemId);
     }
+
+    public static ResourceLocation bobberTexture() {
+        return ResourceLocation.withDefaultNamespace("textures/entity/fishing_hook.png");
+    }
 }
