@@ -624,8 +624,8 @@ public final class VillagerBedAssignmentEvents {
     }
 
     private static PlayerTeam selectionTeam(ServerPlayer player, VillagerAssignmentMode mode) {
-        String teamName = mode == VillagerAssignmentMode.FIELD ? "mc_field_selection" : mode == VillagerAssignmentMode.PASTURE ? "mc_pasture_selection" : "mc_profession_selection";
-        ChatFormatting color = mode == VillagerAssignmentMode.FIELD ? ChatFormatting.YELLOW : mode == VillagerAssignmentMode.PASTURE ? ChatFormatting.GREEN : ChatFormatting.AQUA;
+        String teamName = McVillagerSelectionOutlineStyle.teamName(mode);
+        ChatFormatting color = McVillagerSelectionOutlineStyle.color(mode);
         PlayerTeam team = player.server.getScoreboard().getPlayerTeam(teamName);
         if (team == null) {
             team = player.server.getScoreboard().addPlayerTeam(teamName);

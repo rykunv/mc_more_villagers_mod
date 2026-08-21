@@ -67,7 +67,7 @@ public final class McFisherFishingWork {
         McFarmerDiagnostics.trace(villager, "рыбак идёт к месту рыбалки");
     }
     private static BlockPos shore(Villager villager, ServerLevel level, BlockPos water) {
-        for (BlockPos shoreBlock : List.of(water.north(), water.south(), water.east(), water.west())) {
+        for (BlockPos shoreBlock : McFisherShoreSearchPolicy.candidates(water)) {
             BlockPos standing = shoreBlock.above();
             if (level.getBlockState(shoreBlock).isAir() || !level.getBlockState(standing).isAir() || !level.getBlockState(standing.above()).isAir()) continue;
             var path = villager.getNavigation().createPath(standing, 0);
