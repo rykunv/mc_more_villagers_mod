@@ -11,6 +11,7 @@ public final class McVillagerPurchaseDemandResolver {
     public static List<McVillagerPurchaseOrder> orders(Villager villager, McVillagerWorkInventory inventory, Map<ResourceLocation, McTradePrice> prices) {
         if (villager.getVillagerData().getProfession() == net.minecraft.world.entity.npc.VillagerProfession.FARMER) return McFarmerPurchaseDemandResolver.orders(villager, inventory, prices);
         if (villager.getVillagerData().getProfession() == net.minecraft.world.entity.npc.VillagerProfession.SHEPHERD) return McShepherdPurchaseDemandResolver.orders(villager, inventory, prices);
+        if (villager.getVillagerData().getProfession() == net.minecraft.world.entity.npc.VillagerProfession.FISHERMAN) return McFisherPurchaseDemandResolver.orders(villager, inventory, prices);
         return List.of();
     }
 }

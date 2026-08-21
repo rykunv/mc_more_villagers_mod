@@ -4,7 +4,8 @@ public enum VillagerAssignmentMode {
     BED("Кровать"),
     PROFESSION("Профессия"),
     FIELD("Поле"),
-    PASTURE("Пастбище");
+    PASTURE("Пастбище"),
+    FISHING("Рыбалка");
 
     private final String displayName;
 
@@ -18,6 +19,7 @@ public enum VillagerAssignmentMode {
             case PROFESSION -> FIELD;
             case FIELD -> BED;
             case PASTURE -> BED;
+            case FISHING -> BED;
         };
     }
 
@@ -26,8 +28,13 @@ public enum VillagerAssignmentMode {
     }
 
     public VillagerAssignmentMode nextFor(boolean farmer, boolean shepherd) {
+        return nextFor(farmer, shepherd, false);
+    }
+
+    public VillagerAssignmentMode nextFor(boolean farmer, boolean shepherd, boolean fisherman) {
         if (farmer) return this == PASTURE ? BED : next();
-        if (shepherd) return switch (this) { case BED -> PROFESSION; case PROFESSION -> PASTURE; case FIELD, PASTURE -> BED; };
+        if (shepherd) return switch (this) { case BED -> PROFESSION; case PROFESSION -> PASTURE; case FIELD, PASTURE, FISHING -> BED; };
+        if (fisherman) return switch (this) { case BED -> PROFESSION; case PROFESSION -> FISHING; case FIELD, PASTURE, FISHING -> BED; };
         return this == BED ? PROFESSION : BED;
     }
 
