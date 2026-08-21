@@ -39,6 +39,8 @@ public final class McFisherFishingWork {
         if (rod.isEmpty()) { cancel(villager, inventory); tracePeriodically(villager, "рыбак не работает: нет исправной удочки"); return; }
         long now = level.getGameTime();
         if (state.phase() == McFisherWorkState.Phase.WALKING) {
+            refreshWalkTarget(villager, level, inventory, spot);
+            if (inventory.fisherWorkState().isEmpty()) return;
             if (villager.distanceToSqr(Vec3.atCenterOf(spot.water())) > SHORE_DISTANCE_SQR) return;
             villager.getNavigation().stop(); inventory.setFisherWorkState(new McFisherWorkState(McFisherWorkState.Phase.CASTING, now + 10));
             level.playSound(null, villager.blockPosition(), SoundEvents.FISHING_BOBBER_THROW, SoundSource.NEUTRAL, .5F, 1F); return;
@@ -74,6 +76,16 @@ public final class McFisherFishingWork {
             if (path != null && path.canReach()) return standing;
         }
         return null;
+    }
+    private static void refreshWalkTarget(Villager villager, ServerLevel level, McVillagerWorkInventory inventory, McFisherFishingSpot spot) {
+        if (!McFisherRouteRefreshPolicy.shouldRefresh(inventory.fisherWorkState().orElseThrow().phase())) return;
+        BlockPos shore = shore(villager, level, spot.water());
+        if (shore == null) {
+            cancel(villager, inventory);
+            McFarmerDiagnostics.trace(villager, "рыбак отменил подход: берег больше недоступен");
+            return;
+        }
+        villager.getBrain().setMemory(MemoryModuleType.WALK_TARGET, new WalkTarget(shore, .55F, 1));
     }
     private static List<ItemStack> vanillaCatch(ServerLevel level, BlockPos water, ItemStack rod) {
         FishingHook hook = new FishingHook(FakePlayerFactory.getMinecraft(level), level, EnchantmentHelper.getFishingLuckBonus(rod), EnchantmentHelper.getFishingSpeedBonus(rod));
