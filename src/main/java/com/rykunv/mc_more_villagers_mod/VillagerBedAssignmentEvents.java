@@ -357,8 +357,13 @@ public final class VillagerBedAssignmentEvents {
         Villager villager = selectedVillagerFor(player).orElse(null);
         if (villager == null) return;
         if (villager.getVillagerData().getProfession() != VillagerProfession.FISHERMAN) { sendFeedback(player, BedAssignmentFeedback.fishingOnlyForFisherman()); return; }
-        if (!McFisherOpenWaterValidator.isOpenWater(player.serverLevel(), pos)) { sendFeedback(player, BedAssignmentFeedback.fishingNeedsOpenWater()); return; }
+        if (!McFisherOpenWaterValidator.isOpenWater(player.serverLevel(), pos)) {
+            McFarmerDiagnostics.trace(villager, "рыбак: отклонено назначение воды " + pos + "; нужен блок-источник и два свободных блока над ним");
+            sendFeedback(player, BedAssignmentFeedback.fishingNeedsOpenWater());
+            return;
+        }
         villager.getCapability(McVillagerWorkInventoryCapability.CAPABILITY).ifPresent(inventory -> inventory.setFisherFishingSpot(new McFisherFishingSpot(player.serverLevel().dimension(), pos)));
+        McFarmerDiagnostics.trace(villager, "рыбак: назначена вода " + pos);
         showSelectedVillagerHud(player, villager);
         sendFeedback(player, BedAssignmentFeedback.fishingAssigned(pos));
     }
