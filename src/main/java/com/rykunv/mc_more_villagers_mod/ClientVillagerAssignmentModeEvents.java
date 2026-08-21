@@ -43,7 +43,10 @@ public final class ClientVillagerAssignmentModeEvents {
     }
 
     private static void sendContextAction() {
-        HitResult hit = Minecraft.getInstance().hitResult;
+        Minecraft minecraft = Minecraft.getInstance();
+        HitResult hit = McFisherSelectionRaycastPolicy.includeFluids(mode) && minecraft.player != null
+                ? minecraft.player.pick(6.0D, 0.0F, true)
+                : minecraft.hitResult;
         if (hit instanceof EntityHitResult entityHit && entityHit.getEntity() instanceof Villager) {
             MoreVillagersNetwork.CHANNEL.sendToServer(MoreVillagersNetwork.ContextVillagerActionPacket.entity(entityHit.getEntity().getId()));
         } else if (hit instanceof BlockHitResult blockHit && hit.getType() == HitResult.Type.BLOCK) {

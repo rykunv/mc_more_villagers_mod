@@ -9,6 +9,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BedPart;
+import net.minecraft.tags.FluidTags;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.AABB;
 import net.minecraftforge.api.distmarker.Dist;
@@ -43,6 +45,10 @@ public final class ClientSelectedVillagerOutlineRenderer {
             ClientShepherdPasturePreview.currentPreview().or(ClientShepherdPasturePreview::current)
                     .filter(McShepherdPasture::fitsMaximumSize)
                     .ifPresent(pasture -> renderPastureOutline(event, minecraft, pasture));
+            return;
+        }
+        if (ClientVillagerAssignmentModeEvents.mode() == VillagerAssignmentMode.FISHING) {
+            fishingWaterOutline(minecraft).ifPresent(water -> renderFishingOutline(event, minecraft, water));
             return;
         }
         Optional<BlockPos> selectedBed = ClientSelectedVillagerHud.selectedBedForDirection();
@@ -98,6 +104,25 @@ public final class ClientSelectedVillagerOutlineRenderer {
         } finally {
             event.getPoseStack().popPose();
         }
+    }
+
+    private static Optional<BlockPos> fishingWaterOutline(Minecraft minecraft) {
+        Optional<BlockPos> assigned = ClientSelectedVillagerHud.selectedBedForDirection()
+                .filter(pos -> minecraft.level.getFluidState(pos).is(FluidTags.WATER));
+        if (assigned.isPresent() || minecraft.player == null) return assigned;
+        if (minecraft.player.pick(6.0D, 0.0F, true) instanceof BlockHitResult hit
+                && minecraft.level.getFluidState(hit.getBlockPos()).is(FluidTags.WATER)) return Optional.of(hit.getBlockPos());
+        return Optional.empty();
+    }
+
+    private static void renderFishingOutline(RenderLevelStageEvent event, Minecraft minecraft, BlockPos water) {
+        Vec3 camera = event.getCamera().getPosition();
+        MultiBufferSource.BufferSource buffers = minecraft.renderBuffers().bufferSource();
+        VertexConsumer lines = buffers.getBuffer(RenderType.lines());
+        LevelRenderer.renderLineBox(event.getPoseStack(), lines,
+                new AABB(water).inflate(0.002D).move(-camera.x, -camera.y, -camera.z),
+                0.20F, 0.60F, 1.0F, 1.0F);
+        buffers.endBatch(RenderType.lines());
     }
 
     private static void renderFieldOutline(RenderLevelStageEvent event, Minecraft minecraft, McFarmerField field) {
