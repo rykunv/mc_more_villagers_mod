@@ -27,6 +27,7 @@ public final class McFisherFishingWork {
     private static final double SHORE_DISTANCE_SQR = 9.0D;
     private McFisherFishingWork() {}
     public static void tick(Villager villager, McVillagerWorkInventory inventory) {
+        if (!McFisherWorkTickPolicy.shouldRun(net.minecraft.core.registries.BuiltInRegistries.VILLAGER_PROFESSION.getKey(villager.getVillagerData().getProfession()))) return;
         if (!(villager.level() instanceof ServerLevel level) || !canWork(villager, level)) { cancel(villager, inventory); return; }
         McFisherFishingSpot spot = inventory.fisherFishingSpot().orElse(null);
         if (spot == null || !spot.isIn(level.dimension()) || !McFisherOpenWaterValidator.isOpenWater(level, spot.water())) { cancel(villager, inventory); return; }
