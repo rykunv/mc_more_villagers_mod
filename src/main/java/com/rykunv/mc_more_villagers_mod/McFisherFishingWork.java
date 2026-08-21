@@ -46,8 +46,14 @@ public final class McFisherFishingWork {
             level.playSound(null, villager.blockPosition(), SoundEvents.FISHING_BOBBER_THROW, SoundSource.NEUTRAL, .5F, 1F); return;
         }
         if (now < state.completesAtGameTime()) return;
+        if (state.phase() == McFisherWorkState.Phase.COOLDOWN) {
+            inventory.clearFisherWorkState();
+            return;
+        }
         if (state.phase() == McFisherWorkState.Phase.CASTING) {
-            inventory.setFisherWorkState(new McFisherWorkState(McFisherWorkState.Phase.WAITING, now + Math.max(40, 120 - EnchantmentHelper.getFishingSpeedBonus(rod) * 20L)));
+            inventory.setFisherWorkState(new McFisherWorkState(McFisherWorkState.Phase.WAITING,
+                    now + McFisherActionTiming.waitTicks(villager.getVillagerData().getLevel(),
+                            EnchantmentHelper.getFishingSpeedBonus(rod), villager.getRandom().nextDouble())));
             splash(level, spot.water(), ParticleTypes.SPLASH, 4); return;
         }
         if (state.phase() == McFisherWorkState.Phase.WAITING) {
@@ -56,7 +62,9 @@ public final class McFisherFishingWork {
         }
         List<ItemStack> catches = vanillaCatch(level, spot.water(), rod);
         if (!insertAll(inventory, villager.getVillagerData().getLevel(), catches)) { cancel(villager, inventory); return; }
-        rod.hurtAndBreak(1, villager, ignored -> {}); inventory.clearFisherWorkState();
+        rod.hurtAndBreak(1, villager, ignored -> {});
+        inventory.setFisherWorkState(new McFisherWorkState(McFisherWorkState.Phase.COOLDOWN,
+                now + McFisherActionTiming.cooldownTicks()));
         McFarmerDiagnostics.trace(villager, "рыбак поймал: " + catches.stream().map(stack -> stack.getCount() + " x " + stack.getHoverName().getString()).reduce((a,b) -> a + ", " + b).orElse("ничего"));
     }
     public static ItemStack activeItem(Villager villager, McVillagerWorkInventory inventory) { return inventory.fisherWorkState().filter(state -> state.phase().usesRod()).map(state -> firstRod(inventory, villager.getVillagerData().getLevel()).copyWithCount(1)).orElse(ItemStack.EMPTY); }

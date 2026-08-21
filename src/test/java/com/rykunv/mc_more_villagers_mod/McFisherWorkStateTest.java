@@ -8,5 +8,6 @@ class McFisherWorkStateTest {
     @Test
     void castingPhaseKeepsRodVisible() {
         assertTrue(McFisherWorkState.Phase.CASTING.usesRod());
+        assertTrue(!McFisherWorkState.Phase.COOLDOWN.usesRod());
     }
 }
